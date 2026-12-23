@@ -1,0 +1,1358 @@
+[
+  {
+    "path": "core1",
+    "name": "Mobile devices",
+    "goal": "Connect a laptop to desk equipment and share a phone’s internet connection.",
+    "ideas": [
+      [
+        "Docking station",
+        "A docking station connects a laptop (the host) to several devices (peripherals) through one socket, or port. You can plug a keyboard, monitor and wired network connection (Ethernet) into the dock and leave them there when you take the laptop home.\n\nUSB-C describes the oval plug. For native video, the laptop sends a picture directly through its port. The port, cable and dock must all carry video. A charging cable alone may leave the screen blank. Check how many displays the laptop and dock support together and at what resolution (number of pixels).\n\nCheck power separately. Under load means while doing demanding work. A dock delivering 45 watts may charge an idle laptop but fall short when it needs 65 watts under load.",
+        "A student connects two monitors to a native USB-C dock. Each works by itself, but the laptop supports only one external display. Which change meets the two-display requirement?",
+        "A lecturer wants to move a laptop between rooms, reconnecting a wired podium network, display and keyboard in a single step.",
+        [
+          "Use a host that supports both displays",
+          "Fit a higher-wattage supply to the dock",
+          "Switch to a longer full-featured cable"
+        ],
+        "Both displays work alone. The laptop limits simultaneous output, so additional dock power cannot enable a second display."
+      ],
+      [
+        "Bluetooth",
+        "Bluetooth pairs nearby devices directly. Charge the accessory, make it discoverable and confirm the intended device on both ends. A single-host accessory may reconnect to its previous partner instead of accepting a new one. Disconnect it there, start pairing mode, then select it on the new host.",
+        "A shared lab keyboard types on yesterday’s tablet when powered on. Today’s tablet finds other nearby accessories. What should the technician do first?",
+        "Two tablets in a lab must take turns using a battery-powered keyboard that pairs directly without a USB receiver.",
+        [
+          "Clear the device list on today’s tablet",
+          "Disconnect the old host and pair again",
+          "Reset the radio on the new tablet"
+        ],
+        "The keyboard already has a live partner. Clearing the new tablet’s list leaves the existing connection in place."
+      ],
+      [
+        "Hotspot",
+        "A personal hotspot shares a phone’s internet connection over a local Wi-Fi network. First test cellular data on the phone with Wi-Fi off. Then join the hotspot from the tablet. Use a unique password, rotate it after sharing and check carrier tethering limits if the phone alone can get online.",
+        "A phone gets online over cellular. Two tablets join its password-protected network but neither can browse. Both work on campus Wi-Fi. What should you check first?",
+        "A field researcher has one mobile data subscription and needs to upload notes from a Wi-Fi-only tablet away from campus.",
+        [
+          "Reset both tablets’ network profiles",
+          "Replace the phone’s cellular antenna",
+          "Check carrier limits on data sharing"
+        ],
+        "The tablets can join, and the phone has service. A carrier can restrict sharing separately from the phone’s own data."
+      ]
+    ],
+    "questions": [
+      [
+        "A laptop works with a projector through a USB-C adapter. A replacement extension cable still charges it but the projector disappears. What capability should the technician verify first?",
+        "Video support through the extension",
+        "Maximum wattage of the charger",
+        "Resolution of the projector panel",
+        "USB data speed of the host port",
+        "Only the extension changed. Successful charging tests its power path, while the original setup already demonstrated compatible resolution."
+      ],
+      [
+        "A single-host headset works on a lab desktop. It appears on a student’s phone only when that desktop is off. How can the student switch hosts without shutting the desktop down?",
+        "Disconnect the headset there and pair it to the phone",
+        "Delete the phone’s saved entry and reboot the phone",
+        "Switch the desktop’s audio output to its speakers",
+        "Make the headset the preferred audio device on the phone",
+        "Changing the output can leave the Bluetooth connection active. Free the headset’s one connection before pairing."
+      ],
+      [
+        "A tablet shows a strong signal from a phone in a basement. The phone itself cannot open a new web page. Which test best isolates the problem?",
+        "Try mobile data on the phone outdoors",
+        "Change the hotspot’s name and password",
+        "Forget the tablet’s saved Wi-Fi networks",
+        "Switch the hotspot to 5 GHz",
+        "The strong signal covers the tablet-to-phone link only. Testing the phone where reception improves checks the shared uplink."
+      ],
+      [
+        "A laptop needs 90 W during rendering. A dock uses a 120 W adapter but reserves 45 W for its own ports. Why does the battery still discharge?",
+        "Only 75 W reaches the laptop",
+        "The laptop receives all 120 W",
+        "The laptop is limited to 45 W",
+        "The dock sends 60 W per port",
+        "Subtract the dock’s 45 W reserve from the adapter’s rating. The remaining 75 W leaves a 15 W shortfall under load."
+      ],
+      [
+        "A group used a student’s hotspot yesterday. Today only the student’s laptop should reconnect, even if other phones saved the old settings. What should change?",
+        "Set a new private Wi-Fi password",
+        "Keep the password and hide the network",
+        "Lower the number of allowed clients to one",
+        "Disable sharing of files between clients",
+        "A saved credential can still work on a hidden network. A one-client limit allows whichever device connects first."
+      ]
+    ],
+    "examples": [
+      [
+        "Follow the picture",
+        "Host video port",
+        "Video cable",
+        "Dock",
+        "Monitor"
+      ],
+      [
+        "Pairing sequence",
+        "Enable discovery",
+        "Select headset",
+        "Confirm pairing"
+      ],
+      [
+        "Shared connection",
+        "Cellular service",
+        "Phone hotspot",
+        "Wi-Fi tablet"
+      ]
+    ]
+  },
+  {
+    "path": "core1",
+    "name": "Networking",
+    "goal": "Separate addressing, naming and routing faults.",
+    "ideas": [
+      [
+        "DHCP",
+        "Dynamic Host Configuration Protocol (DHCP) leases addresses from a pool called a scope. A lease can include a subnet mask, router address and DNS servers. If new clients get self-assigned 169.254 addresses while older clients work, check for an unreachable DHCP service or a full scope. Reserve an address for a printer that must keep using DHCP.",
+        "All addresses in a lab’s scope are leased. Six new computers have link lights and 169.254 addresses. Existing computers work. Which change addresses the failed step?",
+        "The classroom expanded. New devices have physical links but cannot obtain leases.",
+        [
+          "Make more valid leases available",
+          "Give the new clients another resolver",
+          "Change the router option on each lease"
+        ],
+        "A full pool prevents assignment in the first place. Changing values inside a lease cannot help clients that never receive one."
+      ],
+      [
+        "DNS",
+        "The Domain Name System (DNS) maps names to records, including IP addresses. Compare a service by name and by its known address. A timeout can point to the resolver address or network path. If the resolver answers with an old address, inspect the record or cached answer for that name.",
+        "The library server moved. Clients get a prompt lookup reply containing yesterday’s address. The new address works directly. What deserves attention first?",
+        "Staff reach the portal by IP, but a query for its name returns no record.",
+        [
+          "The clients’ router settings",
+          "The record and cached answers",
+          "The number of available leases"
+        ],
+        "The resolver replies, but its answer is stale. Changing the route cannot correct the address it returned."
+      ],
+      [
+        "Default gateway",
+        "The subnet mask tells a device which destinations are local. For a /24 network, compare the first three numbers of each IPv4 address. Traffic outside the subnet usually goes to the default gateway, a router on the same local network. Local destinations can still work when that route is missing.",
+        "A PC at 192.0.2.17/24 reaches 192.0.2.30 but cannot reach 198.51.100.9 by address. The route list shows only the local subnet. What should support restore?",
+        "Local sharing works, but a static address setup left out the next hop for other networks.",
+        [
+          "The local server’s name record",
+          "A lease reservation for this PC",
+          "The route through the local router"
+        ],
+        "The second address is off the local subnet. Without another route, the PC needs a default gateway even when the destination address is known."
+      ]
+    ],
+    "questions": [
+      [
+        "A new desk phone links to a switch, but its address is 169.254.8.2. Moving it to a second office jack on the same floor produces the same result. Which service should support verify first?",
+        "Automatic address assignment",
+        "Name resolution for the phone server",
+        "Time synchronization with the server",
+        "Phone extension registration",
+        "The phone lacks a normal lease. Name and time services usually need a usable address first."
+      ],
+      [
+        "A server responds at its known IP address. A workstation’s name queries time out, but the same queries succeed when sent to the approved resolver directly. Which setting should you compare?",
+        "Configured DNS server address",
+        "Configured default router address",
+        "Configured DHCP lease duration",
+        "Configured DNS search suffix",
+        "A successful direct query proves the approved resolver is reachable. The workstation may be querying a different server by default."
+      ],
+      [
+        "A laptop has a valid IP and mask. It shares files with its neighbor and resolves names through a local server, but has no route to a remote printer. Which setting is most relevant?",
+        "The default gateway",
+        "The DNS search suffix",
+        "The DHCP lease length",
+        "The DHCP client ID",
+        "The missing path is between subnets. Local file sharing and name resolution already work."
+      ],
+      [
+        "A print queue points to a fixed address. The printer must still receive all its settings from DHCP after every restart. Which change best protects the queue?",
+        "Reserve the address for the printer",
+        "Exclude the address from the pool",
+        "Extend every lease to thirty days",
+        "Set a static IP on the printer",
+        "A reservation links a client to a predictable address. An exclusion alone prevents normal allocation without assigning the address to this printer."
+      ],
+      [
+        "Two classrooms on different IP subnets can each exchange local traffic. The school needs a device to forward packets between them. What function must it provide?",
+        "Routing between network prefixes",
+        "Switching based on hardware addresses",
+        "Bridging wireless clients to one LAN",
+        "Assigning leases on both subnets",
+        "A router selects a destination network. A basic switch forwards local frames, even when it connects devices in both rooms."
+      ]
+    ],
+    "examples": [
+      [
+        "IPv4 setup",
+        "Client requests",
+        "Server leases",
+        "Address configured"
+      ],
+      [
+        "Example lookup",
+        "files.example",
+        "DNS resolver",
+        "192.0.2.25"
+      ],
+      [
+        "Beyond the subnet",
+        "192.0.2.20 /24",
+        "Gateway .1",
+        "Remote network"
+      ]
+    ]
+  },
+  {
+    "path": "core1",
+    "name": "Hardware",
+    "goal": "Choose compatible components and avoid unnecessary replacements.",
+    "ideas": [
+      [
+        "Memory",
+        "RAM holds active programs while power is on. When applications need more space than physical memory provides, the system pages data to storage. If switching between busy programs slows down as paging rises, more compatible RAM can help. Check supported generation, module shape and capacity first.",
+        "A lab PC has two memory slots, each supporting up to 16 GB of DDR5. One contains an 8 GB module. A project needs at least 24 GB. Which addition meets both limits?",
+        "Large images open quickly alone, but opening them together fills the working space and triggers paging.",
+        [
+          "One 16 GB DDR5 module",
+          "One 16 GB DDR4 module",
+          "One 32 GB DDR5 module"
+        ],
+        "The existing 8 GB plus 16 GB reaches 24 GB. The 32 GB module exceeds a slot’s limit, and DDR4 uses a different interface."
+      ],
+      [
+        "Storage",
+        "An SSD keeps data without power. M.2 describes the physical format. A slot and drive must also share an interface, such as SATA or PCIe for an NVMe drive. Compare interface and supported length before buying. Replacing a busy mechanical disk with an SSD can reduce delays when opening files.",
+        "A laptop accepts only 80 mm PCIe NVMe modules. The spare drive is an 80 mm M.2 SATA model. Which replacement fits both requirements?",
+        "Field crews need a component that keeps captured images even after the workstation’s battery runs out.",
+        [
+          "An 80 mm M.2 SATA drive",
+          "An 80 mm M.2 NVMe drive",
+          "A 110 mm M.2 NVMe drive"
+        ],
+        "Match both the electrical interface and length. The SATA spare has the correct shape but cannot use the slot’s interface."
+      ],
+      [
+        "Power supply",
+        "A power supply unit (PSU) provides regulated power for the computer. Check peak draw, spare capacity, approved connectors and physical fit. Also measure space for the graphics card. Never open the PSU enclosure. Use approved service if the supply fails.",
+        "A card fits the case. The PC will draw up to 520 W and the card requires two power plugs. Which supply leaves capacity to spare and meets the connector requirement?",
+        "A graphics upgrade fits the case, but the source of regulated power lacks the extra lead the card requires.",
+        [
+          "A 500 W supply with two plugs",
+          "A 650 W supply with one plug",
+          "A 650 W supply with two plugs"
+        ],
+        "The 500 W option misses peak demand. The higher wattage alone cannot replace a required connector."
+      ]
+    ],
+    "questions": [
+      [
+        "A newly installed M.2 SSD is missing from firmware. A second computer detects it. Which compatibility check comes before changing operating system settings?",
+        "Compare slot and drive interfaces",
+        "Compare the two volume labels",
+        "Compare the available drive letters",
+        "Compare the filesystem formats",
+        "M.2 can carry SATA or PCIe. Volume labels and drive letters matter only after hardware detection."
+      ],
+      [
+        "An editor sees delays only when switching between several projects. The memory graph stays near 100% and paging climbs. Which change directly addresses the cause?",
+        "Add compatible RAM",
+        "Install a faster boot drive",
+        "Install a higher-rated PSU",
+        "Expand the paging file",
+        "An SSD could speed up individual page transfers. More RAM reduces how often the system must move active data out."
+      ],
+      [
+        "A workstation can drive the new monitor, but a proposed graphics card is longer and has a second power socket. What must be confirmed before ordering?",
+        "Case space and available power leads",
+        "Board memory slots and RAM speed",
+        "PSU efficiency and monitor resolution",
+        "Monitor cable type and refresh rate",
+        "The longer card must clear the case and have the required leads. Efficiency alone does not establish capacity or connector availability."
+      ],
+      [
+        "A laptop has 8 GB of RAM and a failed 256 GB boot drive holding 190 GB of work. There is a verified backup. Which replacement lets you restore the files and OS for use after power-off?",
+        "A compatible 512 GB internal SSD",
+        "A compatible 128 GB internal SSD",
+        "An upgrade to 32 GB of memory",
+        "A 64 GB USB recovery drive",
+        "An SSD retains data without power, but the smaller drive lacks space for the work alone. RAM cannot replace boot storage."
+      ],
+      [
+        "A laptop upgrade kit has the expected memory capacity, but the notch does not line up with the socket. Which specification pair needs immediate review?",
+        "DDR generation and module shape",
+        "Memory capacity and channel count",
+        "Supported clock rate and timing",
+        "Module voltage and power draw",
+        "A keying mismatch can indicate the wrong generation or form factor. Correct speed alone cannot make it fit. Never force the module."
+      ]
+    ],
+    "examples": [
+      [
+        "When RAM fills",
+        "Working set grows",
+        "More paging",
+        "Slower response"
+      ],
+      [
+        "Drive compatibility",
+        "Check size",
+        "Verify interface",
+        "Check detection"
+      ],
+      [
+        "Before a GPU upgrade",
+        "Measure clearance",
+        "Check wattage",
+        "Match connectors"
+      ]
+    ]
+  },
+  {
+    "path": "core1",
+    "name": "Virtualization and cloud",
+    "goal": "Match a workload to the right level of control.",
+    "ideas": [
+      [
+        "Virtual machine",
+        "A virtual machine (VM) runs a guest operating system on virtual hardware. A hypervisor divides the physical host’s CPU time and memory among the guests. A different login still shares the same operating system. Leave enough memory for the host itself. Heavy paging means the system keeps moving data between RAM and slower storage.",
+        "A student must test a driver in a separate operating system while the main desktop stays open. What would keep a driver failure inside the test system?",
+        "A student needs a second operating system on an existing laptop, with its own memory allocation and virtual disk.",
+        [
+          "Run a guest on the laptop",
+          "Add a local testing account",
+          "Boot from a second partition"
+        ],
+        "A guest has its own operating system. Another account shares the original drivers. Booting a second partition would interrupt the main desktop."
+      ],
+      [
+        "Infrastructure as a service",
+        "Infrastructure as a service (IaaS) lets you rent computing, storage and networking. On an unmanaged virtual server, the customer controls the guest operating system, including drivers and patches. The provider looks after physical equipment and the host hypervisor. With platform as a service (PaaS), the provider also manages the guest OS and runtime for your code.",
+        "A course needs rented computing for six weeks. Its grading tool requires an older operating system and a custom driver. Which option gives the instructor both controls?",
+        "A team needs temporary rented servers with permission to install its own operating system updates.",
+        [
+          "A managed application runtime",
+          "An unmanaged virtual server",
+          "A hosted grading application"
+        ],
+        "An unmanaged server gives the instructor control of the guest OS. A managed runtime lets the instructor deploy code but usually prevents driver changes."
+      ],
+      [
+        "Software as a service",
+        "Software as a service (SaaS) delivers a complete application such as webmail. The provider updates the application and its servers. The customer still decides who can sign in, what they may share and how to handle company data. A browser alone does not identify the model. All three services can have web dashboards.",
+        "A department wants ready-to-use scheduling. Its staff can manage users but cannot maintain code or servers. Which arrangement fits?",
+        "The provider updates a finished payroll application. College staff decide which employees can view each report.",
+        [
+          "Deploy a calendar on a rented VM",
+          "Build a calendar on a hosted runtime",
+          "Subscribe to a managed calendar app"
+        ],
+        "The subscription supplies a finished application. A hosted runtime still requires someone to build and maintain the calendar software."
+      ]
+    ],
+    "questions": [
+      [
+        "A laptop has 16 GB of RAM. Its host normally uses 6 GB. Two active guests each need 6 GB, and disk activity spikes while CPU use stays low. What should you try first?",
+        "Shut down one guest and compare paging",
+        "Add virtual CPU cores to both guests",
+        "Increase each guest’s disk capacity",
+        "Expand the page file on the host",
+        "The combined working set needs 18 GB. Shutting down one guest frees RAM and tests for memory pressure. A bigger virtual disk does not add physical RAM."
+      ],
+      [
+        "A provider patches the host machines behind rented servers. A customer installed Linux on an unmanaged VM and now needs a kernel update. Who schedules that work?",
+        "The customer’s guest administrator",
+        "The provider’s host administrator",
+        "The provider’s storage administrator",
+        "The provider’s network administrator",
+        "The kernel belongs to the customer’s guest OS. Updating the host does not patch software running inside a guest."
+      ],
+      [
+        "Two products both open in a browser. One lets developers upload their own code. The other provides a complete payroll system. Which pairing fits in order?",
+        "PaaS then SaaS",
+        "SaaS then IaaS",
+        "IaaS then PaaS",
+        "IaaS then SaaS",
+        "Developers supply code to a managed platform. Payroll users consume a finished application. The browser interface alone does not tell you the model."
+      ],
+      [
+        "Two guests have different CPU limits on one physical machine. Both guest operating systems report the same hardware model. Which component enforces those limits?",
+        "The host hypervisor",
+        "The guest scheduler",
+        "The virtual adapter",
+        "The guest firmware",
+        "The hypervisor distributes physical CPU time. Each guest scheduler can only divide the resources it receives among its own processes."
+      ],
+      [
+        "A college uses a hosted document editor. A former employee still sees departmental files after leaving. Which action falls to the college?",
+        "Revoke the former employee’s file access",
+        "Update the hosted application build",
+        "Patch the provider’s server software",
+        "Shorten the organization’s session timeout",
+        "The college controls access to its data. Updating the provider’s software cannot remove a permission the college granted."
+      ]
+    ],
+    "examples": [
+      [
+        "Virtualization layers",
+        "Host hardware",
+        "Hypervisor",
+        "Guest OS"
+      ],
+      [
+        "Who manages what",
+        "Provider hardware",
+        "Rented VM",
+        "Customer OS"
+      ],
+      [
+        "Hosted application",
+        "User account",
+        "Web browser",
+        "Hosted payroll"
+      ]
+    ]
+  },
+  {
+    "path": "core1",
+    "name": "Hardware and network troubleshooting",
+    "goal": "Identify the smallest safe test that separates possible causes.",
+    "ideas": [
+      [
+        "Display path",
+        "Follow the signal from an active video output through the cable to the selected monitor input. A working monitor menu confirms power. It cannot prove the correct input is selected. A separate graphics card can leave the motherboard video output inactive. Test one part at a time, using a known-good cable or display.",
+        "A monitor shows its menu and reports no signal on HDMI 1. The cable runs from an active graphics card to HDMI 2. What is the least disruptive test?",
+        "A monitor shows a menu but receives no picture after a move. Compare the selected source with the connected socket.",
+        [
+          "Select the second HDMI input",
+          "Change the display refresh rate",
+          "Try another graphics driver"
+        ],
+        "The monitor is listening to an unused input. A refresh-rate change would make sense if the monitor detected an unsupported signal."
+      ],
+      [
+        "Cooling",
+        "Watch the sequence of symptoms. Blocked airflow, a stopped fan or poor contact between a processor and its heatsink can cause heat to build under load. The processor may reduce speed to protect itself, called thermal throttling. A shutdown may follow. Stop the workload and let the device cool. Disconnect power before approved internal work.",
+        "A desktop slows during a render. CPU temperature climbs, clock speed drops and memory use stays steady. After stopping the job, which inspection best tests the likely cause?",
+        "A laptop gets slower on a soft blanket. Its fan speeds up and its clock speed falls as the temperature rises.",
+        [
+          "Check RAM module placement",
+          "Check airflow through the vents",
+          "Check storage free space"
+        ],
+        "The timing of the speed drop points to heat. Stable memory use gives little reason to change the RAM configuration."
+      ],
+      [
+        "Physical network link",
+        "An Ethernet link light normally means an adapter and switch have connected. If both ends are dark, check that both are enabled, reseat the cable and try a known-good cable on the same port. Change one variable per test. After repair, verify the original task with the user and document the symptom, fix and result.",
+        "A desktop loses wired access after a move. Both link indicators are dark. Its enabled adapter and active switch port worked before the move. Which test isolates the cable?",
+        "Both wired link indicators went dark when a desk moved. Check the patch lead before changing address settings.",
+        [
+          "Renew the workstation’s lease",
+          "Try a new cable and switch port",
+          "Swap the lead on the same port"
+        ],
+        "Keeping the port unchanged isolates the lead. Swapping two parts together could restore connectivity without identifying the fault."
+      ]
+    ],
+    "questions": [
+      [
+        "A powered projector displays its source list but no laptop picture. The laptop output works with another screen. Which check should precede changing display settings?",
+        "Match the input to the cable",
+        "Reduce the laptop resolution",
+        "Reinstall the display driver",
+        "Switch to extended mode",
+        "The source menu lets you confirm the physical path quickly. A resolution change is more useful if the projector reports an unsupported signal."
+      ],
+      [
+        "A notebook runs the same task reliably on a stand but shuts down on a cushion. Its underside is much hotter on the cushion. What should you inspect first?",
+        "Airflow at the bottom intake",
+        "Battery charge under load",
+        "Memory use during the task",
+        "Temperature of the AC adapter",
+        "The workload stays constant while the surface changes. A cushion can block intake vents and trigger thermal protection."
+      ],
+      [
+        "One of twelve desks loses Ethernet after a move. Both ends of its patch cable show no link, and neighboring desks work. What should you do before changing network settings?",
+        "Reseat the local patch lead",
+        "Renew the local address lease",
+        "Test the default gateway",
+        "Check the assigned VLAN",
+        "The missing link points to the local connection. Gateway and address tests require a working physical path."
+      ],
+      [
+        "A technician swapped a cable and moved to a new switch port at the same time. Wired service returned. Which follow-up best isolates a faulty cable?",
+        "Compare both leads on one active port",
+        "Test the new lead on two active ports",
+        "Compare both leads on different ports",
+        "Try both leads on separate computers",
+        "Use a constant port and workstation while changing only the lead. A test that also changes ports cannot separate the two possible causes."
+      ],
+      [
+        "After a cable swap the link light returns. The original ticket reported failed uploads to a course site. What should happen before closing the ticket?",
+        "Confirm an upload and record the fix",
+        "Record link speed and close the case",
+        "Confirm a gateway reply and close it",
+        "Verify a download from the same site",
+        "A link or gateway response tests only part of the path. Repeating the upload confirms the user’s original problem is resolved."
+      ]
+    ],
+    "examples": [
+      [
+        "Trace the signal",
+        "Computer output",
+        "Display cable",
+        "Monitor input"
+      ],
+      [
+        "Heat under load",
+        "Vents blocked",
+        "Temperature rises",
+        "CPU slows down"
+      ],
+      [
+        "Trace the link",
+        "Network adapter",
+        "Patch cable",
+        "Switch port"
+      ]
+    ]
+  },
+  {
+    "path": "core2",
+    "name": "Operating systems",
+    "goal": "Choose the right Windows tool for the symptom.",
+    "ideas": [
+      [
+        "Task Manager",
+        "Windows is the operating system, the software that manages the computer and runs apps. Open Task Manager with Ctrl + Shift + Esc. Its Processes tab shows running tasks (processes) and the resources each uses.\n\nThe central processing unit (CPU) executes instructions. Memory (RAM) holds data in use. Disk activity shows reading and writing to storage. A task can hold a lot of data while doing very little processing.\n\nRepeat the slow task. If disk activity spikes, sort Disk highest first and look for heavy reads or writes. For a different spike, sort that column instead. Startup apps controls which programs launch at sign-in. Disabling one there leaves it installed.",
+        "A laptop stalls during an export. Memory use reaches 97% while CPU stays at 18%. Which view should you check while it stalls?",
+        "A PC slows down only while a report runs. Compare resource use by running program.",
+        [
+          "Processes sorted by memory",
+          "Processes sorted by CPU",
+          "Startup apps sorted by impact"
+        ],
+        "The live spike is in memory. Sorting by CPU could miss a program holding a large amount of data without doing much processing."
+      ],
+      [
+        "Device Manager",
+        "Device Manager shows whether Windows detects a device, its status and the installed driver version. A device error after an update is stronger evidence than a newer driver simply being available. If the previous driver is still available, an approved rollback followed by a retest can isolate the change.",
+        "A headset fails in two apps after a driver update. Before changing software, what would tell you whether Windows can start the headset?",
+        "Compare the installed display driver with the version listed on a working machine.",
+        [
+          "Check the meeting app’s CPU use",
+          "Inspect the audio device’s status",
+          "Review the audio app’s launch time"
+        ],
+        "The device status shows whether the driver started. Both apps rely on that driver, so a single app’s resource use is a weaker clue."
+      ],
+      [
+        "Event Viewer",
+        "Event Viewer keeps time-stamped records after a failure ends. Look in Application for program crashes and System for drivers and services. Filter by the reported time and source. Compare more than one incident. A warning that also appears during healthy periods is weak evidence on its own.",
+        "A printing service stopped twice overnight and now works. Which comparison could reveal what happened just before both stops?",
+        "Reconstruct the events around a service outage that ended before the morning shift.",
+        [
+          "Application errors since sign-in",
+          "Current activity of the print service",
+          "System events around both outages"
+        ],
+        "Service failures belong in the System log. A current activity sample cannot reconstruct two earlier failures."
+      ]
+    ],
+    "questions": [
+      [
+        "A Windows laptop is slow for two minutes after sign-in. You want to identify which process is keeping the disk busy during that interval. Where should you look?",
+        "Task Manager’s Processes tab",
+        "Task Manager’s Startup apps tab",
+        "Event Viewer’s Application log",
+        "Task Manager’s Performance tab",
+        "Processes shows live disk activity. Startup impact can suggest candidates but cannot confirm which one is using the disk right now."
+      ],
+      [
+        "A new webcam driver was installed yesterday. All three video apps now fail. The previous driver is available and an approved test is scheduled. Which change best tests the suspected cause?",
+        "Roll back the camera driver",
+        "Repair the default video app",
+        "Disable one app at startup",
+        "Reset one app’s permissions",
+        "Rolling back changes the common component that just changed. Repairing one app cannot explain the failures in the other two."
+      ],
+      [
+        "Two users report that a drawing tool closed at 09:12 and 14:25. What would best show whether both failures involved the same component?",
+        "Application errors at both times",
+        "System warnings from the last boot",
+        "Memory use on the next launch",
+        "App versions on both PCs",
+        "Compare the program’s source and errors in both time windows. Boot warnings relate to a different event and may be unrelated."
+      ],
+      [
+        "A USB scanner disappears from two applications. Which observation most strongly supports investigating its driver before repairing either app?",
+        "The device reports a driver start error",
+        "An updated scanner driver is available",
+        "The scanner app logs a connection loss",
+        "The scanner appears twice in one app’s device list",
+        "The start error identifies a failure at the device layer. A lost connection describes the symptom, and an available update is not proof of a fault."
+      ],
+      [
+        "Each night a service logs a warning at 02:00. A user reports a crash on just two nights. Which check best tests whether the warning matters?",
+        "Compare event timing on good and bad nights",
+        "Count all warnings for that service this month",
+        "Check the service status after the next boot",
+        "Compare the warning codes from the two crashes",
+        "Matching the actual crash times to events on healthy nights helps rule out routine warnings. A monthly count gives no timing relationship."
+      ]
+    ],
+    "examples": [
+      [
+        "Investigate a slowdown",
+        "Repeat the task",
+        "Sort the busiest resource",
+        "Identify the process"
+      ],
+      [
+        "After a device update",
+        "Check status",
+        "Inspect driver",
+        "Test rollback"
+      ],
+      [
+        "Build a timeline",
+        "Note crash time",
+        "Filter event log",
+        "Compare errors"
+      ]
+    ]
+  },
+  {
+    "path": "core2",
+    "name": "Security",
+    "goal": "Protect sign-ins, permissions and data on lost devices.",
+    "ideas": [
+      [
+        "Multifactor authentication",
+        "Multifactor authentication (MFA) combines different kinds of proof. Passwords, PINs and secret answers are all knowledge. A registered security key or a code from a registered authenticator app shows possession. A fingerprint is a physical trait. Count categories rather than screens. Deny unexpected sign-in requests and report them through an official channel.",
+        "A portal already asks for a password and a PIN. Which replacement for the PIN would add a different kind of proof?",
+        "A password leak should leave an outsider unable to sign in without a registered device.",
+        [
+          "A code from a registered authenticator",
+          "A second password changed each week",
+          "A randomly selected security answer"
+        ],
+        "The authenticator checks possession. Rotating a second password makes it harder to guess but still checks knowledge."
+      ],
+      [
+        "Least privilege",
+        "Least privilege means giving only the actions, resources and time needed. A viewer can read, an editor can change files and an administrator can manage access. Use standard accounts for daily work. Review group permissions after transfers and remove temporary rights when the assignment ends.",
+        "A contractor must correct one file today and has no other duties. Which grant meets the whole request with the least extra access?",
+        "A reporting tool needs to read a single event log without changing it.",
+        [
+          "View the whole folder until tomorrow",
+          "Edit that file until the end of today",
+          "Edit the project folder for one day"
+        ],
+        "Viewing cannot make the correction. Folder-wide editing would allow unrelated changes. Limit the action, scope and duration together."
+      ],
+      [
+        "Disk encryption",
+        "Full-disk encryption protects a locked volume when a powered-off laptop or drive is stolen. An unlocked session already has access, so lock the screen when stepping away. Before enabling encryption, arrange separate, approved storage for recovery keys. Authorized staff must be able to retrieve a key if the device cannot start.",
+        "A laptop drive is removed and connected to another computer. Which control would still protect the saved documents there?",
+        "A clinic must keep data unreadable if someone takes a powered-off tablet’s storage.",
+        [
+          "Require a key at Windows sign-in",
+          "Set a short automatic screen lock",
+          "Encrypt the volume before deployment"
+        ],
+        "Encryption protects the stored data even outside the original laptop. Its sign-in and idle lock apply only to sessions on that laptop."
+      ]
+    ],
+    "questions": [
+      [
+        "A payroll portal already checks a password. Which second step would still require something the user has, even if someone learned all of the user’s memorized secrets?",
+        "Touch a registered hardware key",
+        "Enter a separate transaction PIN",
+        "Answer a randomly chosen challenge question",
+        "Enter a second account password",
+        "A registered key proves possession. A PIN and a memorized answer are both additional knowledge checks."
+      ],
+      [
+        "A monitoring service reads one audit log and sends a daily count. Another service rotates the files. Which local permission should the monitor receive?",
+        "Read the audit log",
+        "Modify the audit log",
+        "Read all service logs",
+        "Manage the audit log",
+        "Rotation is a separate job. Giving the monitor write access or access to unrelated logs exceeds its task."
+      ],
+      [
+        "A laptop fails before Windows starts. A technician needs the drive recovery key, and the laptop bag is missing. Which prior arrangement supports secure recovery?",
+        "A restricted company key vault",
+        "A protected file on the locked drive",
+        "A sealed copy in the laptop bag",
+        "A copy on the same encrypted SSD",
+        "The vault remains accessible to authorized staff independently of the laptop. A key inside the locked volume cannot unlock itself."
+      ],
+      [
+        "An encrypted laptop remains signed in at a shared counter. Staff need protection during brief absences without closing their applications. What should they do before leaving?",
+        "Lock the active session",
+        "Enable a second sign-in factor",
+        "Rotate the drive recovery key",
+        "Turn off the display",
+        "The current session has already unlocked the files. A second factor helps at sign-in but does not lock an open desktop."
+      ],
+      [
+        "A technician’s temporary assignment ends early. Her normal account is still needed and a special support group grants the extra rights. What should change now?",
+        "Remove her support group membership",
+        "Change her normal sign-in password",
+        "Wait for the original access expiry",
+        "End her current support session",
+        "Removing the group grant ends access now. A password change leaves permissions intact, and waiting extends the unnecessary access."
+      ]
+    ],
+    "examples": [
+      [
+        "Two factors",
+        "Password",
+        "Security key",
+        "Access granted"
+      ],
+      [
+        "Time-limited access",
+        "Approve request",
+        "Grant read access",
+        "Revoke on expiry"
+      ],
+      [
+        "Protect a lost drive",
+        "Device off",
+        "Drive encrypted",
+        "Key required"
+      ]
+    ]
+  },
+  {
+    "path": "core2",
+    "name": "Software troubleshooting",
+    "goal": "Choose a reversible test based on when and where a failure occurs.",
+    "ideas": [
+      [
+        "Application repair",
+        "When one application fails for multiple accounts on the same PC, check shared files, requirements and recent installation changes. For damaged files, use the vendor’s repair option after protecting local work. A reset or reinstall can erase unsynced data. Verify the fix by repeating the exact task that failed with the user.",
+        "A billing tool opens, but every account gets a missing component error when exporting after an interrupted update. Local files are backed up. What should you try first?",
+        "One program reports a missing shared library for all users after a failed update.",
+        [
+          "Repair the shared application files",
+          "Reset the first user’s preferences",
+          "Rebuild the user’s export folder"
+        ],
+        "All users depend on the same damaged component. A single account’s preferences cannot account for the shared failure."
+      ],
+      [
+        "User profile",
+        "A user profile holds settings and data for one account. Compare the same task in an authorized test profile on the same computer. If it works there, check the affected user’s preferences and permissions before changing shared files. Preserve local files and verify recovery before resetting or replacing a profile.",
+        "A browser loses bookmarks on one PC. Which comparison best separates an account-specific problem from a problem with the installed browser?",
+        "The same spreadsheet works in a test account, but one analyst’s personalized menus are missing.",
+        [
+          "Try another browser on a second PC",
+          "Try a test account on the same PC",
+          "Try the original account after a reboot"
+        ],
+        "A second profile changes the user while keeping the PC and installed browser constant. A reboot keeps the same profile."
+      ],
+      [
+        "Startup software",
+        "Startup software runs automatically at sign-in or boot. An approved clean boot temporarily removes optional startup apps and services from the test. Record the original settings. If performance improves, restore items one at a time or in small groups and repeat the test. Narrow any failing group before restoring normal settings.",
+        "A laptop signs in quickly during a clean boot. Restoring a group of four optional tools brings back the delay. Which test narrows the cause?",
+        "A sign-in delay appears only when background utilities load automatically.",
+        [
+          "Retest all optional tools together",
+          "Retest with the entire group disabled",
+          "Retest the four tools individually"
+        ],
+        "Testing the four separately can identify one trigger. Disabling them all again confirms only that the group matters."
+      ]
+    ],
+    "questions": [
+      [
+        "A photo editor fails for all users after a partial update. Its installer reports missing program files. Other editors open the same photos. What best targets the fault after a backup?",
+        "Use the installer’s repair option",
+        "Reset the default image viewer",
+        "Restore one user’s settings",
+        "Rebuild the image thumbnail cache",
+        "Missing shared files point to the installation. A default viewer changes how files open, not whether this editor’s components exist."
+      ],
+      [
+        "A design app forgets one person’s shortcuts after closing. Which test would best show whether the issue follows the profile?",
+        "Save and reopen shortcuts as a test user here",
+        "Repeat the launch in the same profile here",
+        "Try a different app under a test account",
+        "Launch the same app on another PC as a test user",
+        "The same app and PC isolate the account as the variable. A different app introduces another explanation."
+      ],
+      [
+        "An approved clean boot stops a crash. Twelve startup items are disabled. Which method will narrow the cause without losing the original configuration?",
+        "Record and restore small groups between tests",
+        "Reinstall the program before restoring items",
+        "Restore all twelve before repeating the task",
+        "Restore all twelve and disable a different service",
+        "A failed test after restoring one group limits the suspects to that group or its interactions. Restoring all twelve loses that distinction."
+      ],
+      [
+        "A notes app stores two weeks of offline edits. Its reset option removes app data. What must be confirmed before a reset?",
+        "A recoverable copy includes the latest edits",
+        "The original installer is still available",
+        "The account accepts the current password",
+        "The app appears in the last system backup",
+        "A working account or installer can restore access to the app without restoring the missing notes. Verify the actual edits in a backup."
+      ],
+      [
+        "A finance app previously crashed only when saving a PDF to a shared folder. Which result best justifies closing the ticket?",
+        "The user saves and opens a PDF in that folder",
+        "The user saves a local copy of the document",
+        "The app passes the installer’s repair checks",
+        "The user opens an existing PDF from that share",
+        "The original workflow exercises PDF creation and shared storage together. A local save avoids the path that failed."
+      ]
+    ],
+    "examples": [
+      [
+        "Repair sequence",
+        "Back up files",
+        "Repair installation",
+        "Repeat task"
+      ],
+      [
+        "Isolate the scope",
+        "One PC",
+        "Try test account",
+        "Compare results"
+      ],
+      [
+        "Isolate a conflict",
+        "Clean boot",
+        "Restore one group",
+        "Retest"
+      ]
+    ]
+  },
+  {
+    "path": "core2",
+    "name": "Operational procedures",
+    "goal": "Make support work safe, reversible and understandable to a colleague.",
+    "ideas": [
+      [
+        "Change control",
+        "Change control defines who approves a change, who is affected and when the work can happen. Agree on a success test, a measurable stop condition and a rollback owner before rollout. A failed stop condition triggers the approved recovery plan, even if the installer reports success. Record the result before expanding the rollout.",
+        "A rollout plan says to revert after two failed test prints. The installer reports success, but both test jobs failed. Which response follows the plan?",
+        "A proposed update needs a maintenance window, a decision owner and a reason to revert.",
+        [
+          "Stop and begin the agreed rollback",
+          "Repeat the pilot on another floor",
+          "Wait for the next deployment window"
+        ],
+        "The agreed test measures service, not installer status. A second pilot would expose more users after the stop condition was met."
+      ],
+      [
+        "Backup verification",
+        "A successful backup job shows that a copy operation ran. Verify recovery by restoring representative files into an isolated location. Check their contents, dates and usability against known originals. Keep production files untouched. Include a recent change in the sample so that a readable but stale copy cannot pass.",
+        "A backup restores all expected filenames. Which test best shows that yesterday’s revisions can actually be recovered?",
+        "A team needs proof that an archived spreadsheet still opens with its latest changes.",
+        [
+          "Compare the number of files in each folder",
+          "Open the restored files and compare revisions",
+          "Compare the reported sizes of both backups"
+        ],
+        "Filenames, counts and sizes can stay the same after a change. Reading the restored content tests the revision that matters."
+      ],
+      [
+        "Ticket documentation",
+        "A useful ticket states the symptom, affected users, business impact and time. Record each test and outcome, what is still uncertain, the next step and its owner. Separate observations from guesses. Keep passwords and unrelated personal information out of notes and screenshots. Treat active session tokens like passwords and redact them from screenshots. At closure, record how the user verified the fix.",
+        "Several staff cannot print. A test page works locally, but network jobs still fail. Which handoff best helps the next shift?",
+        "A technician needs the exact error, previous tests and name of the person handling the next check.",
+        [
+          "Record a printer fault and schedule a replacement",
+          "Attach the print logs and list the printer model",
+          "Record both results and name who tests the queue"
+        ],
+        "The two results narrow the fault and the owner keeps the next step clear. A hardware diagnosis is premature when local output works."
+      ]
+    ],
+    "questions": [
+      [
+        "A change plan lists the approved window, affected users, success test and rollback steps. Two technicians disagree about when to revert. What is missing?",
+        "A measurable stop condition",
+        "A longer maintenance window",
+        "An updated list of affected users",
+        "A second change approver",
+        "A stop condition tells both technicians when to use the rollback steps. More time cannot define which result counts as failure."
+      ],
+      [
+        "A team needs to confirm that its nightly backup contains usable files without risking this morning’s work. Which test fits?",
+        "Restore and inspect samples in a test folder",
+        "Restore sample files over the live versions",
+        "Compare the backup catalog with the live list",
+        "Compare file counts with the backup log",
+        "An isolated restore tests readability without replacing newer files. A catalog can list files whose contents cannot be recovered."
+      ],
+      [
+        "The night shift inherits a payment failure at two sites. Which ticket entry lets the next technician continue without guessing what has already been tried?",
+        "Scope, test outcomes and next owner",
+        "Affected sites, asset tags and contacts",
+        "Likely cause, error code and ticket age",
+        "Priority, model and affected users",
+        "Outcomes prevent repeated tests and ownership clarifies the handoff. Asset details alone leave the investigation state unclear."
+      ],
+      [
+        "A rollout’s approved rollback trigger is three failed logins. The first pilot produces four failures, although the update tool reports success. Which evidence should determine the next step?",
+        "The pilot’s login failure count",
+        "The installer’s completion status",
+        "The maintenance window remaining",
+        "The update completion rate",
+        "The measured failure count crossed the agreed threshold. A completed install does not establish that people can sign in."
+      ],
+      [
+        "A screenshot includes a useful error, a session token and an unrelated student record. What should accompany the escalation?",
+        "A redacted image showing the error",
+        "A copy with the token alone hidden",
+        "The full image in an internal ticket",
+        "An image with the student name hidden",
+        "The error is relevant. Both the token and unrelated personal data should be removed, even when support staff are the recipients."
+      ]
+    ],
+    "examples": [
+      [
+        "Controlled rollout",
+        "Approval",
+        "Change window",
+        "Verify or revert"
+      ],
+      [
+        "Restore drill",
+        "Backup copy",
+        "Isolated restore",
+        "Verify files"
+      ],
+      [
+        "Shift handoff",
+        "Record impact",
+        "List tests",
+        "Name next owner"
+      ]
+    ]
+  },
+  {
+    "path": "net",
+    "name": "Networking concepts",
+    "goal": "Read an IPv4 prefix and predict where a packet goes.",
+    "ideas": [
+      [
+        "Subnet prefix",
+        "An IPv4 /26 leaves six host bits. There are 64 addresses per block, usually 62 usable host addresses. In 192.0.2.64/26, the network is .64, the broadcast is .127 and hosts are .65 through .126.",
+        "What determines the boundary between network and host bits?",
+        "Planning · Determine whether .70 and .100 fall in the same /26 block."
+      ],
+      [
+        "Default route",
+        "A router uses the most specific matching route first. A default route, written 0.0.0.0/0 for IPv4, provides a fallback for destinations with no more specific match.",
+        "Which entry supplies the fallback when a routing table has no specific destination match?",
+        "Routing · A destination outside every listed specific prefix still needs a path."
+      ],
+      [
+        "Name resolution",
+        "DNS maps names to records. An A record points to an IPv4 address and an AAAA record points to IPv6. A successful name lookup is separate from a successful application connection.",
+        "Which service should you check when an address works but its name cannot be resolved?",
+        "Support · The resolver returns an outdated A record for a server."
+      ]
+    ],
+    "questions": [
+      [
+        "How many usable host addresses are in a conventional IPv4 /26 subnet?",
+        "62",
+        "64",
+        "126",
+        "Six host bits give 64 total addresses. Subtract the network and broadcast addresses."
+      ],
+      [
+        "Which address belongs to the same /26 block as 192.0.2.70?",
+        "192.0.2.110",
+        "192.0.2.63",
+        "192.0.2.128",
+        "The block containing .70 covers .64 through .127."
+      ],
+      [
+        "A router knows a matching /24 route and a default route. Which is selected under normal longest-prefix forwarding?",
+        "The /24 route",
+        "The default route",
+        "Both equally because they match",
+        "A matching /24 is more specific than /0."
+      ],
+      [
+        "Which DNS record directly maps a host name to an IPv6 address?",
+        "AAAA",
+        "A",
+        "MX",
+        "AAAA carries an IPv6 address. A carries IPv4 and MX identifies a mail exchanger."
+      ],
+      [
+        "A host resolves a server name correctly but cannot open its application. What has been established?",
+        "Name resolution worked for that query",
+        "The entire application path works",
+        "The server is guaranteed to be offline",
+        "Getting a correct DNS response confirms only the lookup."
+      ]
+    ],
+    "examples": [
+      [
+        "192.0.2.64 /26",
+        "Network .64",
+        "Hosts .65–.126",
+        "Broadcast .127"
+      ],
+      [
+        "Route selection",
+        "Destination IP",
+        "Longest match",
+        "Next hop"
+      ],
+      [
+        "IPv6 lookup",
+        "www.example",
+        "AAAA record",
+        "2001:db8::20"
+      ]
+    ]
+  },
+  {
+    "path": "net",
+    "name": "Network implementation",
+    "goal": "Choose how to carry traffic within and between VLANs.",
+    "ideas": [
+      [
+        "Access port",
+        "A typical access port connects an endpoint to one untagged data VLAN. The access VLAN determines its broadcast domain. Check the intended assignment when moving a workstation.",
+        "Which port type generally serves one ordinary workstation on one untagged VLAN?",
+        "Desk port · One printer needs only the staff VLAN."
+      ],
+      [
+        "Trunk link",
+        "A trunk can carry multiple VLANs across one link using 802.1Q tags. Both ends must agree on the allowed VLANs and native VLAN behavior.",
+        "Which link type carries multiple VLANs between two switches?",
+        "Uplink · Staff and guest VLANs must traverse one cable between switches."
+      ],
+      [
+        "Inter-VLAN routing",
+        "Traffic between different IP subnets needs a Layer 3 forwarding device. A router or Layer 3 switch can supply gateways and enforce policy between VLANs.",
+        "Which function lets an authorized host in one VLAN reach a server in another subnet?",
+        "Service request · Permit an approved connection between two routed VLANs."
+      ]
+    ],
+    "questions": [
+      [
+        "Two switches carry three VLANs over one cable. What identifies each tagged frame’s VLAN?",
+        "802.1Q tag",
+        "The sender’s IP subnet mask",
+        "The switch’s default gateway address",
+        "An 802.1Q tag includes a VLAN identifier."
+      ],
+      [
+        "Only VLAN 30 fails across an otherwise working trunk. Which setting should be checked first?",
+        "The allowed VLAN list at both ends",
+        "The DNS search suffix on the clients",
+        "The physical speed of the working trunk",
+        "An omitted VLAN can break one broadcast domain while others work."
+      ],
+      [
+        "A moved workstation joins the wrong subnet and the port is configured for one VLAN. What should you verify?",
+        "Access VLAN assignment",
+        "The public resolver IP address",
+        "The switch management subnet",
+        "The access port determines which data VLAN receives untagged traffic."
+      ],
+      [
+        "A server and client are on different subnets. What enables communication if policy permits?",
+        "A Layer 3 gateway",
+        "An 802.1Q trunk without routing",
+        "An extra Layer 2 switch",
+        "Routing is necessary between subnets."
+      ],
+      [
+        "What configuration mismatch can place untagged traffic into different VLANs at each end of a trunk?",
+        "Native VLAN mismatch",
+        "Different DHCP lease durations",
+        "Different management IP addresses",
+        "Each end maps untagged traffic to its configured native VLAN."
+      ]
+    ],
+    "examples": [
+      [
+        "Untagged traffic",
+        "Printer",
+        "Access port",
+        "VLAN 20"
+      ],
+      [
+        "Tagged uplink",
+        "Switch A",
+        "VLANs 10 and 20",
+        "Switch B"
+      ],
+      [
+        "Permitted routed path",
+        "VLAN 10",
+        "Layer 3 gateway",
+        "VLAN 20"
+      ]
+    ]
+  },
+  {
+    "path": "net",
+    "name": "Network operations",
+    "goal": "Match an operational question to the right monitoring source.",
+    "ideas": [
+      [
+        "Performance baseline",
+        "A baseline captures typical behavior over comparable periods. A daily backup spike can be normal. Compare the same time and workload before treating a number as an incident.",
+        "Which reference tells you whether a regular traffic spike is unusual?",
+        "Capacity planning · Compare this Monday morning with the preceding four Mondays."
+      ],
+      [
+        "SNMP metrics",
+        "SNMP can collect interface counters and device measurements. Compare counter changes over an interval to understand current behavior. Prefer authenticated, encrypted SNMPv3 where supported. The SNMPv3 level authPriv provides both authentication and encryption.",
+        "Which source provides periodic interface error counters?",
+        "Switch health · Measure the increase in discarded packets over five minutes."
+      ],
+      [
+        "Syslog events",
+        "Syslog carries time-stamped messages such as interface state changes. Consistent device clocks and time zones make events from several systems easier to correlate.",
+        "Which source records that an interface changed state at a specific moment?",
+        "Timeline · Determine which interface reported a link-down event at 09:14."
+      ]
+    ],
+    "questions": [
+      [
+        "Utilization reaches 80 percent every night at the scheduled backup time. What is the most useful comparison?",
+        "Normal utilization during previous backups",
+        "The lowest utilization from a holiday",
+        "The building’s average daily bandwidth",
+        "Equivalent workloads provide a meaningful baseline."
+      ],
+      [
+        "An interface counter rises from 100 to 160 discards in five minutes. What is the average per minute?",
+        "12",
+        "32",
+        "60",
+        "The interval adds 60 discards. Divide by five minutes."
+      ],
+      [
+        "Which SNMPv3 security level provides authentication and encryption?",
+        "authPriv",
+        "authNoPriv",
+        "noAuthNoPriv",
+        "Privacy encrypts the data and authentication verifies the sender."
+      ],
+      [
+        "Two devices show the same incident eight minutes apart. What should be checked before inferring a delay?",
+        "Clock synchronization and time zones",
+        "Interface negotiation settings",
+        "The retention period for archived messages",
+        "Inconsistent clocks can create misleading event order."
+      ],
+      [
+        "Which source best establishes when a router reported an interface transition?",
+        "A time-stamped syslog message",
+        "A five-minute average traffic graph",
+        "The current interface speed",
+        "An event record can establish when the device reported a change."
+      ]
+    ],
+    "examples": [
+      [
+        "Compare like periods",
+        "Previous Mondays",
+        "This Monday",
+        "Check deviation"
+      ],
+      [
+        "Discards in 5 minutes",
+        "Start at 100",
+        "End at 160",
+        "12 per minute"
+      ],
+      [
+        "Event delivery",
+        "Interface down",
+        "Syslog collector",
+        "Analyst timeline"
+      ]
+    ]
+  },
+  {
+    "path": "net",
+    "name": "Network security",
+    "goal": "Distinguish separation, traffic policy and admission controls.",
+    "ideas": [
+      [
+        "Segmentation",
+        "Group devices into separate zones to reduce unnecessary reachability. VLANs separate Layer 2 broadcast domains. Apply routing policy between zones to enforce the intended boundaries.",
+        "Which design choice places guest devices and payment devices into different network zones?",
+        "Design request · Separate visitor devices from business endpoints."
+      ],
+      [
+        "Access control list",
+        "An ACL evaluates traffic against rules using fields such as source, destination and protocol. On a first-match platform, an earlier matching rule determines the result. Review policy in an approved lab before deployment.",
+        "Which control evaluates traffic against an ordered permit or deny policy?",
+        "Policy review · Check whether a source and destination match an approved traffic rule."
+      ],
+      [
+        "Network access control",
+        "Network access control evaluates a device or identity before granting a level of network access. An unrecognized device may be placed in a restricted onboarding network. 802.1X supports port-based authentication.",
+        "Which control decides whether an endpoint can join the corporate network based on identity or posture?",
+        "Admission review · Only authenticated, compliant devices should receive normal access."
+      ]
+    ],
+    "questions": [
+      [
+        "Guest and employee devices share a broadcast domain. What design change separates them?",
+        "Assign separate VLANs",
+        "Assign two DNS suffixes",
+        "Use two address pools on the same unsegmented network",
+        "Different VLANs create distinct broadcast domains."
+      ],
+      [
+        "Which statement about two VLANs is accurate?",
+        "Routing policy determines permitted communication between them",
+        "They are always unable to communicate",
+        "They must share one IPv4 subnet",
+        "VLAN separation alone does not define every routed access decision."
+      ],
+      [
+        "On a first-match ACL, which matching rule decides the result?",
+        "The earliest matching rule",
+        "The last matching rule",
+        "The matching rule with the most specific subnet",
+        "First-match evaluation stops at the first applicable entry."
+      ],
+      [
+        "What is the purpose of 802.1X at a wired edge port?",
+        "Authenticate access to the network",
+        "Distribute IP addresses",
+        "Resolve names to addresses",
+        "802.1X provides port-based network access control."
+      ],
+      [
+        "A new laptop has not completed organizational checks. What is a reasonable policy outcome?",
+        "Restrict it to the approved onboarding network",
+        "Assign normal access based on its device name",
+        "Treat possession of an Ethernet cable as authorization",
+        "Restricted access permits remediation while limiting exposure."
+      ]
+    ],
+    "examples": [
+      [
+        "Separate guest access",
+        "Guest device",
+        "Guest VLAN",
+        "Internet gateway"
+      ],
+      [
+        "First-match policy",
+        "Packet fields",
+        "First matching rule",
+        "Permit or deny"
+      ],
+      [
+        "Device admission",
+        "Identity check",
+        "Posture check",
+        "Assign access"
+      ]
+    ]
+  },
+  {
+    "path": "net",
+    "name": "Network troubleshooting",
+    "goal": "Separate delay, variation and missing packets using measured evidence.",
+    "ideas": [
+      [
+        "Latency",
+        "Latency is the time a packet takes to travel. A round-trip measurement includes both directions. A remote path can have high delay even when packets arrive consistently.",
+        "Which measure describes how long a network exchange takes?",
+        "Dashboard A · Every response takes roughly 240 ms on a path that normally takes 35 ms."
+      ],
+      [
+        "Jitter",
+        "Jitter describes variation in packet delay. A call may sound uneven when some packets arrive much later than others, even if the average delay appears acceptable.",
+        "Which measure captures changing packet delay during a call?",
+        "Dashboard B · Successive delays swing from 12 ms to 108 ms and back without missing packets."
+      ],
+      [
+        "Packet loss",
+        "Loss is the fraction of expected packets that do not arrive. Compare endpoints and counters before assigning a cause. A single unanswered diagnostic probe does not prove an application outage.",
+        "Which metric measures expected packets missing at the receiver?",
+        "Dashboard C · The sender transmits 500 packets but the receiver counts only 485."
+      ]
+    ],
+    "questions": [
+      [
+        "A controlled stream sends 500 packets and 485 arrive. What is the loss rate?",
+        "3 percent",
+        "15 percent",
+        "97 percent",
+        "Fifteen packets are missing. Fifteen divided by 500 is 0.03."
+      ],
+      [
+        "A path has consistent 230 ms delays and no missing packets. What stands out?",
+        "High latency",
+        "High jitter",
+        "Packet loss",
+        "The delay is consistently high while the variation is small."
+      ],
+      [
+        "Voice packets arrive at very uneven intervals. Which metric should be investigated first?",
+        "Jitter",
+        "Average throughput alone",
+        "DNS cache lifetime",
+        "Variation in delay can disrupt real-time audio."
+      ],
+      [
+        "A single diagnostic probe receives no reply but the application works. What is the most defensible conclusion?",
+        "More evidence is needed to confirm application loss",
+        "All application traffic is being dropped",
+        "The endpoint has lost every route",
+        "Diagnostic traffic may be treated differently from application traffic."
+      ],
+      [
+        "An intermittent fault affects one floor. What should you establish before replacing shared equipment?",
+        "Which users, paths and times share the symptom",
+        "Which router has the newest firmware",
+        "The average utilization of every building combined",
+        "Defining scope helps isolate the common component and limits unnecessary disruption."
+      ]
+    ],
+    "examples": [
+      [
+        "Round trip",
+        "Request at 0 ms",
+        "Remote reply",
+        "Return at 240 ms"
+      ],
+      [
+        "Consecutive packet delays",
+        "12 ms",
+        "108 ms",
+        "18 ms"
+      ],
+      [
+        "Measured loss",
+        "500 sent",
+        "485 received",
+        "3% missing"
+      ]
+    ]
+  }
+]

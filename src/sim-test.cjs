@@ -1,0 +1,43 @@
+// Uses only Node built-ins. Exercises the same scripts the app embeds.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
+const {W,E}=vm.runInNewContext(['sim-world','sim-engine'].map(n=>fs.readFileSync(__dirname+'/'+n+'.js','utf8')).join('\n')+'\n;({W:SignalWorld,E:SignalEngine})',{structuredClone})
+const eq=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b))
+let faults=new Set(),targets=new Set()
+for(let seed=1;seed<=100;seed++){
+ const w=W.unfamiliar(seed),r=E.make('Standard',seed),k=w.byKey
+ eq(W.unfamiliar(seed),w);assert.equal(Object.keys(w.byId).length,w.rows.length)
+ targets.add(w.truth.host);faults.add(w.truth.fail)
+ let s=E.blank()
+ const act=(t,d)=>E.apply(r,w,s,t,d)
+ const pin=a=>act('pin',{id:k[a]})
+ act('start');act('open',{id:k.a});pin('a');act('callback')
+ assert(!E.row(w,s,k.x));act('open',{id:k.v});pin('v')
+ assert(s.fault);assert(!s.verified);assert(E.requireSubmit(w,s))
+ const decision=act('contain',{n:3}).id
+ act('rebuild');act('undo')
+ assert.equal(s.integrity,45);assert(!s.isolated.length);assert(s.loss>=80)
+ const correct=()=>{
+  act('diagnose');pin('h')
+  act('claim',{text:'Confirm the active session and relay error.',ids:[k.h,k.a],level:0})
+  act('draft',{key:'plan',value:'Correct the mismatched configuration only.'})
+  act('config',{value:[0,0,0]})
+  assert(!E.row(w,s,k.x))
+  act('test');assert(E.row(w,s,k.x));pin('x')
+  act('draft',{key:'fix',value:'Verified the restored queue with a marker.'})
+  act(seed%2?'contain':'revoke',{n:w.truth.bad,text:w.session})
+  act('send',{intent:2,to:0,text:'Session misuse confirmed and access restricted for review.'})
+  for(const [key,value] of Object.entries({host:w.truth.host,session:w.session,cause:w.truth.fail+1,verdict:2,time:w.stamp(w.truth.time),cite:[k.a,k.v,k.x,k.h],conclusion:'The denied session exported an internal record.',impact:'A local staging export occurred.',advice:'The lead should review transfer metadata.'}))act('report',{key,value})
+  act('submit')
+  eq(E.replay(r,w),s)
+ }
+ correct()
+ const first=JSON.stringify(r.receipts[0])
+ assert(r.receipts[0].score.total<100)
+ s=E.fork(r,w,decision);assert.equal(s.integrity,100);correct()
+ assert.equal(first,JSON.stringify(r.receipts[0]));assert.equal(r.receipts[1].score.total,100)
+ assert(E.replay(r,w,r.receipts[0].head).damage)
+ const exam=E.make('Exam',seed),other=E.blank()
+ assert.throws(()=>E.apply(exam,w,other,'hint'));assert.throws(()=>E.fork(exam,w,decision))
+}
+assert.equal(faults.size,2)
+console.log('100 seeds · '+targets.size+' hosts · both faults · alternate containment · immutable results · identical replay · rewind passed')

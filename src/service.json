@@ -1,0 +1,1208 @@
+[
+  {
+    "title": "Battery falls during video export",
+    "code": "5.4",
+    "ticket": "Ari's editing laptop loses charge at desk 7 despite the dock's power light. Keep both displays and sustain a 20-minute export without draining the battery.",
+    "tools": [
+      [
+        "Dock label",
+        "Input 100 W. Reserves 35 W for peripherals. Maximum to laptop 65 W."
+      ],
+      [
+        "Laptop power report",
+        "Dock negotiated 65 W. Export demand 83 W. Approved direct adapter 100 W. Manufacturer permits simultaneous dock and direct adapter, preferring direct power."
+      ],
+      [
+        "Battery report",
+        "Full charge capacity 58 Wh. Design capacity 60 Wh. No battery warnings."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Host power shortfall",
+        "The workload exceeds the power delivered to the laptop by 18 W."
+      ],
+      [
+        "Failed dock negotiation",
+        "The negotiated value matches the dock's stated maximum."
+      ],
+      [
+        "Worn battery cells",
+        "Even a new battery would discharge when demand exceeds input."
+      ]
+    ],
+    "action": [
+      [
+        "Use the approved direct adapter with the dock",
+        "This laptop can take its power separately while the dock handles displays."
+      ],
+      [
+        "Swap in another identical dock",
+        "Its host limit would still be 65 W."
+      ],
+      [
+        "Replace the battery pack",
+        "Opening the laptop adds risk and leaves the same power deficit."
+      ]
+    ],
+    "retest": [
+      [
+        "Repeat the export with both displays and log charge",
+        "Exercise the original load for the full interval."
+      ],
+      [
+        "Compare charge after 20 minutes idle",
+        "Idle demand can fit under the old limit."
+      ],
+      [
+        "Confirm the dock light stays on",
+        "The light was on during the failure too."
+      ]
+    ],
+    "after": "20-minute export · Both displays active · Direct adapter 100 W · Battery 61% to 66%.",
+    "resolution": "Documented the dock's host limit and verified sustained operation on approved direct power.",
+    "hints": [
+      "Watts measure the rate of energy delivery. Compare demand with the output to the laptop.",
+      "Subtract the dock's own allowance before comparing with export demand."
+    ]
+  },
+  {
+    "title": "New memory runs in one channel",
+    "code": "5.1",
+    "ticket": "Mina's desktop now shows 32 GB but still runs memory-intensive reports slowly. Restore dual-channel operation using the installed parts.",
+    "tools": [
+      [
+        "System firmware",
+        "32 GB detected. Two matched 16 GB DDR5 modules. Channel mode single. Slots A1 and A2 occupied."
+      ],
+      [
+        "Board manual",
+        "Memory channels A and B. Two matching modules must occupy A2 and B2. Power isolation and static precautions required."
+      ],
+      [
+        "Storage health",
+        "Startup SSD reports normal health and 180 GB free."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Both modules use channel A",
+        "The two detected modules share the same data path."
+      ],
+      [
+        "A module is missing",
+        "Both modules and all 32 GB are visible."
+      ],
+      [
+        "Wrong memory generation",
+        "The board supports the detected DDR5 pair."
+      ]
+    ],
+    "action": [
+      [
+        "Power down, unplug, use static protection and move A1 to B2",
+        "The resulting A2 and B2 placement follows this board's manual."
+      ],
+      [
+        "Move A2 to B2 after isolation",
+        "A1 and B2 would ignore the documented placement."
+      ],
+      [
+        "Raise memory voltage",
+        "Changing voltage risks instability and does not change channel placement."
+      ]
+    ],
+    "retest": [
+      [
+        "Check 32 GB and dual mode, run memory diagnostics and repeat the report",
+        "Verify capacity, channel use, stability and the user's task."
+      ],
+      [
+        "Run a disk benchmark",
+        "Drive speed cannot establish memory channel use."
+      ],
+      [
+        "Check only the total memory",
+        "Single-channel mode already showed 32 GB."
+      ]
+    ],
+    "after": "Firmware · 32 GB dual channel. Memory diagnostics passed. Report completed within Mina's expected time.",
+    "resolution": "Moved the matched pair into the recommended channel slots and checked stability.",
+    "hints": [
+      "A channel is a path between processor and memory. Slot numbers alone can mislead.",
+      "Read the letters on the occupied slots and compare with the two-module diagram."
+    ]
+  },
+  {
+    "title": "Fans spin but the screen stays dark",
+    "code": "5.1",
+    "ticket": "A library desktop stopped before the manufacturer logo immediately after a memory upgrade. Restore a reliable startup.",
+    "tools": [
+      [
+        "Board indicators",
+        "Power-on self-test stops on DRAM. The manual associates this light with memory initialization. CPU light clears."
+      ],
+      [
+        "Powered-off inspection",
+        "Power disconnected and static protection in place. Correct module type in A2. One latch remains raised and contacts are partly visible."
+      ],
+      [
+        "Monitor panel",
+        "Input DisplayPort. The monitor displays a test pattern from another computer."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Memory module partly seated",
+        "The uneven contacts and memory light agree."
+      ],
+      [
+        "Corrupt Windows startup files",
+        "The hardware checks stop before Windows is loaded."
+      ],
+      [
+        "Wrong processor socket",
+        "The processor has not changed and its check completes."
+      ]
+    ],
+    "action": [
+      [
+        "Reseat memory with power isolated and static protection",
+        "Align the notch and use even pressure as the manual directs. Stop if it resists."
+      ],
+      [
+        "Reinstall Windows from USB",
+        "The computer must finish its hardware checks before starting an installer."
+      ],
+      [
+        "Replace the motherboard first",
+        "A loose connection is visible. A board swap is premature."
+      ]
+    ],
+    "retest": [
+      [
+        "Run a cold boot, check detected memory and run a memory test",
+        "A cold boot starts from power off and repeats hardware checks."
+      ],
+      [
+        "Verify only that fans rotate",
+        "Fan power was available during the fault."
+      ],
+      [
+        "Check only the latch position",
+        "A closed latch alone cannot prove successful initialization."
+      ]
+    ],
+    "after": "Cold boot · DRAM light cleared · 16 GB detected · Memory test passed · Library sign-in available.",
+    "resolution": "Reseated the module and verified startup from power off.",
+    "hints": [
+      "POST means power-on self-test. It runs before the operating system.",
+      "The DRAM light identifies a subsystem. Physical inspection distinguishes a loose module from other causes."
+    ]
+  },
+  {
+    "title": "Archive disk disappeared",
+    "code": "5.2",
+    "ticket": "After a case fan replacement, Dev can start Windows but the second drive containing project files is missing. Restore access without modifying those files.",
+    "tools": [
+      [
+        "Firmware storage list",
+        "Boot SSD present. SATA port 2 reports no device. Port enabled."
+      ],
+      [
+        "Cabinet inspection",
+        "With power isolated and static protection in place, the archive disk's wide power plug is seated. The narrow data lead hangs beside SATA port 2."
+      ],
+      [
+        "Disk Management",
+        "Only the boot SSD appears. No unallocated second disk is listed."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Disconnected SATA data path",
+        "The board has no signal path to the drive."
+      ],
+      [
+        "Missing Windows drive letter",
+        "A missing letter does not hide a connected drive from firmware."
+      ],
+      [
+        "Disabled storage port",
+        "The firmware lists the port as enabled."
+      ]
+    ],
+    "action": [
+      [
+        "Reconnect the loose data lead while isolated and secure it clear of the fan",
+        "Restore the physical path without writing to the disk."
+      ],
+      [
+        "Initialize a new disk in Windows",
+        "Initialization can overwrite metadata. The drive is not even detected yet."
+      ],
+      [
+        "Change the boot drive order",
+        "Windows already starts. Boot order cannot repair a loose connection."
+      ]
+    ],
+    "retest": [
+      [
+        "Check firmware identity, then open a known archive file read-only",
+        "Match the recorded disk serial and confirm the original data is readable."
+      ],
+      [
+        "Restart and sign in to Windows",
+        "The boot disk worked before the repair."
+      ],
+      [
+        "Check fan speed under load",
+        "The fan can work even if the disk is disconnected."
+      ]
+    ],
+    "after": "Port 2 · Archive HDD ending 071 matches inventory. Project share mounted. Dev opened the expected drawing read-only.",
+    "resolution": "Restored the SATA connection and verified access without initializing or formatting the drive.",
+    "hints": [
+      "A SATA disk typically uses separate data and power leads.",
+      "If firmware cannot see a drive, investigate power and data before file-system changes."
+    ]
+  },
+  {
+    "title": "Repeating marks on shipping forms",
+    "code": "5.6",
+    "ticket": "Omar finds identical dark spots down the side of each laser print. Produce clean shipping forms before pickup.",
+    "tools": [
+      [
+        "Printer self-test",
+        "Internal test page and jobs from two PCs show dark marks every 75 mm. Toner adheres to paper."
+      ],
+      [
+        "Model service chart",
+        "Repeating defects at 75 mm correspond to the imaging drum. Fuser interval 56 mm. This model has a separate user-replaceable drum."
+      ],
+      [
+        "Print queue",
+        "No waiting or failed jobs. Paper size Letter."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Damaged or contaminated drum",
+        "Each revolution of this drum repeats the mark at the measured interval."
+      ],
+      [
+        "Incorrect workstation driver",
+        "The printer's internal page bypasses the PC and has the same marks."
+      ],
+      [
+        "Fuser roller defect",
+        "The fuser has a different repeat interval on this model."
+      ]
+    ],
+    "action": [
+      [
+        "Follow the manual to install the approved replacement drum",
+        "Power down, let hot parts cool and keep the replacement surface protected."
+      ],
+      [
+        "Reinstall drivers on both PCs",
+        "This would disrupt two users without changing the internal test page."
+      ],
+      [
+        "Replace the fuser assembly",
+        "The chart points to another part. Unnecessary hot-component service adds risk."
+      ]
+    ],
+    "retest": [
+      [
+        "Print a self-test and a sample shipping form and inspect both",
+        "Confirm the repeated mark is gone at the device and in production."
+      ],
+      [
+        "Check that the print queue empties",
+        "An empty queue says nothing about printed quality."
+      ],
+      [
+        "Read the new drum counter",
+        "A counter confirms a reset, not image quality."
+      ]
+    ],
+    "after": "Internal page and three sample forms clean. No repeating spots across the page length.",
+    "resolution": "Used the model-specific interval chart to isolate the drum and verified printed output.",
+    "hints": [
+      "A rotating surface can transfer one flaw once per turn.",
+      "Compare the distance between marks with the service chart for this printer."
+    ]
+  },
+  {
+    "title": "New desks cannot get online",
+    "code": "5.5",
+    "ticket": "Two new reception PCs cannot reach the intranet. Existing PCs still work. Restore automatic network configuration without disconnecting staff.",
+    "tools": [
+      [
+        "ipconfig /all excerpt",
+        "Ethernet connected. DHCP Enabled: Yes. Autoconfiguration IPv4 Address: 169.254.21.8. Subnet Mask: 255.255.0.0. Default Gateway: blank."
+      ],
+      [
+        "DHCP scope console",
+        "Reception pool 192.0.2.40–79. 40 active leases. 0 free. Network lead approved unused addresses .80–89 in this /24. Server operational."
+      ],
+      [
+        "Switch status",
+        "Reception ports up at 1 Gb/s. Error counters zero."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Exhausted address pool",
+        "The DHCP server cannot issue more leases. The client assigned itself a link-local address."
+      ],
+      [
+        "Incorrect DNS record",
+        "Clients lack valid site addresses before name lookup even begins."
+      ],
+      [
+        "Disconnected Ethernet",
+        "The adapter reports a physical connection and the switch agrees."
+      ]
+    ],
+    "action": [
+      [
+        "Extend the authorized pool and renew both clients",
+        "Only the approved unused range is added. Existing leases stay intact."
+      ],
+      [
+        "Clear all active leases",
+        "Removing records risks duplicate assignments to addresses still in use."
+      ],
+      [
+        "Copy a working PC's address",
+        "Sharing one address creates a conflict."
+      ]
+    ],
+    "retest": [
+      [
+        "Inspect both leases and open the intranet from each PC",
+        "Verify unique site addresses, gateway and actual service access."
+      ],
+      [
+        "Check whether the Ethernet light is on",
+        "Physical link alone does not prove address assignment."
+      ],
+      [
+        "Ping a working PC from another working PC",
+        "This bypasses both new desks."
+      ]
+    ],
+    "after": "Lease console · .80 and .81 issued to separate clients. Both use gateway 192.0.2.1 and open the intranet.",
+    "resolution": "Expanded the approved DHCP pool and verified both new clients.",
+    "hints": [
+      "DHCP leases addresses from a pool. A 169.254 address on these PCs suggests automatic assignment failed.",
+      "Compare the count of free leases with the number of new devices."
+    ]
+  },
+  {
+    "title": "Calendar works by address only",
+    "code": "2.4",
+    "ticket": "Lee's workstation can reach a calendar server by its numeric address. The saved calendar name fails on this PC only. Restore access by name.",
+    "tools": [
+      [
+        "Adapter settings",
+        "Approved internal DNS server 192.0.2.53. This PC has a manual DNS override of 192.0.2.54, the guest resolver. Other addresses come from DHCP."
+      ],
+      [
+        "nslookup comparison",
+        "Default resolver .54: calendar.office.example — Non-existent domain. Query to .53: calendar.office.example — 192.0.2.20."
+      ],
+      [
+        "Link test",
+        "Ethernet speed 1 Gb/s. No packet loss to the local gateway."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Wrong DNS resolver selected",
+        "Only the internal resolver has the private record."
+      ],
+      [
+        "Missing record on the internal resolver",
+        "The internal server returned the expected address."
+      ],
+      [
+        "Disconnected calendar server",
+        "The user reaches the service by address and other staff can use the name."
+      ]
+    ],
+    "action": [
+      [
+        "Restore automatic DNS from staff DHCP and clear the local resolver cache",
+        "The approved server supplies the correct record. Remove the stale negative result too."
+      ],
+      [
+        "Edit the organization's calendar record",
+        "The authoritative internal result is already correct."
+      ],
+      [
+        "Replace the bookmark with an IP address",
+        "This bypasses names and can cause certificate or future address problems."
+      ]
+    ],
+    "retest": [
+      [
+        "Check the default name lookup, then open the saved calendar link",
+        "A normal lookup and the actual bookmark test the repaired path."
+      ],
+      [
+        "Query .53 explicitly again",
+        "Bypassing the default resolver already worked before the change."
+      ],
+      [
+        "Ping the calendar's numeric address",
+        "This skips DNS entirely."
+      ]
+    ],
+    "after": "Default server 192.0.2.53. calendar.office.example resolves to 192.0.2.20. Lee's original link opens.",
+    "resolution": "Removed a guest DNS override and confirmed normal name resolution.",
+    "hints": [
+      "DNS translates names to addresses. A resolver answers the lookup.",
+      "Compare the default lookup with the same question sent to the staff resolver."
+    ]
+  },
+  {
+    "title": "A local printer looks remote",
+    "code": "2.6",
+    "ticket": "Sam's label PC cannot reach a new printer at 192.0.2.180. Other desks print normally. Restore the approved static configuration.",
+    "tools": [
+      [
+        "ipconfig excerpt",
+        "Address 192.0.2.25. Mask 255.255.255.128. Gateway 192.0.2.1."
+      ],
+      [
+        "Network plan",
+        "Single local segment 192.0.2.0/24. Mask 255.255.255.0. PC .25 and printer .180. Router does not forward traffic back onto this segment."
+      ],
+      [
+        "Printer state",
+        "Ready. Labels loaded. An internal test prints normally."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "PC mask splits the local network",
+        "A /25 at .25 treats .180 as remote. The approved /24 includes both."
+      ],
+      [
+        "Printer address outside the approved range",
+        "The approved /24 permits .180 as a host."
+      ],
+      [
+        "Gateway outside the PC's current subnet",
+        "Both .1 and .25 belong to the lower /25."
+      ]
+    ],
+    "action": [
+      [
+        "Correct only the PC mask to 255.255.255.0",
+        "This restores direct local delivery and preserves the approved addresses."
+      ],
+      [
+        "Move the printer to .26",
+        "That changes every other desk's target and risks another conflict."
+      ],
+      [
+        "Set the printer as the default gateway",
+        "A printer does not route general traffic off the network."
+      ]
+    ],
+    "retest": [
+      [
+        "Verify the new mask and send a label from Sam's PC",
+        "The affected source must deliver a real job to the original address."
+      ],
+      [
+        "Ping the router from Sam's PC",
+        "The router was already in the same subnet."
+      ],
+      [
+        "Print a self-test at the printer",
+        "An internal page does not use the PC's route."
+      ]
+    ],
+    "after": "Mask 255.255.255.0 · Direct local delivery to .180 · Sam's sample label printed correctly.",
+    "resolution": "Corrected the workstation mask and verified the original print path.",
+    "hints": [
+      "The mask determines which addresses a computer treats as neighbors.",
+      "A /25 divides the last number into 0–127 and 128–255. Check both endpoints against the plan."
+    ]
+  },
+  {
+    "title": "Calls break up in the training room",
+    "code": "2.2",
+    "ticket": "Nia's wireless calls stutter during afternoon classes. Preserve the legacy 2.4 GHz scanner and improve calls without changing the shared access point.",
+    "tools": [
+      [
+        "Radio survey",
+        "At the desk, 2.4 GHz channel 6 is 92% busy with many retries and a strong signal. Approved 5 GHz service has a strong signal and 14% channel use."
+      ],
+      [
+        "Comparison call",
+        "Same laptop, same location. Wired call clear. Current connection uses 2.4 GHz. Laptop supports the approved 5 GHz network. Scanner supports only 2.4 GHz."
+      ],
+      [
+        "Power settings",
+        "Laptop on mains. Battery charge 86%."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Busy 2.4 GHz airtime",
+        "A strong signal can still face heavy contention. Wired calls bypass the busy radio."
+      ],
+      [
+        "Weak coverage on both bands",
+        "Both signals are strong at this desk."
+      ],
+      [
+        "General provider outage",
+        "A call using the same provider over a cable was clear."
+      ]
+    ],
+    "action": [
+      [
+        "Move the laptop to the approved 5 GHz network",
+        "Use the quieter radio without interrupting the scanner."
+      ],
+      [
+        "Disable 2.4 GHz on the access point",
+        "This would disconnect the scanner and affects every room."
+      ],
+      [
+        "Increase 2.4 GHz transmit power",
+        "The signal is already strong. More power does not free airtime."
+      ]
+    ],
+    "retest": [
+      [
+        "Repeat the afternoon call at the desk and confirm a scanner upload",
+        "Recreate busy conditions and check that the other device still works."
+      ],
+      [
+        "Test a wired call before class",
+        "That bypasses both the radio and the busy period."
+      ],
+      [
+        "Check only the Wi-Fi signal bars",
+        "Signal strength misses contention and retries."
+      ]
+    ],
+    "after": "Afternoon session · Laptop on 5 GHz · Call clear for 10 minutes · Scanner uploaded on 2.4 GHz.",
+    "resolution": "Moved the affected client to the quieter band and kept the scanner connected.",
+    "hints": [
+      "Devices on the same channel share time to transmit. Retries consume more time.",
+      "Compare channel use as well as signal strength, then choose a change limited to the laptop."
+    ]
+  },
+  {
+    "title": "Ceiling radio stays dark",
+    "code": "2.5",
+    "ticket": "An installer connected a new access point in the reading room. It has no lights. Keep the existing switch and use the certified Ethernet run for power and data.",
+    "tools": [
+      [
+        "Access point label",
+        "Power over Ethernet required. IEEE 802.3at Type 2. Maximum consumption 21 W. No local outlet at the ceiling."
+      ],
+      [
+        "Closet inspection",
+        "Existing switch is data-only. Cable run passed certification. Approved active 802.3at injector available with mains power in closet."
+      ],
+      [
+        "Wireless plan",
+        "Reading room uses the staff network name and channel 36."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Ethernet run lacks a power source",
+        "A data-only switch cannot deliver the electrical power the access point requires."
+      ],
+      [
+        "Incorrect wireless channel",
+        "Channel settings do not explain an unpowered device."
+      ],
+      [
+        "Insufficient cable category",
+        "The installed run passed the required certification."
+      ]
+    ],
+    "action": [
+      [
+        "Place the approved injector between switch and access point",
+        "Connect the switch to data in, supply mains power and connect data plus power out to the ceiling run."
+      ],
+      [
+        "Insert a passive patch panel",
+        "A panel organizes terminations but supplies no power."
+      ],
+      [
+        "Use a basic 802.3af injector",
+        "Its power allowance falls below the device's 21 W requirement."
+      ]
+    ],
+    "retest": [
+      [
+        "Check the power negotiation, link and a wireless client connection",
+        "Both electrical supply and network delivery must work."
+      ],
+      [
+        "Check switch power only",
+        "The switch had power before the change."
+      ],
+      [
+        "Repeat a cable continuity test",
+        "A cable can conduct signals while no compatible power source is present."
+      ]
+    ],
+    "after": "Type 2 power negotiated. Access point online at 1 Gb/s. Test tablet joins and opens the library catalogue.",
+    "resolution": "Added compatible inline power and verified client service without replacing the switch.",
+    "hints": [
+      "PoE carries power over Ethernet. An injector adds it to a data-only link.",
+      "Compare the access point's wattage and standard with the power source, then check data direction."
+    ]
+  },
+  {
+    "title": "Desktop freezes after sign-in",
+    "code": "3.1",
+    "ticket": "Jay's Windows desktop takes three minutes to become usable after sign-in. The sales team still needs the optional photo importer once a week.",
+    "tools": [
+      [
+        "Task Manager at sign-in",
+        "Photo Import uses 89% CPU for 170 seconds. Other processes together use 6%. Processor use then falls to 8%."
+      ],
+      [
+        "Startup apps",
+        "Photo Import enabled yesterday. High startup impact. Approved to start manually. Endpoint protection is required at every sign-in."
+      ],
+      [
+        "Disk capacity",
+        "System volume has 128 GB free. No low-space warning."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Unneeded importer competes for processor time",
+        "The high activity spans the delay and coincides with the startup change."
+      ],
+      [
+        "System volume is full",
+        "The disk has substantial free space and the symptom follows processor load."
+      ],
+      [
+        "Slow firmware initialization",
+        "The delay begins after Windows sign-in, well past firmware checks."
+      ]
+    ],
+    "action": [
+      [
+        "Disable only the importer's automatic launch",
+        "Keep the app installed and available when staff need it."
+      ],
+      [
+        "Remove all startup entries",
+        "This would disrupt required protection and other services."
+      ],
+      [
+        "Uninstall Photo Import",
+        "The sales team still needs it and a narrower change is available."
+      ]
+    ],
+    "retest": [
+      [
+        "Restart, time sign-in and open Photo Import manually",
+        "Verify startup and the weekly workflow under the same account."
+      ],
+      [
+        "Time only the firmware logo",
+        "The delay happened after sign-in."
+      ],
+      [
+        "Confirm CPU is low after ten minutes",
+        "The old symptom already disappeared after three minutes."
+      ]
+    ],
+    "after": "Desktop ready in 23 seconds. Protection active. Jay opened Photo Import manually and loaded a sample.",
+    "resolution": "Removed optional automatic startup and verified both speed and continued access.",
+    "hints": [
+      "CPU measures processor activity. Startup apps launch as the user signs in.",
+      "Compare the duration of heavy processor use with the delay and the app's launch setting."
+    ]
+  },
+  {
+    "title": "Editor closes on export",
+    "code": "3.1",
+    "ticket": "Rae's document editor closes whenever a report is exported. Preserve user documents and restore PDF export on this PC.",
+    "tools": [
+      [
+        "Reliability Monitor",
+        "Monday 09:00 editor 4.3 installed. First failure 09:18. Four more failures during export. Previous version 4.2 stable."
+      ],
+      [
+        "Application log and bulletin",
+        "Application Error · Editor.exe · faulting module Export43.dll. Vendor confirms issue and supplies approved signed 4.3.1 fix. Backup verified. Maintenance approved."
+      ],
+      [
+        "Print queue",
+        "Default network printer ready. No queued documents."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Regression in the export component",
+        "The timing suggests a change. The failing module and vendor bulletin strengthen the diagnosis."
+      ],
+      [
+        "Printer queue blockage",
+        "The failing software module handles PDF export. No print job is waiting."
+      ],
+      [
+        "One damaged document",
+        "Several reports fail through the same component identified by the vendor."
+      ]
+    ],
+    "action": [
+      [
+        "Close the editor and apply approved 4.3.1",
+        "Use the vendor's targeted fix after saving open work."
+      ],
+      [
+        "Restore the entire workstation image",
+        "A full restore risks unrelated recent work and exceeds the repair needed."
+      ],
+      [
+        "Replace the default printer driver",
+        "The export component has a documented fault independent of the queue."
+      ]
+    ],
+    "retest": [
+      [
+        "Export an affected report, open the PDF and check for fresh errors",
+        "Verify the user's operation and its actual output."
+      ],
+      [
+        "Open the editor and view a report",
+        "Viewing worked before. Export triggers the fault."
+      ],
+      [
+        "Check only the installed version",
+        "A version number does not establish successful export."
+      ]
+    ],
+    "after": "Editor 4.3.1 · Two affected reports exported and opened correctly. No new application errors during testing.",
+    "resolution": "Applied the approved export fix after matching the crash record to the vendor bulletin.",
+    "hints": [
+      "Reliability Monitor groups changes and failures by date. Event Viewer supplies details about individual errors.",
+      "A date alone cannot prove cause. Match the failing component to the known issue."
+    ]
+  },
+  {
+    "title": "Reviewer cannot edit a draft",
+    "code": "2.2",
+    "ticket": "Liv can open but cannot revise a shared draft. The owner authorizes edits in Drafts only. Final reports must stay read-only.",
+    "tools": [
+      [
+        "Access review",
+        "Share permission Change. Drafts folder effective NTFS access Read and execute. No deny entries. Final has separate read-only permissions."
+      ],
+      [
+        "Access request",
+        "Approved membership in Draft Editors group. It has Modify within Drafts only. Liv currently belongs only to Review Readers."
+      ],
+      [
+        "Quota console",
+        "Liv has 2 GB remaining. The draft is 48 KB."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Folder permissions restrict writing",
+        "Network access must satisfy both the share and file-system permissions."
+      ],
+      [
+        "Share permission prevents any changes",
+        "Change already permits editing through the share. The folder is more restrictive."
+      ],
+      [
+        "Storage quota exhausted",
+        "The available quota exceeds the draft size by a wide margin."
+      ]
+    ],
+    "action": [
+      [
+        "Add Liv to the approved Draft Editors group",
+        "The scoped group grants necessary rights without altering Final."
+      ],
+      [
+        "Grant Full Control on the parent folder",
+        "This could expose final records and allows unnecessary permission changes."
+      ],
+      [
+        "Increase the share permission to Full Control",
+        "The underlying folder would still limit editing."
+      ]
+    ],
+    "retest": [
+      [
+        "Refresh sign-in, edit a Drafts test file and inspect effective rights on Final",
+        "Test the granted action and verify that the restriction remains."
+      ],
+      [
+        "Open a draft without changing it",
+        "Read access worked all along."
+      ],
+      [
+        "Save a copy on the local desktop",
+        "A local copy bypasses the shared folder permissions."
+      ]
+    ],
+    "after": "Fresh sign-in · Drafts test edit saved. Effective access on Final remains read-only.",
+    "resolution": "Applied the approved group membership and verified the scope of access.",
+    "hints": [
+      "NTFS is the Windows file system enforcing these folder permissions. Effective access combines applicable rules.",
+      "Check which layer blocks editing before broadening permissions."
+    ]
+  },
+  {
+    "title": "USB scanner unavailable",
+    "code": "1.4",
+    "ticket": "A replacement Windows PC cannot see Mae's receipt scanner in either scanning app. Restore both apps without disturbing other devices.",
+    "tools": [
+      [
+        "Device Manager",
+        "Other devices · USB scanner · Code 28. Hardware ID matches inventory model Scan-42. Device appears each time it is connected."
+      ],
+      [
+        "Deployment catalogue",
+        "Scan-42 requires its signed 64-bit Windows 11 driver. PC runs Windows 11 x64. Approved package available. No package installed."
+      ],
+      [
+        "Scanner self-test",
+        "Local feed and calibration tests passed. Paper tray loaded."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Required scanner driver is absent",
+        "Code 28 means drivers are not installed. The catalogue confirms the missing match."
+      ],
+      [
+        "Damaged receipt feed",
+        "The feed passed its local check. Windows reports a driver issue before scanning begins."
+      ],
+      [
+        "One app has an incorrect preference",
+        "Two applications fail and Windows itself lacks the driver."
+      ]
+    ],
+    "action": [
+      [
+        "Install the approved signed Scan-42 x64 driver",
+        "Match the device and operating system, then reconnect or restart as directed."
+      ],
+      [
+        "Install the 32-bit package for an older model",
+        "The device and platform do not match the approved package."
+      ],
+      [
+        "Reinstall the two scanning apps",
+        "Both would still depend on the missing system driver."
+      ]
+    ],
+    "retest": [
+      [
+        "Check Device Manager and capture a sample in each app",
+        "Validate the driver and both reported workflows."
+      ],
+      [
+        "Run only the scanner's local feed test",
+        "A local feed test does not use the Windows driver."
+      ],
+      [
+        "Verify the USB connection sound",
+        "Windows detected a device before any driver was installed."
+      ]
+    ],
+    "after": "Scan-42 listed under Imaging devices. Status working properly. Both apps captured a readable sample.",
+    "resolution": "Matched the hardware ID to the approved driver and verified scanning in both applications.",
+    "hints": [
+      "A driver lets an operating system communicate with a device.",
+      "Check the error code and compare the device model, Windows version and processor architecture."
+    ]
+  },
+  {
+    "title": "Update cannot stage its files",
+    "code": "3.1",
+    "ticket": "A kiosk update needs 12 GB free on the system drive. Toni needs to preserve all customer exports and finish the approved update.",
+    "tools": [
+      [
+        "Storage settings",
+        "C: has 3 GB available. Temporary files include 14 GB of disposable application cache. Downloads contains 18 GB of exports."
+      ],
+      [
+        "Retention plan",
+        "Exports in Downloads must be kept. Kiosk app has a supported Clear cache option and is closed for maintenance. Backup verified."
+      ],
+      [
+        "System information",
+        "64-bit Windows. Installed memory 16 GB. Processor model supported."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "System volume lacks free space",
+        "The update needs 9 GB more than the system drive currently offers."
+      ],
+      [
+        "Insufficient working memory",
+        "The requirement refers to disk space, not RAM."
+      ],
+      [
+        "Processor incompatibility",
+        "The processor is supported. Staging failed at the storage check."
+      ]
+    ],
+    "action": [
+      [
+        "Clear only the approved application cache",
+        "This should release enough space while retaining the exports."
+      ],
+      [
+        "Empty Downloads by date",
+        "Retention applies even to old exports. Deleting them violates the request."
+      ],
+      [
+        "Increase the paging file",
+        "A larger paging file consumes additional disk space."
+      ]
+    ],
+    "retest": [
+      [
+        "Measure free space, run the update and confirm retained exports",
+        "Check that the installer completes and the protected files remain available."
+      ],
+      [
+        "Verify the cache directory is empty",
+        "This alone does not prove sufficient space or update success."
+      ],
+      [
+        "Check available memory in Task Manager",
+        "Memory is not the disk space the installer requested."
+      ]
+    ],
+    "after": "Before update · 17 GB free. Update completed and kiosk restarted. Toni confirmed the exports remain readable.",
+    "resolution": "Cleared the supported cache, completed the update and verified retained data.",
+    "hints": [
+      "A cache holds reusable temporary content. Confirm which files are disposable before deleting anything.",
+      "Calculate the shortfall and compare it with approved cleanup options."
+    ]
+  },
+  {
+    "title": "Training video stops away from Wi-Fi",
+    "code": "3.2",
+    "ticket": "An outreach worker can watch training videos in the app at the office. Away from Wi-Fi the open app reports offline. Enable approved cellular playback for this app only.",
+    "tools": [
+      [
+        "Connection comparison",
+        "On cellular, another video app and a browser work. Training works on Wi-Fi. Subscription valid. Training app reports offline in the foreground on cellular."
+      ],
+      [
+        "Phone settings",
+        "Cellular data on. Training app cellular switch off. Background refresh on. Policy permits training videos on the work plan."
+      ],
+      [
+        "Device storage",
+        "18 GB free. No pending application update."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Cellular access blocked for this app",
+        "The individual switch explains the failure on cellular and success on Wi-Fi."
+      ],
+      [
+        "Carrier-wide service interruption",
+        "Other apps can use cellular data on this phone."
+      ],
+      [
+        "Background refresh blocked",
+        "The fault occurs with the app open and background refresh is enabled."
+      ]
+    ],
+    "action": [
+      [
+        "Enable the Training cellular switch only",
+        "Restore the authorized connection while preserving unrelated settings."
+      ],
+      [
+        "Reset every network setting",
+        "That disrupts saved connections and does not target the known restriction."
+      ],
+      [
+        "Change the subscription plan",
+        "The subscription works on Wi-Fi and cellular use is already authorized."
+      ]
+    ],
+    "retest": [
+      [
+        "Disconnect Wi-Fi, stream a short new clip and confirm unrelated settings",
+        "A fresh clip exercises the cellular path rather than cached playback."
+      ],
+      [
+        "Replay a downloaded clip in airplane mode",
+        "Local video can work without any data connection."
+      ],
+      [
+        "Stream the clip over office Wi-Fi",
+        "That path worked before the change."
+      ]
+    ],
+    "after": "Wi-Fi disconnected · New clip played over cellular · Other app permissions unchanged.",
+    "resolution": "Restored foreground cellular access for Training only and checked actual playback.",
+    "hints": [
+      "Foreground means the app is open on screen. Background refresh applies when it is not in use.",
+      "Compare apps on the same connection and compare this app across connections."
+    ]
+  },
+  {
+    "title": "Recover the latest clean project",
+    "code": "4.3",
+    "ticket": "Bea deleted a project Wednesday at 15:00. Recover the last good copy into an isolated folder without replacing current production files.",
+    "tools": [
+      [
+        "Backup catalogue",
+        "Sunday 20:00 full backup. Monday, Tuesday and Wednesday 12:00 differential backups based on Sunday. Wednesday 16:00 differential includes the deletion."
+      ],
+      [
+        "Recovery record",
+        "Owner authorizes the Wednesday noon version. Backup checks passed. Restore target isolated. Expected project revision 23 with 42 files."
+      ],
+      [
+        "Workspace capacity",
+        "Restore volume has 210 GB free. Full project requires 6 GB."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Point-in-time recovery before deletion",
+        "The latest approved restore point containing the project is Wednesday noon."
+      ],
+      [
+        "Latest backup is always the correct point",
+        "The 16:00 backup already reflects deletion."
+      ],
+      [
+        "Only a full backup contains recoverable changes",
+        "Differential backups contain changes made since the full backup."
+      ]
+    ],
+    "action": [
+      [
+        "Restore Sunday full and Wednesday noon differential in isolation",
+        "Both are needed. Earlier differentials cover changes already captured by the noon copy."
+      ],
+      [
+        "Restore Sunday full directly over production",
+        "This violates the target restriction and discards later work."
+      ],
+      [
+        "Restore only Wednesday noon differential",
+        "Unchanged files in the full backup could be missing."
+      ]
+    ],
+    "retest": [
+      [
+        "Compare revision and file count, open a sample with Bea and check production",
+        "Verify the requested version, usable data and safe destination."
+      ],
+      [
+        "Check only that restore status says complete",
+        "The wrong version could restore successfully."
+      ],
+      [
+        "Compare only the restore folder size",
+        "Similar sizes can contain different revisions."
+      ]
+    ],
+    "after": "Isolated restore · Revision 23 · 42 files · Bea opened a working copy. Production unchanged.",
+    "resolution": "Recovered the approved pre-deletion revision and recorded owner validation without overwriting live data.",
+    "hints": [
+      "A differential contains all changes since its full backup. An incremental contains changes since a preceding backup.",
+      "Choose the last good point first, then identify its required base."
+    ]
+  },
+  {
+    "title": "Release a retired workstation",
+    "code": "2.9",
+    "ticket": "The asset team wants to reuse a retired workstation's SSD in a training room. Confirm authorized sanitization before releasing it.",
+    "tools": [
+      [
+        "Asset record",
+        "Asset R18 · Serial ending 774 · Flash SSD. Approved device-native block erase supported. Encryption history incomplete."
+      ],
+      [
+        "Release policy",
+        "Owner approval recorded. Records retained separately. No holds. Use the approved block erase workflow for this model, verify completion, validate results and record certificate. Failed devices stay quarantined."
+      ],
+      [
+        "Chassis inventory",
+        "Case, power cable and stand accounted for. Warranty expired."
+      ]
+    ],
+    "diagnosis": [
+      [
+        "Flash media requires a compatible erase method",
+        "Flash stores charge electrically. The approved method targets its storage blocks."
+      ],
+      [
+        "A magnetic treatment is required",
+        "Degaussing disrupts magnetic patterns and cannot reliably sanitize flash cells."
+      ],
+      [
+        "Encryption history proves key disposal alone is sufficient",
+        "The history is incomplete. Earlier plaintext may remain."
+      ]
+    ],
+    "action": [
+      [
+        "Match the serial and simulate the approved block erase",
+        "Use the authorized device method and preserve the operation log. Release still requires validation."
+      ],
+      [
+        "Use a quick format for immediate reuse",
+        "Formatting can leave underlying user data recoverable."
+      ],
+      [
+        "Remove a current encryption key only",
+        "The history cannot establish that every sensitive write was encrypted."
+      ]
+    ],
+    "retest": [
+      [
+        "Check status and errors, validate against policy and record the serial on the certificate",
+        "Release requires evidence tied to this device and a documented decision."
+      ],
+      [
+        "Open an empty folder on the drive",
+        "A missing directory listing does not establish sanitization."
+      ],
+      [
+        "Log the chassis asset number and skip validation",
+        "A chassis can hold different drives. Check the media identity and outcome."
+      ]
+    ],
+    "after": "Serial ending 774 matched. Block erase completed without errors. Approved validation passed. Certificate attached and release authorized.",
+    "resolution": "Validated device-specific sanitization and linked the release record to the correct SSD.",
+    "hints": [
+      "Sanitization makes recovery impractical for the required level of protection. Media type determines the suitable method.",
+      "Check the serial, device capabilities, policy and encryption history before selecting a process."
+    ]
+  }
+]

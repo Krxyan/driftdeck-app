@@ -1,0 +1,363 @@
+[
+  {
+    "id": "t112",
+    "core": 1,
+    "objective": "2.3",
+    "evidence": "Library PC\nNetwork address assigned. Library server name resolves. A new student can reach the sign-in page, but the school reports that the student account has not been created.",
+    "question": "Where should the account administrator add this student for access across the school?",
+    "options": [
+      "The school DNS zone",
+      "The directory",
+      "The school DHCP pool"
+    ],
+    "correct": 1,
+    "feedback": [
+      "DNS records help clients find services by name. The library server name already resolves.",
+      "A directory holds shared accounts and group memberships. One account can then be recognized on multiple school computers.",
+      "DHCP lends addresses to devices. The PC already has its network settings."
+    ],
+    "title": "Library sign-in"
+  },
+  {
+    "id": "t116",
+    "core": 1,
+    "objective": "2.6",
+    "evidence": "A printer is moving beside a workstation at 192.0.2.155/26. All proposed addresses are unassigned.",
+    "question": "Which address can the printer use on the same /26 network?",
+    "options": [
+      "192.0.2.128",
+      "192.0.2.191",
+      "192.0.2.190"
+    ],
+    "correct": 2,
+    "feedback": [
+      "Each block contains 64 addresses. This block starts at .128, which identifies the network itself.",
+      "The next block starts at .192. The preceding address, .191, is reserved for broadcast.",
+      "The block containing .155 runs from .128 to .191. Reserving the two ends leaves .129 through .190 for devices."
+    ],
+    "title": "Printer move"
+  },
+  {
+    "id": "t118",
+    "core": 1,
+    "objective": "2.8",
+    "evidence": "A disconnected copper wall cable ends somewhere among 24 unlabelled cables. The kit contains a probe, but its matching toner is missing.",
+    "question": "Which item on the parts shelf replaces the missing half of the tracing kit?",
+    "options": [
+      "A tone generator",
+      "A cable tester remote",
+      "A loopback adapter"
+    ],
+    "correct": 0,
+    "feedback": [
+      "A cable toner is a tone generator. It puts a signal on the isolated cable that the probe detects at the far end.",
+      "A remote pairs with a tester to check wiring. It does not supply the signal this probe needs.",
+      "A loopback returns a signal toward its sender for testing. The probe needs a tone to follow."
+    ],
+    "title": "Incomplete tracing kit"
+  },
+  {
+    "id": "t146",
+    "core": 1,
+    "objective": "5.5",
+    "evidence": "Two calls send packets every 20 ms. All five packets arrive in order. Arrival times in milliseconds\nA  0, 20, 40, 60, 80\nB  0, 5, 40, 45, 80.",
+    "question": "Both calls average 20 ms between arrivals. What distinguishes B?",
+    "options": [
+      "More packets missing",
+      "Longer average spacing",
+      "More variation in delay"
+    ],
+    "correct": 2,
+    "feedback": [
+      "Both calls received five of five. Uneven arrival times alone do not show packet loss.",
+      "Divide the 80 ms span by four gaps. Both means are 20 ms.",
+      "B alternates between 5 and 35 ms gaps while A stays at 20 ms. This variation is jitter and can disrupt live sound."
+    ],
+    "title": "Choppy audio"
+  },
+  {
+    "id": "t148",
+    "core": 1,
+    "objective": "5.5",
+    "evidence": "The stockroom tablet reaches a server by address. Its name lookup fails. A second tablet on the same network resolves that name.",
+    "question": "Which pair of settings would best explain different lookup results?",
+    "options": [
+      "The tablets’ DNS resolvers",
+      "The tablets’ DHCP lease durations",
+      "The tablets’ wireless channel numbers"
+    ],
+    "correct": 0,
+    "feedback": [
+      "Resolvers answer name queries. Compare the same name against the configured servers before changing either tablet.",
+      "Lease duration tells how long an address is assigned. It does not identify which server answered the name query.",
+      "Both have a working network path. Channel numbers alone do not identify where the tablets ask about names."
+    ],
+    "title": "Stockroom tablets"
+  },
+  {
+    "id": "t201",
+    "core": 2,
+    "objective": "1.1",
+    "evidence": "A camera exports one 6 GB video. An empty FAT32 card has 28 GB free. The camera supports only FAT32 and exFAT and the file must stay intact.",
+    "question": "Which spare card should the technician test?",
+    "options": [
+      "An empty 64 GB FAT32 card",
+      "An empty 16 GB exFAT card",
+      "An empty 32 GB NTFS card"
+    ],
+    "correct": 1,
+    "feedback": [
+      "Increasing capacity leaves FAT32’s per-file limit just below 4 GiB.",
+      "The camera accepts exFAT and this card has room for a single 6 GB file. Verify the saved video before clearing the original.",
+      "NTFS can hold the file, but the camera lists only FAT32 and exFAT as supported formats."
+    ],
+    "title": "Camera export"
+  },
+  {
+    "id": "t204",
+    "core": 2,
+    "objective": "1.3",
+    "evidence": "A small office is buying Windows 11 PCs. They must join an on-premises Active Directory domain. The supplier prices Home below Pro and Pro below Enterprise.",
+    "question": "Which edition meets the requirement at the lowest listed cost?",
+    "options": [
+      "Windows 11 Home",
+      "Windows 11 Pro",
+      "Windows 11 Enterprise"
+    ],
+    "correct": 1,
+    "feedback": [
+      "Home can use a workgroup, but cannot join this Active Directory domain.",
+      "Pro supports domain join. Home lacks this capability and Enterprise costs more here.",
+      "Enterprise supports domain join too. The office does not require any feature beyond Pro here."
+    ],
+    "title": "Office PC purchase"
+  },
+  {
+    "id": "t207",
+    "core": 2,
+    "objective": "1.5",
+    "evidence": "Connected adapter\nipconfig /all\nIPv4 Address 192.0.2.32\nDHCP Server 192.0.2.4\nLease Expires Friday 16:00\nDNS Servers 192.0.2.8",
+    "question": "Which value belongs in the ticket field “Server configured for name lookups”?",
+    "options": [
+      "192.0.2.4",
+      "192.0.2.32",
+      "192.0.2.8"
+    ],
+    "correct": 2,
+    "feedback": [
+      "The DHCP server issued the lease ending Friday at 16:00. The DNS line names a different server.",
+      "The IPv4 Address line identifies this workstation on the network.",
+      "DNS Servers lists the configured resolvers. Record .8 for name lookups and keep the lease details separate."
+    ],
+    "title": "Adapter report"
+  },
+  {
+    "id": "t210",
+    "core": 2,
+    "objective": "1.7",
+    "evidence": "A designer can edit a file locally on a server but can only read it through a network share. Effective permissions\nShare Read / NTFS Modify. Policy permits editing through this share.",
+    "question": "Which change allows edits with the least additional access?",
+    "options": [
+      "Raise share access to Change",
+      "Raise NTFS to Full Control",
+      "Raise share access to Full Control"
+    ],
+    "correct": 0,
+    "feedback": [
+      "Change permits writing through the share. NTFS Modify already allows edits, so verify a test edit over the network.",
+      "The share would still restrict network access to reading. Broader file permissions add unnecessary rights.",
+      "Change already permits editing. Full Control grants more share access than this ticket requires."
+    ],
+    "title": "Shared design file"
+  },
+  {
+    "id": "t211",
+    "core": 2,
+    "objective": "1.8",
+    "evidence": "Mac\nActivity Monitor\nCPU tab\nThree samples of % CPU during a slowdown. Mail 4/5/4\nPreview 89/94/91\nNotes 2/1/3.",
+    "question": "Which process should the technician investigate for sustained processor use?",
+    "options": [
+      "Mail",
+      "Preview",
+      "Notes"
+    ],
+    "correct": 1,
+    "feedback": [
+      "Mail stays near 4–5% in these samples. A brief rise by one point does not explain the largest sustained load.",
+      "Preview uses about 90% of one CPU core across all three samples. Ask what it is processing before interrupting any work.",
+      "Notes uses only 1–3%. A rise from 1 to 3 still leaves it far below Preview."
+    ],
+    "title": "Slow Mac"
+  },
+  {
+    "id": "t212",
+    "core": 2,
+    "objective": "1.9",
+    "evidence": "Linux terminal\npwd printed /home/sol. The command cd Invoices then succeeded.",
+    "question": "What will pwd print now?",
+    "options": [
+      "/Invoices",
+      "/home/sol",
+      "/home/sol/Invoices"
+    ],
+    "correct": 2,
+    "feedback": [
+      "A leading slash starts at the root. The folder name supplied to cd had no leading slash, so the move began in /home/sol.",
+      "That was the starting folder. A successful cd into a child folder changes the working directory.",
+      "pwd prints the full current path. The relative move added Invoices under the starting directory."
+    ],
+    "title": "Terminal navigation"
+  },
+  {
+    "id": "t214",
+    "core": 2,
+    "objective": "1.11",
+    "evidence": "A shared budget still opens, but an import replaced its formulas at noon. All devices have synchronized. Version history shows an intact 11:50 copy. The owner authorizes recovery. Nobody has edited the document since the import.",
+    "question": "Which action brings back the formulas in the shared document?",
+    "options": [
+      "Recover from version history",
+      "Restart synchronization",
+      "Restore from deleted items"
+    ],
+    "correct": 0,
+    "feedback": [
+      "An overwrite leaves the document in place. Confirm the older copy contains the formulas, restore it and check the shared result.",
+      "Sync distributes the current changes. It does not select the earlier content that held the formulas.",
+      "The file is still present. Deleted items helps recover removed files, while version history handles this overwrite."
+    ],
+    "title": "Overwritten budget"
+  },
+  {
+    "id": "t218",
+    "core": 2,
+    "objective": "2.2",
+    "evidence": "A managed laptop needs a firmware update. The approved procedure requires temporary BitLocker suspension. The support team has not yet confirmed access to its recovery key.",
+    "question": "What should the technician do first?",
+    "options": [
+      "Suspend protection and start the update",
+      "Decrypt the drive before updating",
+      "Verify authorized recovery key access"
+    ],
+    "correct": 2,
+    "feedback": [
+      "A startup change can trigger recovery. Confirm access to the correct recovery key before changing protection or firmware.",
+      "Decryption removes encryption and exceeds this procedure. Temporary suspension leaves the data encrypted.",
+      "Match the recovery key to the laptop first. Then follow the approved suspension procedure, update and confirm protection has resumed."
+    ],
+    "title": "Firmware update"
+  },
+  {
+    "id": "t225",
+    "core": 2,
+    "objective": "2.9",
+    "evidence": "A retirement cart holds a magnetic hard drive and a flash-based solid-state drive. Both must be reused if possible. The approved tool supports the exact model of each device. Policy requires verified removal of all customer data.",
+    "question": "Which action meets the reuse requirement for the solid-state drive?",
+    "options": [
+      "Place the drive in a degausser",
+      "Run the approved drive sanitize operation",
+      "Overwrite the files through the operating system"
+    ],
+    "correct": 1,
+    "feedback": [
+      "A strong magnetic field affects magnetic media. It cannot sanitize flash cells and can make magnetic hard drives unusable.",
+      "Use the approved method for this exact device. Verify the result and record the drive identity and outcome before reuse.",
+      "The controller may hide spare or remapped cells from ordinary writes. A file overwrite cannot demonstrate the required result."
+    ],
+    "title": "Drive reuse"
+  },
+  {
+    "id": "t231",
+    "core": 2,
+    "objective": "3.1",
+    "evidence": "An authorized technician suspects damage to protected Windows files. The work order calls for checking every protected system file and attempting repairs from an elevated command prompt.",
+    "question": "Which command fits the work order?",
+    "options": [
+      "sfc /scannow",
+      "sfc /verifyonly",
+      "chkdsk C:"
+    ],
+    "correct": 0,
+    "feedback": [
+      "System File Checker scans protected files and attempts repairs. Read the final result, investigate unresolved corruption and retest the original symptom.",
+      "This checks protected files without attempting the requested repairs.",
+      "This checks the volume’s file system. It does not compare and repair the protected Windows system files as requested."
+    ],
+    "title": "Windows repair order"
+  },
+  {
+    "id": "t232",
+    "core": 2,
+    "objective": "3.1",
+    "evidence": "Event Viewer\nSystem\nTime 14:32\nSource Disk\nEvent ID 7\nRecord ID 6081. A colleague needs to look for the same type of event on another PC.",
+    "question": "Which pair should the colleague use to filter the System log?",
+    "options": [
+      "Source Disk and Record ID 6081",
+      "Source Disk and Event ID 7",
+      "Source Disk and time 14:32"
+    ],
+    "correct": 1,
+    "feedback": [
+      "The record number identifies this occurrence in its log. A different PC can assign a different record number.",
+      "The provider and its event ID identify the kind of event. Use the timestamp separately to compare each occurrence with the reported symptom.",
+      "The time helps reconstruct one incident. The same event type can recur at a different time."
+    ],
+    "title": "Compare two events"
+  },
+  {
+    "id": "t238",
+    "core": 2,
+    "objective": "3.4",
+    "evidence": "A browser tab claims the PC is infected and offers a support number and a scanner download. The organization provides a managed security app and a help desk directory.",
+    "question": "Which route independently verifies the warning?",
+    "options": [
+      "Call the number in the alert and request a case ID",
+      "Download the suggested scanner and compare results",
+      "Use the managed app and directory contact"
+    ],
+    "correct": 2,
+    "feedback": [
+      "The page controls the number and could invent a case ID. Use a contact route obtained independently.",
+      "A program supplied by the warning page shares the same untrusted source. Avoid installing it.",
+      "Avoid interacting with the alert. Check with trusted tools and report it through the known help desk route. A web warning alone does not establish infection."
+    ],
+    "title": "Browser warning"
+  },
+  {
+    "id": "t249",
+    "core": 2,
+    "objective": "4.9",
+    "evidence": "A user is sharing a desktop for support. The support bar offers Minimize, Stop sharing and Mute. The user wants the technician to stop viewing immediately before opening a private file.",
+    "question": "What should the user do before opening the file?",
+    "options": [
+      "End desktop sharing and check the indicator",
+      "Minimize the support window and continue",
+      "Mute the meeting microphone and continue"
+    ],
+    "correct": 0,
+    "feedback": [
+      "The user can withdraw consent. Confirm the sharing indicator has cleared and end any separate control session before opening private material.",
+      "Hiding the controls does not stop a whole-desktop broadcast. A private file could still be visible.",
+      "Muting affects audio. The technician can still see a shared desktop."
+    ],
+    "title": "Private document"
+  },
+  {
+    "id": "t251",
+    "core": 2,
+    "objective": "1.5",
+    "evidence": "Windows\nnetstat -ano\nTCP 127.0.0.1:8080  0.0.0.0:0  LISTENING  6240\ntasklist\nStudio.exe 8080\nHelper.exe 6240\nSync.exe 4460.",
+    "question": "Which process owns the local listener?",
+    "options": [
+      "Studio.exe",
+      "Helper.exe",
+      "Sync.exe"
+    ],
+    "correct": 1,
+    "feedback": [
+      "8080 after the colon is the port. Its match to Studio’s process number is coincidental.",
+      "The final column is the process ID. Match 6240 to Helper.exe. The -a option includes listeners, -n shows numeric endpoints and -o includes process IDs.",
+      "The listener row ends in 6240. Sync’s process ID is 4460, so the two rows do not match."
+    ],
+    "title": "Local web service"
+  }
+]

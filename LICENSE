@@ -1,0 +1,31 @@
+Copyright (c) 2026 Krxyan. All rights reserved.
+
+Driftdeck, including its source code, lessons, questions, explanations,
+case scenarios, illustrations and documentation, is proprietary.
+
+You may view this repository and its contents. You may also download and run
+unmodified copies of Driftdeck for your own personal, non-commercial study.
+No other rights are granted.
+
+Except as allowed above, you may not copy, modify, distribute, sublicense,
+publish or sell any part of Driftdeck, or use its questions or lessons in
+another product, without prior written permission from the copyright holder.
+
+Pull requests and other contributions are accepted only on the understanding
+that the contributor grants the copyright holder the right to use them as part
+of Driftdeck under these terms.
+
+Third-party components keep their own licenses. Geist and Newsreader are
+licensed under the SIL Open Font License 1.1 and Lucide icons under the ISC
+License. See the notices/ folder. The Windows host uses Microsoft WebView2
+under Microsoft's terms.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Driftdeck is an independent study tool. It is not affiliated with, endorsed by,
+or sponsored by CompTIA. CompTIA, A+, Network+ and Security+ are trademarks of
+CompTIA, Inc.

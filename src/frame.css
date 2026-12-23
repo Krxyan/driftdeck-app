@@ -1,0 +1,293 @@
+/* The desk uses the live window size. Rows have intrinsic minimums so that
+   zoomed text can grow and scroll, without cropping a control or heading. */
+:root{
+ --ink:#eceef0;--accent:#afb4b9;--orange:#afb4b9;--pop:#afb4b9;
+ --paper:#0f1113;--panel:#141619;--pale:#1f2226;--deep:#0f1113;--line:#2e3236;--muted:#afb4b9;--soft:#26292d;
+ --hair:#26292d;--quiet:#9ea3a9;--rad:8px;--mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace;
+ --bar:clamp(54px,7.55dvh,80px);--rail:clamp(200px,16.2vw,286px);
+ --gutter:clamp(30px,3.9vw,94px);--side:clamp(14px,1.24vw,22px);
+}
+html{background:var(--paper);scroll-padding:12px}
+body{padding-left:var(--rail);background:var(--paper);min-height:100dvh;line-height:1.52}
+body header{display:contents}
+html body main,html.learning body main,html body main:not(.home main){width:100%;min-width:0;max-width:1590px;padding:clamp(24px,3vw,52px) var(--gutter) 62px}
+html.home body main{padding:0;max-width:none}
+html body :is(.card,.simBanner,.shelfCard,.simCard,.caseFile,.examTime,.workspace .lesson,.daily44,.tool44,.instrumentRow,dialog,.labDesk){border-radius:var(--rad)}
+html body :is(.primary,.secondary,.smallBtn,.outline,.symbol,.search,.answer,.choice,.noteBox,.sprintGo,.chip,.itemIcon,input,textarea,select){border-radius:6px}
+html body .card{background-color:var(--panel);border-color:var(--line)}
+html body .primary{background:var(--orange);color:#0f1113}
+html body .primary:hover{background:#afb4b9}
+html body .secondary{background:#1f2226;border:1px solid #383c41}
+html body .secondary:hover{background:#2e3236}
+body .card.passArt{background:var(--panel)}
+.ddRadar{position:absolute;width:42%;max-height:100%;top:50%;transform:translateY(-50%);right:0;z-index:-1}
+body .workspace{min-width:0}
+html.deepRead body{padding-left:0}
+html.deepRead header{display:block}
+html.deepRead .ddRail,html.deepRead .ddBar>:not(.ddEnd),html.deepRead .ddEnd>:not(.ddScreen){display:none}
+html.deepRead .ddBar{justify-content:flex-end;height:46px}
+html.deepRead .ddScreen{border:0}
+/* Sidebar */
+.ddRail{position:fixed;inset:0 auto 0 0;display:flex;width:var(--rail);flex-direction:column;background:#0f1113;border-right:1px solid var(--hair);overflow:auto;scrollbar-width:thin;z-index:4}
+.ddMark{box-sizing:border-box;justify-content:flex-start;min-height:var(--bar);padding:0 var(--side);gap:7px;font-size:clamp(1.24rem,1.56vw,1.66rem);font-weight:600;letter-spacing:-.018em;flex:none}
+.ddMark svg{width:1.8em;height:1.8em}
+.ddMark svg rect{fill:transparent}
+.ddMark:hover{color:var(--accent)}
+.ddMenu{display:flex;flex-direction:column;flex:1;padding:0 var(--side) clamp(12px,2.4dvh,32px)}
+.ddGroup{margin-top:clamp(14px,3.2dvh,48px)}
+.ddProgress b,.objective,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ddSub{padding:0 12px;font-size:clamp(.68rem,.77vw,.79rem);letter-spacing:0;color:#9ea3a9;margin-bottom:clamp(6px,1.05dvh,16px)}
+.ddMenu .ddLink{width:100%;display:flex;justify-content:flex-start;gap:13px;color:#c5c9cd;font-size:clamp(.89rem,1.04vw,1.08rem);font-weight:500;line-height:1.25;padding:0 12px;margin:1px 0;min-height:clamp(36px,5.13dvh,58px);border-radius:6px;white-space:nowrap;position:relative}
+.ddLink svg{color:var(--quiet);width:1.23em;height:1.23em}
+.ddMenu .ddLink[aria-current]{background:#1f2226;color:#afb4b9;font-weight:600}
+.ddLink[aria-current] svg,.ddLink:hover svg{color:inherit}
+.ddLink[aria-current]:before{content:"";position:absolute;inset:25% auto 25% 0;width:3px;border-radius:3px;background:var(--orange)}
+.ddLink b{margin-left:auto;color:var(--pop);font-size:.85em}
+.ddBase{margin-top:auto;padding-top:18px}
+.ddProgress{display:block;width:100%;padding:12px;margin-bottom:clamp(10px,1.9dvh,24px);border-radius:6px}
+.ddProgress>svg{display:none}
+.ddProgress>span:first-of-type{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500;font-size:clamp(.77rem,.9vw,1rem);color:#c5c9cd;letter-spacing:-.018em}
+.ddProgress b{color:var(--quiet);font-weight:400;font-size:.94em}
+.ddGrid{display:grid;grid-template:repeat(5,clamp(5px,.89dvh,12px))/repeat(12,1fr);grid-auto-flow:column;gap:3px;margin-top:12px}
+.ddGrid i{background:#2e3236;border-radius:1.4px}
+.ddGrid i.isDone{background:var(--orange)}
+.ddGrid i.isNow{background:#afb4b9}
+.ddGrid i.isPart{background:#6b7077}
+.ddTool:hover,.ddDate:hover,.ddFind:hover,.ddProgress:hover,.ddMenu .ddLink:not([aria-current]):hover,.ddJot:hover{color:#f7f8f9;background:#1f2226}
+/* Window controls */
+.ddBar,.ddCrumb,.ddEnd,.ddScreen,.ddFoot,.ddFoot>*,.ddHeading,.ddEyebrow,.ddActions,.ddSwitch{display:flex;align-items:center}
+.ddBar{height:var(--bar);width:100%;padding:0 clamp(18px,2vw,40px);background:var(--paper);color:#c5c9cd;border-bottom:1px solid var(--hair);gap:clamp(12px,1.5vw,28px);font-size:clamp(.83rem,.98vw,1.04rem)}
+.ddCrumb{gap:13px;color:var(--quiet);white-space:nowrap}
+.ddCrumb b{color:#eceef0;font-weight:500}
+.ddCrumb svg{color:#6b7077}
+.ddEnd{margin-left:auto;gap:clamp(12px,1.65vw,30px)}
+.ddTool{width:36px;min-height:36px;border-radius:6px}
+.ddFold{color:#9ea3a9}
+.ddFind{justify-content:flex-start;border:1px solid #2e3236;color:#afb4b9;background:#141619;width:clamp(154px,14vw,224px);padding:0 10px;min-height:34px;border-radius:6px;font-size:.94em;font-weight:400}
+.ddFind kbd{margin-left:auto;color:#afb4b9;font-size:.84em;letter-spacing:0;border-radius:4px;line-height:1.35;padding:1px 4px;background:#26292d;font-family:inherit}
+.ddDate{color:#c5c9cd;font-weight:500;white-space:nowrap;padding:0 6px;border-radius:6px}
+.ddScreen{border-left:1px solid #2e3236;padding-left:clamp(12px,1vw,18px)}
+.win-close:hover{background:#565b61}
+.ddBurger{display:none}
+dialog .ddMenu{padding:0}
+dialog .ddMenu .ddProgress{display:flex;gap:12px}
+dialog .ddMenu .ddGrid{display:none}
+dialog .diary{margin-top:24px}
+dialog .diary .dates button{max-height:55px}
+/* Overview */
+.ddHome{display:grid;grid-template-rows:minmax(min-content,1.14fr) minmax(min-content,1fr) auto;min-height:calc(100dvh - var(--bar));height:calc(100dvh - var(--bar));grid-template-columns:minmax(0,1fr)}
+.ddFeature{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:stretch;position:relative;background:var(--panel);border-bottom:1px solid var(--hair)}
+.ddStory{padding:clamp(18px,3.2dvh,70px) 0 clamp(18px,3.2dvh,70px) var(--gutter);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.ddEyebrow{gap:13px;font-size:clamp(.7rem,.88vw,1rem);line-height:1.35;letter-spacing:0;color:#afb4b9;text-transform:uppercase}
+.ddEyebrow span{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:600}
+.ddEyebrow span:before{content:"";width:21px;height:2px;background:var(--orange)}
+.ddEyebrow i{width:1px;height:1em;background:#484a4d}
+.ddStory h1{font-size:clamp(2.55rem,min(4.6vw,8.1dvh),6.9rem);letter-spacing:-.018em;font-weight:600;line-height:1.04;margin:clamp(12px,1.82dvh,32px) 0 clamp(10px,1.75dvh,32px);text-wrap:balance;color:#f7f8f9}
+.ddStory h1.ddMid{font-size:clamp(2.18rem,min(3.9vw,6.46dvh),5.9rem)}
+.ddStory h1.ddLong{font-size:clamp(1.92rem,min(3.54vw,6dvh),5.4rem)}
+.ddStory p{font-size:clamp(.98rem,min(1.28vw,2.2dvh),1.58rem);line-height:1.55;max-width:39ch;color:#afb4b9;letter-spacing:-.018em;text-wrap:pretty}
+.ddActions{margin-top:clamp(19px,3.65dvh,62px);gap:12px;--btn:clamp(43px,5.9dvh,66px)}
+.ddGo,.ddJot{height:var(--btn);border-radius:6px;font-size:clamp(.93rem,1.1vw,1.25rem)}
+.ddGo{padding:0 clamp(20px,1.58vw,36px);gap:clamp(18px,1.6vw,28px);background:var(--orange);color:#0f1113;font-weight:600;box-shadow:none}
+.ddGo:hover{background:#afb4b9}
+.ddGo svg{transition:transform .18s}
+.ddGo:hover svg{transform:translateX(3px)}
+.ddJot{width:var(--btn);border:1px solid #383c41;color:#dadde0}
+.ddDevice{position:relative;min-width:0}
+.ddDrawing{position:absolute;inset:0;width:100%;height:100%;max-height:100%;display:block;user-select:none;overflow:hidden}
+.ddPlate,.ddShape{cursor:pointer}
+.ddPlate .ddOutline{opacity:0}
+.ddShape:hover .ddOutline{opacity:1;stroke:#f7f8f9}
+.ddPlate:hover text,.ddPlate:focus-visible text{fill:#f7f8f9}
+.ddPlate:focus-visible{outline:0}.ddPlate:focus-visible .ddRing{stroke:#c5c9cd;stroke-width:2px}
+.ddTag{letter-spacing:0}
+
+/* The plan and domain table share the same baseline and gutters. */
+.ddPanels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper)}
+.ddPanels section{padding:clamp(14px,2.66dvh,48px) var(--gutter);display:flex;flex-direction:column}
+.ddPanels .ddAgenda{padding-right:calc(.88 * var(--gutter))}
+.ddPanels .ddExam{border-left:1px solid var(--hair);padding-left:calc(.88 * var(--gutter))}
+.ddHeading{justify-content:space-between;gap:10px;margin-bottom:clamp(8px,1.1dvh,25px);min-height:36px}
+.ddHeading h2{font-size:clamp(1.1rem,1.4vw,1.68rem);font-weight:600;letter-spacing:-.018em}
+.ddMins{font-size:clamp(.81rem,.96vw,1.05rem);color:var(--quiet);font-weight:500;gap:7px}
+.ddMins:hover{color:#f7f8f9}
+.ddRows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.ddTask,.ddMetric{flex:1 0 auto;width:100%;text-align:left;display:flex;justify-content:flex-start;gap:clamp(11px,1.18vw,22px);min-width:0}
+.ddTask{border-top:1px solid var(--hair);min-height:56px}
+.ddTask:first-child{border:0}
+.ddTaskIcon{display:grid;place-items:center;width:clamp(33px,2.8vw,52px);aspect-ratio:1;border-radius:6px;background:var(--pale);color:#c5c9cd;flex:none}
+.ddTask.current .ddTaskIcon{background:#1f2226;color:var(--accent)}
+.ddTask.completed .ddTaskIcon{background:#1f2226;color:#afb4b9}
+.ddTask>svg{color:var(--quiet)}
+.ddTask.current>svg,.ddTask:hover>svg,.ddTask:hover strong,.ddMetric:hover,.ddFoot button:hover,.ddMetric:hover b{color:var(--accent)}
+.ddDesc{min-width:0;display:block;flex:1}
+.ddDesc strong{font-weight:600;font-size:clamp(.913rem,1.11vw,1.25rem);letter-spacing:-.018em}
+.ddDesc small{display:block;font-size:clamp(.79rem,.937vw,1.063rem);margin-top:2px;color:var(--quiet);font-weight:400;line-height:1.3;text-wrap:pretty}
+.ddLength{color:#c5c9cd;white-space:nowrap;font-weight:400;font-size:clamp(.78rem,.94vw,1.08rem)}
+.ddSwitch{border-radius:6px;padding:3px;background:#191c1f;gap:2px;border:1px solid var(--hair);flex:none}
+.ddSwitch button{border-radius:4px;min-height:26px;padding:0 clamp(8px,.85vw,18px);color:var(--quiet);font-size:clamp(.75rem,.9vw,1rem);font-weight:500}
+.ddSwitch button:hover{color:var(--ink)}
+.ddSwitch button[aria-pressed=true]{color:var(--ink);background:#2e3236;box-shadow:none}
+.ddMetric{gap:clamp(9px,1.2vw,21px);font-size:clamp(.83rem,1.02vw,1.16rem);font-weight:500;color:#c5c9cd;line-height:1.25;min-height:32px}
+.ddDomain{width:34%;min-width:9.35em}
+.ddMetric svg:first-of-type{flex:1;width:0;height:clamp(9px,1.3dvh,17px);min-width:26px}
+.ddMetric b{text-align:right;width:3.1em;letter-spacing:-.018em;font-weight:500;color:#eceef0}
+.ddMetric svg:last-child{color:#9ea3a9;margin-left:-6px}
+.ddFoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--hair);color:var(--quiet);font-size:clamp(.72rem,.843vw,.98rem);letter-spacing:0;padding:0 var(--gutter);min-height:clamp(42px,5.5dvh,72px)}
+.ddFoot>span{gap:10px}
+.ddFoot i{background:var(--pop);width:6px;height:6px;border-radius:50%}
+.ddFoot em{font-style:normal;color:#6b7077}
+.ddFoot div{gap:20px}
+.ddFoot button{font-weight:400;font-family:Geist,sans-serif}
+.ddFoot .ddJump{color:var(--accent)}
+.rowCount5 .ddTask{min-height:40px}
+.rowCount5 .ddDesc small{display:none}
+@media (max-height:830px){
+ .rowCount4 .ddTask{min-height:42px}
+ .rowCount4 .ddDesc small{display:none}
+ .rowCount5 .ddTaskIcon{width:28px}
+ .rowCount5 .ddTaskIcon svg{width:17px}
+ .rowCount5 .ddTask{min-height:36px}
+}
+@media (max-height:700px){
+ .ddMenu .ddLink{min-height:33px}.ddGroup{margin-top:14px}.ddBase{padding-top:6px}
+ .ddProgress{padding:6px 12px;margin-bottom:6px}.ddGrid{margin-top:7px}
+ .ddPanels section{padding-block:10px 13px}.ddHeading{margin-bottom:4px}
+ .ddStory{padding-block:14px}.ddStory h1{margin-block:10px}
+ .ddStory p{line-height:1.43}.ddActions{margin-top:17px;--btn:39px}
+ .ddFoot{min-height:37px}.ddTask{min-height:51px}
+}
+body[data-folded]{--rail:70px}
+body[data-folded] .ddRail :is(.ddLink span,.ddLink b,.ddSub,.ddMark span,.ddProgress span){display:none}
+body[data-folded] .ddRail :is(.ddLink,.ddMark,.ddProgress){display:flex;justify-content:center;padding-inline:0}
+body[data-folded] .ddRail .ddProgress svg{display:block}
+body[data-folded] .ddRail .ddMenu{padding-inline:11px}
+@media (max-width:1150px){
+ body{--rail:70px}
+ .ddRail :is(.ddLink span,.ddLink b,.ddSub,.ddMark span,.ddProgress span){display:none}
+ .ddRail :is(.ddLink,.ddMark,.ddProgress){display:flex;justify-content:center;padding-inline:0}
+ .ddRail .ddProgress svg{display:block}
+ .ddRail .ddMenu{padding-inline:11px}
+ .ddFold{display:none}.ddBurger{display:flex}
+ .ddRail .ddGroup+.ddGroup{border-top:1px solid var(--hair);padding-top:12px}
+ .ddMetric{gap:9px}.ddPanels section{padding-inline:3vw}
+ .ddBar{gap:10px}
+}
+@media (max-width:940px){
+ .ddFind span,.ddFind kbd,.ddCrumb span,.ddCrumb svg{display:none}.ddFind{justify-content:center;width:36px;border:none;background:none}
+ .ddHeading h2{font-size:1rem}.ddSwitch button{padding:0 6px}
+ .ddPanels .ddExam,.ddPanels .ddAgenda{padding-inline:2.8vw}
+ .ddEyebrow{font-size:.67rem;gap:9px}.ddDomain{min-width:7em}.ddStory p{font-size:.9rem}
+ .ddHome{grid-template-rows:minmax(min-content,1fr) minmax(min-content,1fr) auto}
+ .ddStory h1{font-size:2.38rem}.ddTask{gap:10px}
+}
+@media(max-width:790px){
+ body,body[data-folded]{--rail:0px;--gutter:5.3vw}
+ .ddRail,.ddDate span{display:none}
+ .ddBar{gap:6px;padding:0 12px}.ddEnd{gap:2px}.ddScreen{padding-left:3px}
+ .ddHome{height:auto;display:block}
+ .ddFeature,.ddPanels{grid-template-columns:minmax(0,1fr)}
+ .ddStory{padding:34px var(--gutter) 8px}
+ .ddStory h1{margin-block:14px}.ddStory p{max-width:56ch;font-size:1rem}
+ .ddDevice{height:min(60vw,325px);margin:10px var(--gutter) 16px}
+ .ddActions{margin-top:20px}
+ .ddPanels .ddExam,.ddPanels .ddAgenda{padding:18px var(--gutter);border-left:none;border-bottom:1px solid var(--line)}
+ .ddHeading h2{font-size:1.1rem}.ddHeading{flex-wrap:wrap}
+ .ddMetric{min-height:43px}.ddDomain{min-width:8.2em}
+ .ddTask,.rowCount4 .ddTask,.rowCount5 .ddTask{padding:12px 0;min-height:65px}
+ .ddFoot{flex-wrap:wrap;padding-block:10px}.ddFoot>span{min-height:29px}
+ .ddFoot div{margin-left:auto}
+ .ddRadar{width:36%;top:92px}
+}
+@media(max-width:510px){
+ .ddCrumb{font-size:.79rem;white-space:normal}.ddBar{padding-inline:6px;gap:2px}
+ .ddTool,.ddFind,.ddDate{width:32px;min-width:0}.ddDate{padding:0}
+ .ddEnd{gap:0}.ddStory h1.ddMid{font-size:2rem}
+ .ddEyebrow span:before{width:12px}.ddGo{padding-inline:16px}
+ .ddHeading h2{font-size:1rem}.ddMetric svg:last-child{display:none}
+ .ddTaskIcon{width:29px}.ddTaskIcon svg{width:17px}.ddTask{gap:8px}
+ .ddLength{font-size:.72rem}.ddGrid{display:none}
+}
+html.contrast{--line:#868b91;--hair:#6b7077;--quiet:#dadde0;--ink:white;--muted:#dadde0}
+.contrast :is(.ddStory p,.ddLink,.ddSub,.ddDomain,.ddEyebrow,.ddDate,.ddLength){color:#eceef0}
+.large .ddHeading,.large .ddEyebrow,.large .ddFoot{flex-wrap:wrap}
+.large .ddStory h1{overflow-wrap:anywhere}
+.large .ddLink{white-space:normal}.large .ddStory{padding-right:5px}
+.large .ddDomain{min-width:7em}.large .ddMark{font-size:1.12rem}
+@media(prefers-reduced-motion:reduce){.ddGo:hover svg{transform:none}}
+
+/* Keep controls in reach when a lesson extends beyond the screen. */
+html{scroll-padding-top:calc(var(--bar) + 12px)}
+.ddBar{position:sticky;top:0;z-index:3}
+@media(min-width:951px){
+ .workspace aside{top:calc(var(--bar) + 16px);max-height:calc(100dvh - var(--bar) - 32px)}
+ .spBrief{top:calc(var(--bar) + 16px)}
+}
+@media(min-width:791px) and (max-height:579px){
+ :root{--bar:45px}
+ .ddMenu .ddLink{min-height:29px}
+ .ddGrid{display:none}
+ .ddMenu{padding-bottom:5px}
+ .ddStory{padding-block:10px}
+ .ddStory h1,.ddStory h1.ddMid,.ddStory h1.ddLong{font-size:clamp(1.68rem,6.4dvh,2.36rem);margin:7px 0}
+ .ddStory p{font-size:.877rem;line-height:1.36}
+ .ddActions{margin-top:12px;--btn:36px}
+ .ddHeading{margin-bottom:3px;min-height:30px}
+ .ddHeading h2{font-size:1rem}
+ .ddHome .ddPanels section{padding-block:7px 8px}
+ .ddTask{min-height:42px}
+ .ddMetric{min-height:26px;font-size:.8rem}
+ .ddSwitch{padding:1px}
+ .ddTask .ddDesc small{display:none}
+ .rowCount5 .ddTask,.rowCount4 .ddTask{min-height:29px}
+ .ddTaskIcon,.rowCount5 .ddTaskIcon{width:24px;border-radius:4px}
+ .ddTaskIcon svg,.rowCount5 .ddTaskIcon svg{width:15px}
+ .ddFoot,.ddFoot button{min-height:32px}
+}
+@media(min-width:791px) and (max-width:940px) and (max-height:579px){
+ .ddMetric svg:last-child{display:none}
+ .ddDomain{min-width:9.4em}
+ .ddRail .ddMenu{padding-inline:10px}
+ .ddRail .ddGroup{margin-top:7px}
+}
+@media(min-width:791px) and (max-width:1280px){
+ html.large .ddBar .ddFind span,html.large .ddFind kbd{display:none}
+ html.large .ddFind{width:42px}
+ html.large .ddHeading{row-gap:6px}
+}
+.compact .ddMenu .ddLink{min-height:clamp(30px,4.45dvh,42px)}
+.compact .ddGroup{margin-top:clamp(10px,2.4dvh,29px)}
+@media(prefers-reduced-motion:reduce){html .ddGo:hover svg{transform:none}}
+.calm .ddGo:hover svg{transform:none}
+
+/* Scale type and fine controls together on large unscaled displays. */
+@media(min-width:2100px) and (min-height:1240px){
+ :root{font-size:clamp(100%,min(.834vw,1.482dvh),200%);--rail:15.7vw;--bar:7.4dvh;--side:1.25vw;--gutter:3.85vw}
+ :root.large{font-size:clamp(120%,min(1vw,1.78dvh),240%);--rail:17vw}
+ html body main:not(.home main){max-width:90rem}
+ .ddMenu .ddLink{gap:.9em;padding:0 .77em;min-height:4.97dvh}
+ .ddSub{padding-inline:.85em}
+ .ddBar{padding-inline:2vw}
+ .ddTool,.ddFind,.ddDate{min-height:2.3rem}
+ .ddTool{width:2.3rem}
+ .ddBar svg,.ddTask svg,.ddFoot svg,.ddActions svg,.ddMins svg{width:1.16em;height:1.16em}
+ .ddFind{width:14vw;gap:.65em;padding-inline:.75em}
+ .ddActions{--btn:min(3.3vw,6dvh);gap:.85em}
+ .ddGo{padding-inline:1.3em;gap:1.25em}
+ .ddHeading{min-height:2.45em}.ddSwitch button{min-height:1.9rem}
+ .ddTaskIcon{width:2.76vw}
+ .ddFoot{min-height:5.2dvh}
+ .ddProgress{padding-inline:.8em}.ddGrid{grid-template-rows:repeat(5,1dvh);gap:.15em}
+ .ddMetric svg:first-of-type{height:1.1dvh}
+ .ddMetric svg:last-child{width:1em;height:1em}
+}
+
+
+body{font-variant-numeric:tabular-nums;letter-spacing:0}
+h1,h2,h3,h4{font-weight:600;text-wrap:balance}
+button,a,input,select,textarea,kbd{font-variant-numeric:tabular-nums}
+html .ddStory h1,html .lesson h1,.passArt h2{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.022em;line-height:1.13}
+html .ddStory h1:is(h1,.ddMid,.ddLong){font-size:clamp(2rem,min(3.2vw,5.9dvh),3.35rem)}
+html .ddSub,html .ddEyebrow{font-size:.875rem;font-weight:500;letter-spacing:0}
+html .ddFoot{font-size:.875rem}
+html .ddFoot button{font-weight:500}

@@ -1,0 +1,43 @@
+/* Guide & tips dialog, welcome banner and tip line on the certification picker. */
+.guideWelcome strong{margin-right:4px}
+.guideWelcome svg{color:var(--sage);vertical-align:-4px;margin-right:8px}
+.guideTip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:1rem 0 0;font-size:.9rem;color:var(--muted);line-height:1.45}
+.guideTip>svg{color:var(--sage);flex:none}
+.guideTip span{flex:1 1 20rem}
+.guideTip strong{color:var(--ink);font-weight:500}
+.guideTabs{margin:.3rem 0 1.1rem}
+.guideBody h3{display:flex;align-items:center;gap:8px}
+.guideBody h3 svg{color:var(--sage);flex:none}
+.guideSteps{list-style:none;padding:0;margin:.6rem 0 1rem;display:grid;gap:12px}
+.guideSteps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;line-height:1.5}
+.guideSteps li>b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--sage);font-size:.86rem}
+.guideSteps strong{color:var(--ink)}
+.guideParts{display:grid;gap:4px}
+.guidePart{border-top:1px solid var(--hair);padding-top:2px}
+.guidePart:first-child{border-top:0}
+.guidePart ul,.guideList{padding-left:1.2rem;margin:.4rem 0 .8rem;line-height:1.55}
+.guideList li+li{margin-top:5px}
+.guideWords{display:grid;grid-template-columns:minmax(7rem,max-content) minmax(0,1fr);gap:10px 18px;margin:.8rem 0}
+.guideWords dt{font-weight:600;color:var(--ink)}
+.guideWords dd{margin:0;color:var(--muted);line-height:1.5}
+.guideBody kbd{font:inherit;font-size:.84em;padding:1px 6px;border:1px solid var(--line);border-radius:4px}
+@media(max-width:520px){.guideWords{grid-template-columns:minmax(0,1fr);gap:2px}.guideWords dd{margin-bottom:10px}.guideTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .link.tourNew,html body .link.tourNew svg{color:var(--sage)}
+#wk .wkHelp{background:var(--card);border-radius:8px;padding:0 18px;margin:0 0 18px;line-height:1.55}
+#wk .wkHelp>summary{cursor:pointer;padding:12px 0;font-weight:600}
+#wk .wkHelp[open]{padding-bottom:12px}
+#wk .wkHelp ul,#wk .wkHelp ol{padding-left:1.2rem;margin:.4rem 0 .8rem}
+#wk .wkHelp li+li{margin-top:4px}
+#wk .wkHelpList{display:grid;grid-template-columns:minmax(9rem,max-content) minmax(0,1fr);gap:6px 18px;margin:.4rem 0 1rem}
+#wk .wkHelpList dt{font-weight:600}
+#wk .wkHelpList dd{margin:0}
+@media(max-width:520px){#wk .wkHelpList{grid-template-columns:minmax(0,1fr);gap:0}#wk .wkHelpList dd{margin-bottom:8px}}
+.guidePaths{display:grid;gap:8px}
+.guidePath{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;width:100%;white-space:normal;text-align:left;color:var(--muted);font-size:1rem;font-weight:400;line-height:1.45;background:var(--deep);border-radius:6px}
+.guidePath strong{display:block;color:var(--ink);font-weight:600}
+.guidePath svg{flex:none}
+button.guidePath:hover{background:var(--pale)}
+.guideFind{display:grid;gap:6px}
+.guideFind input{width:100%;min-width:0}
+.guideWords [hidden],#guideCount:empty{display:none}
+.guideBody{overflow-wrap:anywhere}

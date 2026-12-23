@@ -1,0 +1,86 @@
+.opsCards,.opsFlow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin:18px 0}
+.opsFlow{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+.opsFlow>div,.opsRecord,.opsChat article,.opsChart{padding:14px 18px;background:var(--sub);border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.opsFlow strong{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.opsRecord,.opsChat article{margin:10px 0}
+.opsCards>.opsRecord{margin:0}
+.opsChat article{width:min(100%,540px)}
+.opsChat article:nth-child(even){margin-left:auto}
+.opsChat blockquote{margin:12px 0;padding:14px 20px;background:var(--lift);border-radius:12px 12px 12px 2px}
+.opsRecord strong{display:block;margin-top:6px}
+.opsChart{margin:16px 0}
+.opsChart>div{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;margin:6px 0}
+.opsLine{display:grid;grid-template-columns:repeat(60,1fr);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.333%);min-height:35px}
+.opsLine .tick{grid-column:var(--sec) / span 8;font-size:.82rem;min-width:32px;justify-self:center;background:var(--tonal);padding:5px 7px}
+.ops pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.ops label small{font-weight:400;color:var(--soft)}
+.ops .listRow{overflow-wrap:anywhere}
+.caseChoice select{width:100%}
+.tick[data-sec="0"]{--sec:1}
+.tick[data-sec="1"]{--sec:1}
+.tick[data-sec="2"]{--sec:1}
+.tick[data-sec="3"]{--sec:1}
+.tick[data-sec="4"]{--sec:1}
+.tick[data-sec="5"]{--sec:2}
+.tick[data-sec="6"]{--sec:3}
+.tick[data-sec="7"]{--sec:4}
+.tick[data-sec="8"]{--sec:5}
+.tick[data-sec="9"]{--sec:6}
+.tick[data-sec="10"]{--sec:7}
+.tick[data-sec="11"]{--sec:8}
+.tick[data-sec="12"]{--sec:9}
+.tick[data-sec="13"]{--sec:10}
+.tick[data-sec="14"]{--sec:11}
+.tick[data-sec="15"]{--sec:12}
+.tick[data-sec="16"]{--sec:13}
+.tick[data-sec="17"]{--sec:14}
+.tick[data-sec="18"]{--sec:15}
+.tick[data-sec="19"]{--sec:16}
+.tick[data-sec="20"]{--sec:17}
+.tick[data-sec="21"]{--sec:18}
+.tick[data-sec="22"]{--sec:19}
+.tick[data-sec="23"]{--sec:20}
+.tick[data-sec="24"]{--sec:21}
+.tick[data-sec="25"]{--sec:22}
+.tick[data-sec="26"]{--sec:23}
+.tick[data-sec="27"]{--sec:24}
+.tick[data-sec="28"]{--sec:25}
+.tick[data-sec="29"]{--sec:26}
+.tick[data-sec="30"]{--sec:27}
+.tick[data-sec="31"]{--sec:28}
+.tick[data-sec="32"]{--sec:29}
+.tick[data-sec="33"]{--sec:30}
+.tick[data-sec="34"]{--sec:31}
+.tick[data-sec="35"]{--sec:32}
+.tick[data-sec="36"]{--sec:33}
+.tick[data-sec="37"]{--sec:34}
+.tick[data-sec="38"]{--sec:35}
+.tick[data-sec="39"]{--sec:36}
+.tick[data-sec="40"]{--sec:37}
+.tick[data-sec="41"]{--sec:38}
+.tick[data-sec="42"]{--sec:39}
+.tick[data-sec="43"]{--sec:40}
+.tick[data-sec="44"]{--sec:41}
+.tick[data-sec="45"]{--sec:42}
+.tick[data-sec="46"]{--sec:43}
+.tick[data-sec="47"]{--sec:44}
+.tick[data-sec="48"]{--sec:45}
+.tick[data-sec="49"]{--sec:46}
+.tick[data-sec="50"]{--sec:47}
+.tick[data-sec="51"]{--sec:48}
+.tick[data-sec="52"]{--sec:49}
+.tick[data-sec="53"]{--sec:50}
+.tick[data-sec="54"]{--sec:51}
+.tick[data-sec="55"]{--sec:52}
+.tick[data-sec="56"]{--sec:53}
+.tick[data-sec="57"]{--sec:53}
+.tick[data-sec="58"]{--sec:53}
+.tick[data-sec="59"]{--sec:53}
+.brief>.scroll>.brief{width:min(1120px,93%);display:grid;grid-template-columns:minmax(275px,32%) minmax(0,1fr);column-gap:clamp(28px,5vw,90px);align-content:center}
+.brief>.scroll>.brief>*{grid-column:2}
+.brief>.scroll>.brief .caseChoice{grid-column:1;grid-row:1/span 8;display:grid;grid-template-columns:1fr;align-content:start;gap:3px;margin:0;background:var(--sub);padding:12px;border-radius:14px}
+.caseChoice button{justify-content:space-between;font-size:.95em;padding:10px;text-align:left;background:transparent}
+.caseChoice button small{color:var(--soft);font-variant-numeric:tabular-nums}
+.caseChoice button:hover{background:var(--lift)}
+.brief>.scroll>.brief h1{font-size:clamp(2rem,4vw,3.2rem)}
+@media(max-width:900px){.brief>.scroll>.brief{display:flex;flex-direction:column}.brief>.scroll>.brief .caseChoice{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.caseChoice button{flex-wrap:wrap;font-size:.85rem;padding:7px}}

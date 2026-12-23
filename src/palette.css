@@ -1,0 +1,60 @@
+/* Graphite neutrals with one ember accent (--sage keeps its old name).
+   Ember marks only the primary action and where you are. Panels are drawn
+   with hairlines rather than filled, rounded blocks. */
+:root{
+ --paper:#141619;--deep:#0f1113;--panel:#1f2226;--pale:#26292d;
+ --ink:#eceef0;--muted:#afb4b9;--quiet:#afb4b9;--line:#383c41;--hair:#2e3236;
+ --accent:var(--ink);--orange:#dadde0;--pop:#dadde0;--mint:#dadde0;--amber:#dadde0;
+ --soft:#2e3236;--sage:#d4886b;--tint:#2c2220;--button-ink:#191c1f;
+ --paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.036' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+html.contrast{--paper:#0f1113;--deep:#0f1113;--panel:#191c1f;--pale:#2e3236;--ink:white;--muted:#eceef0;--quiet:#dadde0;--line:#9ea3a9;--hair:#6b7077;--sage:#f2b4a3;--paper-grain:none}
+body,.ddFeature,.ddBar,.ddRail{background-image:var(--paper-grain)}
+.ddRail{background-color:var(--deep);border:0}
+.ddBar{border:0;background-color:var(--paper)}
+.ddFeature{background-color:var(--panel);border:0}
+.ddPanels{background:none}
+.ddMenu .ddLink[aria-current]{background:transparent;color:var(--ink);font-weight:500;box-shadow:inset 2px 0 0 var(--sage);border-radius:0}
+.ddMenu .ddLink[aria-current] svg{color:var(--sage)}
+.ddLink[aria-current]:before{display:none}
+.ddGrid i.isDone{background:var(--ink)}
+.ddGrid i.isNow{background:var(--sage)}
+.ddGrid i.isPart{background:#868b91}
+.ddTask.current .ddTaskIcon{background:var(--tint);color:var(--sage)}
+html body :is(.primary,.ddGo){background:var(--sage);color:var(--button-ink);font-weight:600;box-shadow:none}
+html body :is(.primary,.ddGo):hover{background:#df9a7f;color:var(--button-ink)}
+:is(.ddTask.current,.ddTask.completed)>svg{color:var(--sage)}
+html body :is(.card,.simBanner,.caseFile,.shelfCard,.sprintCTA,.tool44,.lesson,.mapBox,.instrumentRow){border:1px solid var(--hair);background-color:transparent}
+html body :is(.mapBox,.interactive,.checkBox,.console44,.flash44,.card .card,.tool44){background:var(--panel);border:0}
+html body :is(.labKicker,.eyebrow,.micro,.roadTag,.tool44>svg,.mapBox .micro,.checkBox .micro){color:var(--muted)}
+html body :is(.link,.plain44){color:var(--ink);text-underline-offset:.21em}
+html body :is(.link,.plain44):hover{text-decoration:underline}
+html body .secondary,.ddJot,.ddFind{border:0;background:var(--pale);color:var(--ink)}
+html body .secondary:hover,.ddFind:hover,.ddJot:hover,.ddMenu .ddLink:not([aria-current]):hover,.ddProgress:hover,.ddDate:hover,.ddTool:hover{background:#2e3236;color:var(--ink)}
+html body :is(.node,.node:nth-child(2)):not(.lit) .glyph{background:var(--pale);color:var(--muted);border:0;box-shadow:none}
+html body .node.lit .glyph,.steps .current{background:var(--tint);color:var(--sage);border-color:var(--sage)}
+html body .outline button.here{background:transparent;color:var(--ink);box-shadow:inset 2px 0 0 var(--sage);border-radius:0}
+html body .outline button.here svg{color:var(--sage)}
+html body .answer{background:var(--pale);border:1px solid transparent}
+html body .answer:hover{border-color:var(--muted)}
+html body .answer[aria-pressed=true],html body .answer.picked{border-color:var(--ink)}
+html body :is(.good,.bad){color:var(--ink)}
+html body dialog{border:0;background:var(--panel);box-shadow:none}
+html body dialog::backdrop{background:#0f1113b8;backdrop-filter:none}
+html body .modalHead{background:var(--panel)}
+html body :focus-visible{outline-color:var(--sage)}
+body .ddScreen,body .ddExam,.ddFoot{border-color:var(--hair)}
+body .ddMenu .ddLink:not([aria-current]) svg{color:var(--quiet)}
+html body .ddEyebrow span,.ddStory h1,.ddStory p{color:var(--ink)}
+html body .ddEyebrow span:before{display:none}
+html body .ddGo{box-shadow:none}
+html.contrast body :is(.card,.answer,.tool44,.shelfCard,.secondary){border:1px solid var(--line)}
+
+
+body{font-variant-numeric:tabular-nums}
+.workspace .lesson{border:0;background:transparent}
+.card .caseFile{border-color:transparent}
+.card .caseFile:hover{border-color:var(--line)}
+html body .answer.correct{border-color:#8db89b;box-shadow:inset 3px 0 0 #8db89b}
+html body .answer.correct:before{color:#8db89b}
+html body .answer.correct.correct{border:1px solid #8db89b;background:#18201c}

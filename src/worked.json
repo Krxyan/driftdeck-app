@@ -1,0 +1,273 @@
+{
+  "core1": {
+    "2.6": {
+      "title": "Which addresses can a router use?",
+      "intro": "An IPv4 address identifies a network interface, such as a laptop’s Wi-Fi adapter. Its subnet mask separates the shared network portion from the host portion that identifies an interface on that network. In CIDR (slash) notation, /24 means the first 24 bits identify the network. That is the first three numbers, equivalent to mask 255.255.255.0. Devices on this subnet normally talk directly. For other networks, the laptop usually sends traffic to its default gateway, a router on this subnet.",
+      "example": "Start with 10.8.3.25 and mask 255.255.255.0. Keep 10.8.3 and vary the final number. Zero gives the network address 10.8.3.0. The highest value, 10.8.3.255, is the broadcast address for all hosts on this subnet. Hosts can use .1 through .254. The router could use 10.8.3.1. A router at 10.8.4.1 is outside this /24. Check the network plan for the actual gateway. DHCP leases settings automatically. A static setup uses manually assigned values. A Windows client with a self-assigned 169.254.x.x address (APIPA) may have failed to obtain a lease.",
+      "mistake": "A usable address is only a candidate. The router might use .254 instead of .1, and the laptop already owns .25. The first-three-numbers shortcut works for /24. Other masks change the boundaries.",
+      "visual": [
+        "10.8.3.0 · network",
+        ".1–.254 · hosts",
+        ".255 · broadcast",
+        "10.8.4.1 · remote"
+      ],
+      "questions": [
+        [
+          "A kiosk is on 192.0.2.42/24. Which address could an administrator assign to an unused router interface on that same subnet?",
+          "192.0.2.200",
+          "192.0.2.0",
+          "192.0.2.255",
+          "192.0.3.200",
+          "The first three numbers must match and the host value must be usable. The .200 address on 192.0.2 fits. Zero identifies that network, .255 reaches the entire subnet and 192.0.3.200 is on another /24."
+        ],
+        [
+          "A printer at 10.2.6.15/24 can print locally. It needs to reach a remote site. The network plan lists the router as 10.2.6.240 and a file server as 10.2.6.1. Which gateway should you enter?",
+          "10.2.6.240",
+          "10.2.6.1",
+          "10.2.6.15",
+          "10.2.6.255",
+          "The network plan identifies .240 as the router that forwards remote traffic. The file server owns .1, the printer itself owns .15 and the broadcast address .255 cannot identify one router."
+        ],
+        [
+          "A Windows laptop set to obtain settings automatically shows 169.254.8.20. Its office normally leases 10.4.2.x addresses. Which check best explains the unexpected address?",
+          "Can the laptop obtain a DHCP lease?",
+          "Is the office router using .1?",
+          "Is the file server on another subnet?",
+          "Does the printer have a static address?",
+          "Windows may choose a local APIPA address when it cannot get a lease. Check the connection and DHCP availability. The router may use many valid host numbers. The file server’s location and printer’s manual settings do not assign this laptop its address."
+        ]
+      ]
+    },
+    "2.5": {
+      "title": "Power a device through Ethernet",
+      "intro": "Power over Ethernet (PoE) carries electrical power and network data on one cable. It can run a ceiling wireless access point or an internet phone where there is no convenient wall outlet. A switch forwards data between ports. A PoE switch can also supply power. A passive patch panel just connects cable runs. An injector adds power to an existing data link using a separate power source.",
+      "example": "A ceiling access point needs 22 W at the device. The switch provides data only. Connect the switch to the injector’s data input, power the injector and run its combined output to the access point. Check both device labels. Standard 802.3af provides up to 12.95 W at the device. 802.3at (PoE+) supports up to 25.5 W there, enough for this compatible 22 W unit. Higher-power 802.3bt equipment has multiple power classes. If the unit stays dark, check input power, port direction, cable and compatibility.",
+      "mistake": "A plug that fits does not guarantee safe power. Match the supported standard and delivered wattage. Avoid unapproved passive injectors. On a PoE switch, check the individual port limit and the remaining shared power budget.",
+      "visual": [
+        "Router",
+        "Standard switch · data",
+        "Injector · power enters here",
+        "Access point · data + power"
+      ],
+      "questions": [
+        [
+          "A desk phone works with its local adapter. Its new desk has a network jack but no power outlet. The data-only switch must stay. Which device could supply compatible power from the wiring closet?",
+          "A powered PoE injector",
+          "A passive patch panel",
+          "An extra data-only switch",
+          "A second network jack",
+          "A powered injector combines the switch data and electrical power on the outgoing cable. A panel and jack only connect wires. Another data-only switch still lacks a power source for the phone."
+        ],
+        [
+          "A camera needs 18 W at the device and supports 802.3at. Which available source meets both requirements?",
+          "802.3at delivering 25.5 W",
+          "802.3af delivering 12.95 W",
+          "802.3at limited to 15 W",
+          "A passive 24 W adapter",
+          "The 25.5 W source meets the 18 W requirement and the specified standard. Both 12.95 W and 15 W fall short. A passive adapter’s wattage alone cannot establish compatible power delivery."
+        ],
+        [
+          "Each PoE switch port supports a new phone. The phone works alone but fails when all other phones reconnect. The cable and port are unchanged. What should you compare first?",
+          "Total demand and switch power budget",
+          "Phone plug and patch panel shape",
+          "Router address and phone address",
+          "Injector input and output direction",
+          "The number of powered phones changes total demand. A switch can exhaust its shared budget even when each port is suitable. The plug worked alone, network addresses do not supply power, and this setup uses the switch instead of a separate injector."
+        ]
+      ]
+    },
+    "3.6": {
+      "title": "Choose power cables that fit the build",
+      "intro": "A power supply unit (PSU) converts outlet power into power the computer can use. A lead is a cable from the supply to a component. On a non-modular PSU all output leads are attached. A semi-modular unit keeps some leads fixed, often the main motherboard cable. A fully modular unit lets you detach every output lead at the supply. In a small case, omitting unused removable leads can free space for airflow.",
+      "example": "A compact build needs a motherboard lead, processor power and one drive cable. Compare the cable list with the manual, case space and wattage. A semi-modular supply can work if the required board leads stay attached. If you must thread the main cable through a narrow opening separately, choose a fully modular model. Shut down, unplug and follow the service manual before replacement. Route approved cables clear of fans, check connections and secure the case before testing.",
+      "mistake": "A matching plug can hide a different arrangement of electrical contacts. Use cables approved for the exact supply model, even within the same brand. Never open the supply enclosure. Ask a qualified technician if unsure.",
+      "visual": [
+        "Non-modular · all fixed",
+        "Semi-modular · some fixed",
+        "Fully modular · none fixed"
+      ],
+      "questions": [
+        [
+          "The main board and processor cables are permanently attached. You can unplug the drive leads at the supply. What type of supply is installed?",
+          "Semi-modular",
+          "Fully modular",
+          "Non-modular",
+          "Fully modular with all leads fitted",
+          "The mix of fixed and removable leads identifies a semi-modular supply. A non-modular model has no detachable output leads. Fully modular leads can all be removed, even when every socket is occupied."
+        ],
+        [
+          "A repair shop must thread the main motherboard lead through a case before fitting the supply. Which detail proves the lead can be routed separately?",
+          "All output leads detach at the PSU",
+          "The drive leads detach at the PSU",
+          "The supply exceeds the peak load",
+          "The board plug fits the motherboard",
+          "If all output leads detach, the main lead can be routed separately. Removable drive leads alone could indicate a semi-modular unit. Wattage measures capacity and the motherboard plug confirms only the far end of the connection."
+        ],
+        [
+          "A replacement PSU ships with short leads. An older cable fits its socket. What should you verify before using that cable?",
+          "Approval for this exact PSU model",
+          "The same manufacturer on both labels",
+          "Equal wattage on both power supplies",
+          "The same number of plug contacts",
+          "The specified cable must connect each voltage to the correct contact. Only use a lead approved for the exact model. Brand, total wattage and contact count can match even when the wiring differs."
+        ]
+      ]
+    },
+    "5.4": {
+      "title": "Find out where touch stops working",
+      "intro": "A digitizer is the sensor that detects touch. A tablet may process pen and finger input separately. Some apps offer pen-only mode to prevent a resting hand from making marks. A driver is software that helps the operating system communicate with hardware. Test where the problem happens before changing a driver or replacing a screen.",
+      "example": "A pen draws in a sketch app but fingers make no marks. Use a finger to open the home screen and draw in another touch-enabled app at the same screen position. If both work, check the sketch app’s pen-only setting. Allow finger drawing with the user’s permission and repeat the original stroke. If touch fails everywhere, inspect for damage and check system touch settings and recent driver changes. A dead strip across apps can indicate a sensor fault.",
+      "mistake": "A working pen alone cannot prove finger input works. Compare the same gesture across apps. Stop testing a cracked, lifting or swollen device and arrange safe service. Avoid pressing on a damaged screen.",
+      "visual": [
+        "Test the same spot",
+        "One app · check its settings",
+        "All apps · check the device"
+      ],
+      "questions": [
+        [
+          "A tablet accepts finger signatures in a browser but only a pen can sign in the delivery app. Both tests use the same screen area. Where should you look first?",
+          "The delivery app’s input preferences",
+          "The system’s touch driver package",
+          "The digitizer cable under the panel",
+          "The replacement screen part number",
+          "A successful finger signature in the same area points to an app-specific rule. Check whether the app requires a pen. Driver changes affect more than one app, and opening the device or ordering a panel is premature."
+        ],
+        [
+          "A drawing app ignores finger strokes. Which test best separates an app restriction from a faulty area of the digitizer?",
+          "Draw there by finger in another app",
+          "Draw there with the same pen again",
+          "Tap a different corner with the pen",
+          "Change the original app’s brush size",
+          "Keep the finger gesture and screen area constant while changing apps. A repeated pen stroke tests a different input path. Using a pen elsewhere also changes location. Brush size changes the mark without testing another app."
+        ],
+        [
+          "After a drop, the screen is cracked and lifting along one edge. Finger taps fail across several apps. What should the technician do first?",
+          "Stop use and arrange safe inspection",
+          "Press the edge down and repeat the test",
+          "Change each app to allow finger input",
+          "Install a newer touch driver and reboot",
+          "Physical damage and lifting can signal a safety hazard, including battery swelling. Stop testing and arrange service without pressing the panel. App settings would not explain the lifted edge, and a driver update keeps a potentially unsafe device in use."
+        ]
+      ]
+    }
+  },
+  "core2": {
+    "2.9": {
+      "title": "Choose a safe way to retire a drive",
+      "intro": "Sanitization makes stored data impractical to recover at the level your organization requires. A hard disk drive (HDD) records magnetic patterns. Degaussing uses a strong magnetic field to disturb them, and works only on suitable magnetic media with correctly rated equipment. A flash solid-state drive (SSD) holds electrical charge in cells. A magnetic field cannot reliably erase those cells.",
+      "example": "A clinic plans to reuse a flash SSD. Confirm authorization, retention rules, the serial number and required protection level. A compatible device may offer an approved secure erase operation that erases flash blocks. Cryptographic erase destroys access to encrypted data by sanitizing the necessary keys. It requires suitable encryption from the first sensitive write and control of every relevant key copy. Check completion and errors, then decide whether the result meets policy. If the drive fails and cannot be sanitized, keep custody and arrange approved physical destruction. Record the method, date, handler, result and serial number. Match any vendor certificate to the device.",
+      "mistake": "An empty folder or quick format proves little. A normal overwrite can miss spare flash cells. Even a tool labeled Secure Erase needs approval for that drive and data sensitivity.",
+      "visual": [
+        "Identify the medium",
+        "Check policy and reuse",
+        "Select an approved method",
+        "Verify completion",
+        "Validate and record"
+      ],
+      "questions": [
+        [
+          "A recycler proposes one magnetic treatment for laptop hard disks and flash cards. What feature of the cards makes that plan unsuitable?",
+          "Their cells retain electrical charge",
+          "Their contacts use a smaller interface",
+          "Their folders use a different format",
+          "Their capacity includes spare blocks",
+          "Degaussing targets magnetic patterns. Flash retains charge. Contacts and folder formats do not change the storage mechanism. Spare blocks complicate ordinary overwriting but do not explain why magnetism is ineffective."
+        ],
+        [
+          "A used SSD held private records before encryption was enabled. A technician proposes only cryptographic erase. Which finding most directly prevents approval?",
+          "Some records were first written as plaintext",
+          "The SSD still accepts a device erase command",
+          "The serial number is on the inventory sheet",
+          "The clinic plans to reuse the same laptop",
+          "Plaintext means unencrypted data. Removing keys cannot protect earlier unencrypted copies that may remain. Device erase support offers another option, the serial number helps tracking, and planned reuse alone does not rule out cryptographic erase."
+        ],
+        [
+          "A sanitization tool says Complete, but its log lists a device error. A courier is waiting. What should happen next?",
+          "Hold the drive and review the error",
+          "Release it with a copy of the log",
+          "Check for visible folders and sign off",
+          "Accept the courier’s collection receipt",
+          "Keep custody until the error is evaluated against policy. Another approved method or destruction may be needed. A log copy and a pickup receipt document handling, while a folder check only tests ordinary visibility. None resolves the error."
+        ]
+      ]
+    },
+    "3.1": {
+      "title": "Find the first day a PC became unstable",
+      "intro": "Windows Reliability Monitor groups failures and changes by day or week. It helps when a caller remembers the week but cannot name the exact time. Press Windows key + R, enter perfmon /rel and press Enter. In Days view, select a date and inspect the event details. A falling stability line is a clue. An application failure affects a program, while a Windows failure can affect the whole system.",
+      "example": "A design studio reports repeated crashes. In the simulated week below, the editor was updated on Tuesday and first failed on Wednesday. Thursday shows a Windows failure. Check the Wednesday application event in Event Viewer for its time and failing component. Investigate Thursday separately. If the evidence supports an approved repair, repeat the same editing task afterward and check for new failures.",
+      "mistake": "An earlier update is a lead, not proof. Event Viewer gives individual event records. Task Manager shows busy processes now. Resource Monitor adds detail such as which files a process reads. Performance Monitor can record counters such as memory use over time.",
+      "visual": [
+        "Mon · No failures",
+        "Tue · Editor updated",
+        "Wed · Editor stopped working",
+        "Thu · Windows stopped working",
+        "Fri · Editor stopped working"
+      ],
+      "questions": [
+        [
+          "A laptop works now. Its owner recalls three freezes last week and a software installation around then. Which view best compares those dates?",
+          "Reliability Monitor in Days view",
+          "Task Manager on the Processes tab",
+          "Resource Monitor on the Disk tab",
+          "Performance Monitor with a new counter",
+          "Reliability Monitor groups recorded failures and changes on a calendar. Task Manager and Resource Monitor show current activity. Starting a counter now cannot reconstruct last week’s installation history."
+        ],
+        [
+          "Which observation in the studio timeline best supports checking the editor’s own error records first?",
+          "The first recorded failure names the editor",
+          "The editor update proves a system fault",
+          "The Windows failure occurred before the update",
+          "The computer already failed on Monday",
+          "Wednesday names the editor, so its application log is a useful next source. Tuesday’s change alone proves no cause. The Windows failure came later on Thursday, and Monday shows no failure."
+        ],
+        [
+          "Support has narrowed a crash to Wednesday. Which tool should they open for the time and details of a recorded application error?",
+          "Event Viewer’s Application log",
+          "Task Manager’s Startup apps list",
+          "Resource Monitor’s network view",
+          "Performance Monitor’s CPU counter",
+          "Event Viewer keeps time-stamped records that can identify a failing component. Startup apps lists sign-in programs, the network view shows connections and a processor counter measures load. None substitutes for a recorded crash event."
+        ]
+      ]
+    },
+    "3.2": {
+      "title": "Check mobile data one app at a time",
+      "intro": "Wi-Fi uses a nearby network. Cellular data uses the phone carrier. A phone can allow one app to use cellular data while limiting another to Wi-Fi. Foreground use means the app is open on screen. Background use includes automatic updates while you do something else. A data-saving mode can reduce background traffic to protect a monthly allowance.",
+      "example": "A streaming app plays at home but stops on the bus. With permission and awareness of data costs, switch Wi-Fi off and try another app that needs live data. It works. On an iPhone, open Settings, then Cellular or Mobile Data, and find the streaming app. Check its switch and the app’s own Wi-Fi-only setting. On Android, available controls vary by manufacturer. Confirm the owner’s preference before changing a limit, then retest the same stream on cellular.",
+      "mistake": "A failed stream while the app is open differs from a delayed background download. If several apps fail, check signal, airplane mode, the selected mobile data line and service limits. A virtual private network (VPN) routes traffic through another network and may apply app-specific rules. Check with support before changing a managed VPN.",
+      "visual": [
+        "Wi-Fi · Video works",
+        "Cellular · Video fails",
+        "Cellular · Live map works",
+        "Check video app access",
+        "Retest on cellular"
+      ],
+      "questions": [
+        [
+          "A video app works on Wi-Fi. With Wi-Fi off, a live map updates and a second player streams, but the first app cannot play while open. What should you inspect first?",
+          "The first app’s mobile data permission",
+          "The home router’s channel selection",
+          "The carrier’s regional outage notices",
+          "The phone’s background refresh schedule",
+          "Other live apps confirm the cellular path works. Check the affected app’s cellular access and Wi-Fi-only preference. The router is out of the path, a broad outage is less likely and background refresh does not explain open-app playback."
+        ],
+        [
+          "A mail app fetches new messages on cellular whenever opened. Alerts arrive late only when it stays closed. Which check most closely matches that difference?",
+          "Background data and data-saving settings",
+          "Whether the carrier line is selected",
+          "The saved password for home Wi-Fi",
+          "Whether all mobile data is switched off",
+          "A successful manual fetch uses the cellular line, ruling against a missing line or a total cellular block. Home Wi-Fi is not involved. Background limits may postpone automatic fetching while leaving foreground use available."
+        ],
+        [
+          "Both a live map and a web browser fail over cellular. Both work on office Wi-Fi. What is the most useful first comparison?",
+          "Check signal and the active data line",
+          "Clear only the map’s saved data",
+          "Reset the office wireless access point",
+          "Remove the company VPN profile",
+          "Two unrelated apps fail on one connection. Check shared cellular service first. Clearing one app risks data loss, the office network works, and removing a managed VPN can break policy. Ask support to review its rules if needed."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.pfx
+*.pem
+*.key
+.env*
+*backup*.json
+*ticket-*.txt
+*portfolio*.txt
+*notes*.txt
+__pycache__/
+node_modules/
+dist/

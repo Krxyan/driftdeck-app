@@ -1,0 +1,1011 @@
+{
+  "core1": {
+    "2": [
+      {
+        "title": "Trace a cable from desk to street",
+        "intro": "A network is a group of devices that can exchange information. The local area network (LAN) connects devices at one site. The internet joins many networks. A laptop can reach a local printer even when the connection to the internet fails.",
+        "why": "Following one connection at a time tells you which equipment matters. It also keeps you from restarting a whole office to fix one desk.",
+        "how": "A network interface card (NIC), also called an adapter, connects a device by wire or radio. A wired adapter often uses a copper Ethernet cable with a clip-in plug called RJ45. A switch links devices within the LAN. It learns which adapter addresses are reachable through each socket and forwards local messages called frames. Those addresses are media access control (MAC) addresses. A wireless access point connects Wi-Fi devices to the LAN. A router sends packets, or addressed pieces of data, between networks. A cable modem connects the provider’s cable line to the router. On a fiber line an optical network terminal (ONT) converts light signals to a usable connection. One home unit may combine several roles.",
+        "visual": [
+          "Laptop adapter",
+          "Ethernet cable",
+          "Switch",
+          "Router",
+          "Modem or ONT",
+          "Provider"
+        ],
+        "example": "A café tablet sends a receipt to a printer on the same LAN. The tablet uses Wi-Fi to the access point. The access point passes the frame to the switch. The switch forwards it toward the printer’s MAC address. The receipt does not need the fiber connection.",
+        "mistake": "A Wi-Fi symbol confirms a radio connection, not internet access. A router’s job is to move packets between networks even when the router and access point share a box.",
+        "recap": "Identify the adapter, trace the local connection and locate the boundary where traffic leaves the site.",
+        "questions": [
+          [
+            "Follow a wired desktop’s cable. It ends at a box with eight Ethernet sockets that forwards local frames by MAC address. Which role have you found?",
+            "Switch",
+            "Router",
+            "Cable modem",
+            "Access point",
+            "The clue is forwarding local frames by MAC address. A router connects networks, a cable modem handles the provider line and an access point adds radio access."
+          ],
+          [
+            "Which component terminates a provider’s optical fiber at the customer site?",
+            "Optical network terminal",
+            "Copper Ethernet adapter",
+            "Wireless access point",
+            "Cable internet modem",
+            "An ONT converts optical signals. A copper adapter connects a device to the LAN. An access point supplies Wi-Fi. A cable modem serves the provider’s cable connection."
+          ],
+          [
+            "A shop loses its provider connection. Its switch and access point still work. Which task could still complete entirely on the shop’s own LAN?",
+            "A tablet prints to the local receipt printer",
+            "A laptop opens the provider’s support site",
+            "A phone uploads a photo to a remote account",
+            "A checkout terminal contacts a remote bank",
+            "The tablet and printer can communicate through the access point and switch. The support site, remote account and bank belong to other networks and require a working route to them."
+          ]
+        ]
+      },
+      {
+        "title": "Decide whether a destination is local",
+        "intro": "An Internet Protocol (IP) address identifies an interface for sending packets. IPv4 addresses have four numbers from 0 to 255. A subnet is a group of addresses treated as local. A subnet mask tells the device which part of an address identifies that group.",
+        "why": "A device on the wrong subnet may have a good cable and still fail to reach its neighbors.",
+        "how": "A /24 mask, written 255.255.255.0, uses the first three numbers as the network portion. The last number identifies a host. In a /24 the ending .0 names the network and .255 sends to all hosts on it, called broadcast. Usable host numbers run from 1 to 254. A device sends local traffic directly. It normally sends other traffic to a default gateway, the local router’s address. An IP address identifies the destination across networks. The MAC address on a local frame identifies the next stop.",
+        "visual": [
+          "192.168.4.20/24",
+          "Compare first 3 numbers",
+          "Match · local",
+          "Different · use gateway"
+        ],
+        "example": "A laptop is 192.168.4.20/24 and its configured router is 192.168.4.254. For printer 192.168.4.80, the first three numbers match. The local frame goes to the printer. For server 192.168.5.80, the third number changes. The local frame goes to the router, while the packet still names the server.",
+        "mistake": "The router does not have to be .1. Check the actual settings. Masks other than /24 can change the boundary, so do not always compare just three numbers.",
+        "recap": "Check the mask, find the local subnet and use the documented gateway for remote traffic.",
+        "questions": [
+          [
+            "A workstation is 10.6.9.50/24. Find the one usable local host address in this list.",
+            "10.6.9.101",
+            "10.6.9.255",
+            "10.6.10.50",
+            "10.6.9.0",
+            "The .101 address matches the network and is usable. The .255 address is broadcast, the .0 address names this network and 10.6.10.50 belongs to another /24."
+          ],
+          [
+            "A PC sends to another subnet using its default route. Which MAC address goes on the first local frame as its destination?",
+            "The local router’s interface",
+            "The remote server’s interface",
+            "The sending PC’s own interface",
+            "A neighboring printer’s interface",
+            "The gateway is the next stop. The remote server remains the IP destination. The PC is the sender and the printer is unrelated to this route."
+          ],
+          [
+            "A lab PC at 172.16.8.34/24 prints to 172.16.8.55. It cannot reach a remote office. Its only router is 172.16.8.90. Which proposed gateway entry should you approve?",
+            "172.16.8.90",
+            "172.16.8.1",
+            "172.16.8.55",
+            "172.16.9.90",
+            "The documented router is .90 on the local subnet. A possible .1 address is not evidence of a router. The printer owns .55 and 172.16.9.90 is off this subnet."
+          ]
+        ]
+      },
+      {
+        "title": "Get an address and look up a name",
+        "intro": "Dynamic Host Configuration Protocol (DHCP) supplies settings to a device. The Domain Name System (DNS) helps it look up other devices by name. These services answer two different questions. What settings should I use? Where is the service I need?",
+        "why": "If an employee can reach a server by address but a name lookup fails, replacing the network cable is unlikely to help.",
+        "how": "A DHCP server offers a lease, a temporary right to use an address from a pool. A client requests it and the server confirms the lease. The client can also receive a subnet mask, gateway and DNS resolver, the server that answers name queries. A reservation associates a client with a predictable lease. An exclusion keeps addresses out of the pool for manual settings. A static address is entered manually. If Windows cannot get a lease, Automatic Private IP Addressing (APIPA) may supply a local 169.254.x.x address. A DNS resolver looks up records. An A record gives an IPv4 address. An AAAA record gives an IPv6 address, the newer, longer address format.",
+        "visual": [
+          "Request settings",
+          "Receive lease",
+          "Ask for a name",
+          "Receive server address"
+        ],
+        "example": "A lab offers 192.168.7.20 through .29, ten addresses including both ends. The administrator excludes .20 and .21 for manually configured devices. Eight addresses remain. If eight clients already have valid leases, a ninth may get no offer. If a leased client can reach 192.168.7.80 but cannot look up files.example, inspect DNS separately.",
+        "mistake": "A reservation still needs DHCP. Changing the DNS resolver will not create space in an exhausted address pool.",
+        "recap": "DHCP supplies the client’s settings. DNS translates a service name. Test them separately.",
+        "questions": [
+          [
+            "A pool runs from 10.0.0.10 through 10.0.0.19. Exclude .10, .11 and .12. How many addresses remain available for leases before clients connect?",
+            "7",
+            "6",
+            "8",
+            "10",
+            "Count both endpoints. Ten addresses minus three exclusions leaves seven. Six misses an endpoint, eight removes only two and ten ignores the exclusions."
+          ],
+          [
+            "A printer must keep automatic configuration and receive the same address on each lease. What should the administrator set up?",
+            "A DHCP reservation",
+            "A DHCP exclusion alone",
+            "A static printer address",
+            "An IPv4 DNS record",
+            "A reservation returns a predictable lease. An exclusion removes an address from allocation, static entry is manual and DNS helps find a device after it has an address."
+          ],
+          [
+            "A desktop reaches the file server by its known IPv4 address. A lookup for files.example returns the address of the retired server. What should you check first?",
+            "The DNS A record for files.example",
+            "The number of free DHCP leases",
+            "The desktop’s Ethernet connection",
+            "The DNS AAAA record for that server",
+            "A wrong IPv4 answer points to the A record. The desktop already communicates with the right address, which gives evidence against a lease shortage or failed cable. AAAA supplies IPv6 information."
+          ]
+        ]
+      },
+      {
+        "title": "Match traffic to a service",
+        "intro": "A network port number directs traffic to a service on a device. It is a number in a message, distinct from a physical cable socket. The transport protocol sets the rules for delivery.",
+        "why": "One server can run a website and share files. A successful visit to its website does not prove that its file service is reachable.",
+        "how": "Transmission Control Protocol (TCP) establishes a connection, puts data in order and retransmits missing pieces. User Datagram Protocol (UDP) sends separate messages without those guarantees. A live call may favor timely delivery over waiting for a lost sound. A file transfer needs every byte. Common defaults include DNS on UDP or TCP 53, DHCP on UDP 67 at the server and 68 at the client, ordinary web traffic (HTTP) on TCP 80 and encrypted web traffic (HTTPS) commonly on TCP 443. Server Message Block (SMB) file sharing uses TCP 445. Secure Shell (SSH) uses TCP 22 for a text-based remote session. Remote Desktop Protocol (RDP) commonly uses TCP 3389 for a graphical desktop.",
+        "visual": [
+          "Destination IP · device",
+          "TCP or UDP · delivery",
+          "Destination port · service"
+        ],
+        "example": "A DNS client sends a short query to UDP 53. The response indicates that it was cut short, or truncated. A standard client can retry over TCP 53. If TCP 53 is blocked, small lookups can work while a larger reply fails. The port number stays the same while the transport changes.",
+        "mistake": "Treat these numbers as defaults. Services can use other ports. A familiar number alone cannot prove which application sent a message.",
+        "recap": "Identify the service, then check its transport and destination port together.",
+        "questions": [
+          [
+            "A new laptop sends its first DHCP request. Which destination belongs to the server that issues leases?",
+            "UDP 67",
+            "UDP 68",
+            "TCP 53",
+            "TCP 80",
+            "DHCP requests go to server port 67. Port 68 belongs to the DHCP client. Port 53 serves DNS and port 80 commonly serves unencrypted web pages."
+          ],
+          [
+            "A program needs ordered delivery and automatic retransmission of missing data. Which choice provides those guarantees at the transport layer?",
+            "TCP",
+            "UDP",
+            "An IPv4 address",
+            "A service port number",
+            "TCP handles ordering and retransmission. UDP alone does neither. IP selects the destination interface and the port selects a service."
+          ],
+          [
+            "A help desk can open a server’s encrypted website but its shared folder fails. Which default destination should the technician check for the folder?",
+            "TCP 445",
+            "TCP 443",
+            "TCP 3389",
+            "TCP 22",
+            "SMB uses TCP 445 for the share. TCP 443 is the web path that already worked. Remote Desktop and Secure Shell use 3389 and 22 for remote sessions rather than the shared folder."
+          ]
+        ]
+      },
+      {
+        "title": "Follow a web request out and back",
+        "intro": "Many homes use private IPv4 addresses inside and a public address outside. Private ranges include 10.x.x.x, 172.16.x.x through 172.31.x.x and 192.168.x.x. Different homes can reuse the same private addresses because those addresses are not routed across the public internet.",
+        "why": "Knowing the order of events helps narrow a failure to name lookup, local routing, the provider link or the web service.",
+        "how": "Network address translation (NAT) changes addresses as packets cross a router. A common home setup lets many devices share one public address by also tracking port numbers. A browser first needs a web server’s address. If it has no saved answer, it asks DNS. For a remote address it uses the default gateway. In a typical HTTPS session over TCP, the browser connects to port 443 and checks the website’s identity using a digital certificate before exchanging encrypted web content.",
+        "visual": [
+          "Enter site name",
+          "DNS finds IP",
+          "Gateway translates",
+          "Server receives connection",
+          "Secure web request",
+          "Page returns"
+        ],
+        "example": "A laptop at 192.168.1.10 and a phone at 192.168.1.11 open the same outside site. The router records a different outgoing port for each connection using its public address. Both requests cross the provider link. On the way back, the router uses its records to send each reply to the correct device. The browser reads the page and may request more files such as pictures.",
+        "mistake": "Address translation does not encrypt the page. HTTPS provides protection for the web exchange. The router’s address translation records serve a different purpose.",
+        "recap": "Resolve the name, reach the gateway, follow address translation, establish the secure connection and trace the reply.",
+        "questions": [
+          [
+            "A browser has no saved address for the typed site. Before it can connect to that web server by IP, which result does it need?",
+            "A DNS answer for the site",
+            "The site’s encrypted page",
+            "The web server’s MAC address",
+            "A new public IP for the laptop",
+            "DNS supplies the needed destination IP. The page comes later. The first local frame goes to the gateway, so the laptop does not need the remote MAC. Shared NAT allows the laptop to keep its private address."
+          ],
+          [
+            "Which address belongs to a private IPv4 range?",
+            "172.29.6.7",
+            "172.32.6.7",
+            "172.15.6.7",
+            "192.169.6.7",
+            "For addresses starting with 172, only second numbers 16 through 31 are private. Both 32 and 15 fall outside. The private block beginning with 192 uses 168 rather than 169."
+          ],
+          [
+            "Two home devices use the same public IPv4 address to visit one website. What lets their router return each reply to its intended device?",
+            "Its address and port translation records",
+            "The website’s shared DNS address record",
+            "The website’s digital identity certificate",
+            "The provider’s physical fiber connection",
+            "Translation records link each outside connection to a local device. DNS points both clients toward the same server, a certificate identifies the site and fiber carries both replies without choosing a local client."
+          ]
+        ]
+      },
+      {
+        "title": "Choose a Wi-Fi band and channel",
+        "intro": "Wi-Fi uses radio. A band is a range of frequencies. A channel is a smaller slice of that range. Gigahertz (GHz) and megahertz (MHz) are frequency units. Nearby devices may compete for the same airtime.",
+        "why": "A slow wireless connection may come from distance, walls or interference even when the internet provider is working normally.",
+        "how": "The 802.11 family defines Wi-Fi standards. Wi-Fi 4 (802.11n) can use 2.4 or 5 GHz. Wi-Fi 5 (802.11ac) uses 5 GHz. Wi-Fi 6 (802.11ax) uses 2.4 or 5 GHz, and 6E extends that generation to 6 GHz. Both the access point and the client must support the chosen band. The 2.4 GHz band often reaches farther through walls. The 5 GHz band offers more channels. Wider channels can increase speed but leave fewer separate channels for neighbors. A Wi-Fi analyzer shows signal and channel use. Check local regulations before choosing channels.",
+        "visual": [
+          "Check both radios",
+          "Measure at the desk",
+          "Change one setting",
+          "Repeat the same task"
+        ],
+        "example": "At a North American office using 20 MHz channels on 2.4 GHz, nearby access points occupy channels 1 and 6. Channels 1, 6 and 11 do not overlap one another at that width. If 11 is clear, test it. For a laptop near the access point, compare a supported 5 GHz connection. Keep the laptop in place and repeat the same call.",
+        "mistake": "A newer access point alone cannot add 6 GHz support to an older adapter. A higher frequency also cannot guarantee better performance through walls.",
+        "recap": "Confirm compatible radios, measure at the problem location and change one variable per test.",
+        "questions": [
+          [
+            "At another North American site, a scan shows busy 20 MHz channels 6 and 11 on 2.4 GHz. Which channel in the usual nonoverlapping set remains to test?",
+            "1",
+            "6",
+            "11",
+            "8",
+            "Channel 1 is the remaining member of the 1, 6, 11 set. Both 6 and 11 are busy. Channel 8 overlaps nearby channels at this width."
+          ],
+          [
+            "An access point offers 6 GHz. Which listed client capability explicitly includes support for that band?",
+            "Wi-Fi 6E",
+            "Wi-Fi 6 on 5 GHz only",
+            "Wi-Fi 5",
+            "Wi-Fi 4 on both bands",
+            "Wi-Fi 6E includes 6 GHz. The specified Wi-Fi 6 client only uses 5 GHz. Wi-Fi 5 uses 5 GHz and the two Wi-Fi 4 bands are 2.4 and 5 GHz."
+          ],
+          [
+            "A laptop works near an access point but has weak 5 GHz reception through several walls. Its adapter supports 2.4 and 5 GHz. Which test best isolates the effect of the band?",
+            "Try 2.4 GHz at the same desk",
+            "Try 6 GHz at the same desk",
+            "Use 2.4 GHz beside the access point",
+            "Move closer while staying on 5 GHz",
+            "Changing only the band tests whether 2.4 GHz handles these walls better. The adapter lacks 6 GHz. Moving and changing bands mixes two variables. Moving on 5 GHz tests distance instead."
+          ]
+        ]
+      },
+      {
+        "title": "Diagnose a connection in order",
+        "intro": "Troubleshooting means testing possible causes against evidence. First ask what stopped working, who is affected and what changed. Check one link at a time and repeat the original task after a repair.",
+        "why": "One failed web page does not prove a building-wide outage. Comparing another device or service can prevent unnecessary changes.",
+        "how": "On Windows, ipconfig /all lists each adapter’s settings. Find the connected adapter, check its IPv4 address, mask, gateway and DNS servers against the plan. A 169.254 address on a network expecting DHCP suggests a lease problem. The ping command sends test messages to one address. A reply shows that the target answered. A timeout may mean messages are blocked. The nslookup command asks a resolver about a name. Compare the returned address with the expected one. If the name works but the original task fails, check that service next.",
+        "visual": [
+          "Cable or Wi-Fi",
+          "Address settings",
+          "Gateway",
+          "Remote IP",
+          "Name lookup",
+          "Original task"
+        ],
+        "example": "A Windows client cannot open files.example. The ipconfig /all excerpt reads “IPv4 Address 192.168.2.20, Subnet Mask 255.255.255.0, Default Gateway 192.168.2.1”. The gateway is local. Running ping 192.168.2.1 gives “Reply from 192.168.2.1”. The known server at 192.168.8.5 also replies. Running nslookup files.example returns “Non-existent domain”. Check the spelling, resolver and name record. After correction, repeat the lookup and open the share.",
+        "mistake": "A successful ping does not test a shared folder or web page. A failed ping alone is also inconclusive because some systems ignore these messages.",
+        "recap": "Record the symptom, isolate one cause, make the smallest supported change and verify the user’s original task.",
+        "questions": [
+          [
+            "A Windows adapter shows 192.168.9.7/24 and gateway 192.168.8.1. The plan specifies 192.168.9.1. Which correction is supported by the evidence?",
+            "Use the planned gateway 192.168.9.1",
+            "Change the gateway to 192.168.9.255",
+            "Enter the PC’s own address as gateway",
+            "Keep the gateway and clear the DNS entry",
+            "The planned .9.1 router is local. The current .8.1 router is outside the /24. The broadcast address and the PC itself cannot replace it. Clearing DNS would introduce another problem."
+          ],
+          [
+            "A technician needs to see the address returned for a particular server name. Which command directly requests that information?",
+            "nslookup files.example",
+            "ping 192.168.8.5",
+            "ipconfig /all",
+            "ping 192.168.2.1",
+            "nslookup asks for the name record. Both ping commands use numbers and check responses from those targets. The adapter report lists the configured resolver without querying the server name."
+          ],
+          [
+            "A file share stopped opening. Its name resolves correctly, the server responds to ping and its website opens. Which path is still untested?",
+            "The file service on TCP 445",
+            "The adapter’s physical link",
+            "The name lookup for the server",
+            "The web connection to the server",
+            "A working site requires a working link, and the correct name result tests lookup. The browser exercised the web path. The file share needs its own SMB service, commonly on TCP 445."
+          ]
+        ]
+      }
+    ],
+    "3": [
+      {
+        "title": "Follow a file through a computer",
+        "intro": "Hardware means the physical parts of a computer. The motherboard is the main circuit board. Its connections let the processor, working memory, storage and other parts exchange information.",
+        "why": "A student says a drawing disappeared after a power cut. To help, separate the copy the student was editing from any copy already saved.",
+        "how": "The central processing unit (CPU) follows program instructions. Random access memory (RAM) keeps active instructions and data available while power is on. Persistent storage, such as an internal drive, retains saved information with power off. The graphics processing unit (GPU) helps build images for the display. It can be built into the processor or supplied on a separate card. The operating system is the software that manages these resources.",
+        "visual": [
+          "Power on and start the operating system",
+          "Open the drawing app from storage",
+          "Work on the drawing in RAM",
+          "CPU processes edits and GPU draws the view",
+          "Save the changed file to storage"
+        ],
+        "example": "At 9:00 Maya saves a blue square. At 9:03 she changes it to red on screen. Power fails before she saves again. With automatic saving and recovery turned off, opening the saved file should show blue. The stored version and the working version differed.",
+        "mistake": "Seeing a change on screen does not prove it reached the drive. Some programs automatically save changes, so check their recovery options before declaring work lost.",
+        "recap": "Trace one edit. The board connects the parts, the CPU runs the instructions, RAM holds the work, the GPU prepares the image and the drive keeps the saved version.",
+        "questions": [
+          [
+            "A technician has to label the part that connects a processor, memory modules and a storage cable. Which label belongs there?",
+            "Motherboard",
+            "Graphics processor",
+            "Storage drive",
+            "Memory module",
+            "The motherboard carries the connections between those parts. A processor computes, a drive stores files and a memory module holds working data."
+          ],
+          [
+            "Which component carries out the program instructions for calculating the total in a simple spreadsheet?",
+            "CPU",
+            "RAM",
+            "Internal drive",
+            "Display cable",
+            "The CPU performs the calculation. RAM keeps the working values available, the drive holds the saved spreadsheet and the cable carries the image."
+          ],
+          [
+            "A kiosk loses power after an employee saves a new price list and closes the app. Where should the employee look for the file after restarting?",
+            "The saved folder on the drive",
+            "The contents of working memory",
+            "The graphics processor’s image",
+            "The running program’s temporary state",
+            "A completed save writes a persistent copy. RAM, the current display image and the running app state are temporary."
+          ]
+        ]
+      },
+      {
+        "title": "Read the board before buying parts",
+        "intro": "A socket is the shaped connection for a processor. A slot accepts a module or expansion card. A connector matching physically is only the first compatibility check.",
+        "why": "Two computers may look identical outside yet need different upgrades. A mismatched part can waste money or damage a connector if forced.",
+        "how": "Read the exact board model and revision, meaning its hardware version. Check the manufacturer's processor list for the socket, supported CPU and required firmware, the built-in startup software. DDR4 and DDR5 are different memory generations with different electrical requirements. A DIMM is a full-size memory module. A SO-DIMM is a smaller module common in laptops. Check the generation, module shape, allowed capacity per slot and total capacity. For paired memory, follow the slot diagram so the processor can use two memory paths called channels.",
+        "visual": [
+          "Identify the exact board",
+          "Check processor and firmware list",
+          "Read memory limits and shape",
+          "Match the slot diagram"
+        ],
+        "example": "A board lists DDR4 DIMMs, 16 GB per slot, 32 GB total, and A2 plus B2 first for two modules. GB means gigabytes, a unit of capacity. Two supported 8 GB sticks give 16 GB. Use A2 and B2 even if A1 and A2 look more convenient.",
+        "mistake": "The socket name alone cannot establish CPU support. A matching processor may still require newer firmware. Never file down a memory notch or force a module.",
+        "recap": "Check the board revision, processor support, memory type, capacity and placement together. A part fitting into a socket is insufficient evidence.",
+        "questions": [
+          [
+            "A board accepts DDR5 DIMMs up to 16 GB each. Which single module fits those requirements?",
+            "16 GB DDR5 DIMM",
+            "16 GB DDR4 DIMM",
+            "32 GB DDR5 DIMM",
+            "16 GB DDR5 SO-DIMM",
+            "The first module matches generation, shape and size. DDR4 has the wrong generation, 32 GB exceeds this slot limit and the SO-DIMM is the smaller shape."
+          ],
+          [
+            "Two processors fit the same socket. What evidence best establishes whether the newer one can run on the installed board?",
+            "The board’s CPU list and firmware requirements",
+            "The number of installed memory modules",
+            "The storage connector and drive size",
+            "The case’s list of supported board sizes",
+            "A vendor support list ties processor models to board revisions and firmware. Memory count, drive type and case dimensions cannot establish CPU support."
+          ],
+          [
+            "A desktop sees both new memory sticks but reports one channel. The manual assigns A2 and B2 to a pair. The technician used A1 and A2. What should be corrected first after safe shutdown and isolation?",
+            "Use the specified A2 and B2 slots",
+            "Install a higher-capacity pair in A1 and A2",
+            "Replace both modules with another generation",
+            "Change the processor’s startup software first",
+            "Both sticks are detected. Their placement differs from the documented channel layout. Check that layout before changing capacity, generation or firmware."
+          ]
+        ]
+      },
+      {
+        "title": "Match drives and expansion cards",
+        "intro": "A hard disk drive (HDD) stores data magnetically on moving disks. A solid-state drive (SSD) stores it in electronic flash memory with no spinning parts. Either can hold the operating system and saved files.",
+        "why": "An online listing may describe a drive as an M.2 SSD without saying whether the computer can communicate with it. Read the connection details before ordering.",
+        "how": "SATA is a storage connection. A typical desktop SATA drive uses a narrow data cable to the board and a wider power connector from the power supply. PCI Express (PCIe) provides high-speed data paths called lanes. Expansion slots accept cards such as graphics and network adapters. An x16 slot has the length for a 16-lane card, though some boards wire fewer lanes. M.2 describes a compact board and connector format. An M.2 drive may use SATA or PCIe. NVMe is a storage communication protocol commonly used over PCIe. The slot and drive must support the same connection.",
+        "visual": [
+          "Read slot specifications",
+          "Match SATA or PCIe",
+          "Check the protocol",
+          "Check length and mounting point"
+        ],
+        "example": "A manual says M.2 2280, PCIe NVMe only. The code 2280 means 22 mm wide and 80 mm long. An M.2 2280 SATA drive has the stated size but uses the wrong connection. A 2280 PCIe NVMe drive meets these requirements. Check any shared-lane restrictions in the manual before adding a second drive.",
+        "mistake": "M.2 alone tells you neither the protocol nor the speed. Also check the space around a graphics card, case length, power connectors and board support before buying it.",
+        "recap": "For drives, check physical format and data connection independently. For cards, check slot, clearance and power.",
+        "questions": [
+          [
+            "A laptop accepts only M.2 2242 SATA storage. Which drive label matches both the size and interface?",
+            "M.2 2242 SATA",
+            "M.2 2280 SATA",
+            "M.2 2242 PCIe NVMe",
+            "2.5-inch SATA SSD",
+            "The first drive matches both requirements. A 2280 board is longer, PCIe uses the wrong connection and a 2.5-inch drive has a different physical format."
+          ],
+          [
+            "Which part carries data between a typical desktop SATA hard drive and the motherboard?",
+            "Narrow SATA data cable",
+            "Wide SATA power lead",
+            "Graphics card power lead",
+            "Processor power connector",
+            "The narrow cable carries drive data. The other options supply electrical power to the drive, graphics card or CPU."
+          ],
+          [
+            "A graphics card matches the board’s PCIe slot but measures 305 mm. The case allows 280 mm with its installed fans. What should the technician choose?",
+            "A supported card that fits the available clearance",
+            "A higher-wattage supply for the original card",
+            "A drive with fewer PCIe lanes in use",
+            "A different memory generation for this board",
+            "The case is 25 mm too short for that card. Power, lane use and memory generation cannot change physical clearance. Check power requirements for the replacement too."
+          ]
+        ]
+      },
+      {
+        "title": "Plan safe power and cooling",
+        "intro": "The power supply unit (PSU) converts electricity from the wall into the supplies used by internal components. A watt (W) measures power. Parts also produce heat that must leave the case.",
+        "why": "A PC can work at the desktop yet shut down under a heavy graphics workload. Both power delivery and heat removal matter when the workload increases.",
+        "how": "On a typical desktop, a large 24-pin cable powers the board. A separate CPU power lead feeds the processor area. Some graphics cards need dedicated power leads. Check the labels and manuals because similar plugs may be wired differently. In a non-modular supply the cables are fixed, in a semi-modular supply some detach, and in a fully modular model all output cables detach. A heat sink draws heat away from a chip through a thin thermal interface material. Fans carry heat away from the sink and out of the case. Leave intake and exhaust openings clear.",
+        "visual": [
+          "Wall power to PSU",
+          "Correct lead to each component",
+          "Heat into the heat sink",
+          "Air carries heat outside"
+        ],
+        "example": "A workshop estimates a peak load of 400 W and requests 20% spare capacity above that estimate. Multiply 400 by 1.2 to get 480 W. From 450 W, 500 W and 650 W, 500 W is the smallest meeting this particular target. Also verify connector requirements, manufacturer recommendations, case fit and cooling.",
+        "mistake": "Extra wattage cannot fix a blocked fan. Never open a PSU. Reuse detachable cables only if the manufacturer confirms compatibility with the exact replacement. Follow safe isolation procedures before changing connections.",
+        "recap": "Calculate the specified power margin, verify each connector and follow the path heat takes out of the system.",
+        "questions": [
+          [
+            "A build has an estimated 500 W peak and a specified 20% allowance above peak. Which listed supply is the smallest meeting the target?",
+            "600 W",
+            "550 W",
+            "500 W",
+            "750 W",
+            "One fifth of 500 W is 100 W. Add it to reach 600 W. The two smaller supplies miss the target and 750 W exceeds the smallest suitable choice."
+          ],
+          [
+            "A builder wants to remove every output cable, including the main board cable, before routing them individually. Which design permits that?",
+            "Fully modular",
+            "Semi-modular",
+            "Non-modular",
+            "Fixed leads with unused plugs",
+            "Fully modular supplies have detachable output leads throughout. Semi-modular models retain fixed leads and fixed-cable designs keep the entire bundle attached."
+          ],
+          [
+            "A temperature warning appears after a repair. The PC is shut down and disconnected. The processor fan cable is loose. What should happen before another startup?",
+            "Reconnect the fan to its documented header",
+            "Move the graphics power cable to the CPU socket",
+            "Fit a larger supply before inspecting airflow",
+            "Disconnect the case fans to reduce power use",
+            "The header is the board connector for the fan. Restore cooling first. A power swap cannot restore the loose connection and removing airflow could worsen overheating."
+          ]
+        ]
+      },
+      {
+        "title": "Trace startup from power to sign-in",
+        "intro": "Starting a computer is called booting. Firmware is startup software stored on the board. Modern PCs generally use UEFI, the Unified Extensible Firmware Interface. Older machines use BIOS, the Basic Input/Output System.",
+        "why": "The last successful startup stage narrows the search. Reinstalling software cannot fix an undetected memory module.",
+        "how": "At power-on the firmware initializes hardware and performs startup checks called the power-on self-test (POST). A board may report faults with lights or beep patterns. Consult that board’s manual. Firmware then selects a boot entry. A bootloader is a small program that starts loading the operating system into RAM. The operating system loads drivers, which are programs that help it communicate with devices, and eventually offers sign-in.",
+        "visual": [
+          "Power reaches the board",
+          "Firmware initializes hardware and checks it",
+          "Select the boot entry",
+          "Bootloader starts the operating system",
+          "Drivers load and sign-in appears"
+        ],
+        "example": "After moving the PC, the technician sees a firmware message saying no boot device was found. The storage list shows no internal drive. The computer got far enough to run firmware. For a desktop SATA drive, shut down and isolate power, then inspect both drive connections before attempting operating system repair.",
+        "mistake": "A blank display alone cannot identify which stage failed. Confirm display power, input and cable first. A memory warning light means to investigate the memory path, not automatically replace the processor.",
+        "recap": "Find the last successful stage. Establish whether hardware was detected before changing startup software or user settings.",
+        "questions": [
+          [
+            "The technician has reached the boot entry selection stage. What normally begins loading the operating system next?",
+            "Bootloader",
+            "Sign-in screen",
+            "Application installer",
+            "User’s saved document",
+            "The bootloader starts loading the operating system. Sign-in and ordinary applications or documents come later."
+          ],
+          [
+            "The board signals a repeating beep during POST. Which reference should guide the next diagnostic check?",
+            "The exact motherboard’s diagnostic table",
+            "The operating system’s update history",
+            "The monitor’s list of video inputs",
+            "The drive’s file recovery instructions",
+            "The board maker defines the beep pattern. Software history, monitor input labels and file recovery steps do not decode it."
+          ],
+          [
+            "A PC passes POST and lists both its internal system drive and a connected service drive. It repeatedly opens the service installer. Which setting should be inspected first?",
+            "The selected firmware boot entry",
+            "The sign-in account’s permissions",
+            "The processor’s cooling limits",
+            "The desktop’s display resolution",
+            "The machine can start an installer, so verify which device the firmware selected. User permissions and screen resolution apply later. There is no thermal symptom."
+          ]
+        ]
+      },
+      {
+        "title": "Choose a connector by the job",
+        "intro": "A port is a connection point. A connector is the plug that fits it. The plug shape, the signal a port supports and the cable’s capabilities all matter.",
+        "why": "A laptop may charge through a cable while its external monitor stays dark. Testing one function does not establish that a second function is supported.",
+        "how": "Universal Serial Bus (USB) carries data and can deliver power. USB-A is the familiar rectangular plug and USB-C is a smaller reversible shape. Some USB-C ports also carry video. Check the host, cable and dock for compatible display support. A dock connects several peripherals through one connection. HDMI and DisplayPort commonly carry digital picture and sound. Older VGA carries analog video. Ethernet commonly uses a latched network plug called RJ45. A 3.5 mm audio jack connects compatible headphones or microphones. Check markings to distinguish input from output.",
+        "visual": [
+          "Identify the device output",
+          "Follow the cable or adapter",
+          "Match the monitor input",
+          "Select that input and test"
+        ],
+        "example": "A desktop uses an active graphics card’s DisplayPort output. Its monitor also has HDMI. A DisplayPort cable runs to the correct port, but the screen says HDMI 1. Select DisplayPort on the monitor before buying an adapter. Confirm a stable picture afterward.",
+        "mistake": "Any USB-C plug can appear to fit even if the cable only provides charging. Also check direction when converting one video signal to another. An adapter designed for the reverse direction may not work.",
+        "recap": "Follow the entire signal path. A connector fitting is one check, and a verified working signal is another.",
+        "questions": [
+          [
+            "A desk phone needs a wired connection to an Ethernet switch. Which labeled port and cable should the technician match?",
+            "Ethernet with RJ45",
+            "DisplayPort with a monitor lead",
+            "VGA with an analog video cable",
+            "Audio with a 3.5 mm plug",
+            "Ethernet carries network traffic. DisplayPort and VGA carry display signals and the audio jack carries sound."
+          ],
+          [
+            "A USB-C dock charges a laptop. What additional capability must be verified for a native display connection?",
+            "Compatible video support across the port, cable and dock",
+            "Matching charging wattage between the laptop and phone",
+            "Enough spare storage for the monitor’s screen image",
+            "A wired network connection between the dock and router",
+            "Native video requires an end-to-end display path. Charging, storage space and network connectivity do not establish one."
+          ],
+          [
+            "A monitor works from a laptop using HDMI. A desktop connects to that same monitor through DisplayPort. The monitor still shows HDMI as its source. What is the least disruptive next step?",
+            "Select DisplayPort on the monitor",
+            "Replace the desktop graphics card",
+            "Change the laptop’s display resolution",
+            "Move the desktop to a different network",
+            "The monitor is listening to the laptop’s port. Select the desktop connection first. Replacing hardware is premature and neither the laptop resolution nor the network selects the physical input."
+          ]
+        ]
+      },
+      {
+        "title": "Isolate printer problems",
+        "intro": "A printer takes a digital job and puts it on paper or another medium. The driver translates the job for a particular printer. A print queue holds waiting jobs and the spooler is the service that manages them.",
+        "why": "A blank page from the printer itself points in a different direction from a document stuck on one laptop. A local test can save time and supplies.",
+        "how": "Inkjet printers spray liquid ink through tiny nozzles. Laser printers transfer dry toner from an imaging system to the page and use a hot fuser to bond it. Direct thermal printers heat sensitive paper, common in receipt machines. Impact printers strike an ink ribbon and can mark several sheets of a multipart form. Feed rollers move paper. Select the correct paper type, orientation and tray. For a shared printer, check the selected destination, network connection and whether another user can print. In a direct thermal printer, the heat-sensitive coating must face the print head. Check the roll orientation diagram before replacing parts.",
+        "visual": [
+          "Print a device test page",
+          "Compare with a second computer",
+          "Check queue, driver and destination",
+          "Retest the original document"
+        ],
+        "example": "A shared laser printer produces a clean internal page. Another computer prints successfully. The affected laptop sends its documents to a retired queue. Select the current queue and send one test page. Confirm the original document arrives before closing the ticket.",
+        "mistake": "Do not replace ink or toner when jobs never reach the printer. If toner rubs off the sheet, verify media settings and the fusing path. Never touch a hot fuser. Follow the manufacturer’s cooldown and service instructions.",
+        "recap": "Test locally, compare another client and verify the original job. Choose maintenance steps that match the actual print mechanism.",
+        "questions": [
+          [
+            "A warehouse needs one strike to mark several layers of a multipart form. Which printer mechanism fits?",
+            "Impact with an ink ribbon",
+            "Direct thermal with sensitive paper",
+            "Inkjet with liquid nozzles",
+            "Laser with dry toner",
+            "An impact mechanism presses through the layered form. Heat, sprayed ink and toner affect the exposed surface instead."
+          ],
+          [
+            "A direct thermal receipt printer feeds paper but leaves it blank after a roll change. Which check fits this mechanism?",
+            "Verify thermal paper and its coated-side orientation",
+            "Inspect the laser toner cartridge",
+            "Run the inkjet nozzle-cleaning program",
+            "Adjust tension on the impact ribbon",
+            "Direct thermal printing requires heat-sensitive paper facing the print head. This printer does not use toner, inkjet nozzles or a ribbon."
+          ],
+          [
+            "A printer’s internal page and a coworker’s job both look correct. One laptop shows five documents waiting at a printer with the old office name. What should be checked first?",
+            "The laptop’s selected print queue",
+            "The printer’s paper feed rollers",
+            "The shared printer’s fuser temperature",
+            "The remaining toner in the printer",
+            "Successful output from another computer narrows the issue to the affected path. The old destination is a stronger clue than common hardware or supplies."
+          ]
+        ]
+      },
+      {
+        "title": "Service a computer safely",
+        "intro": "Preventive maintenance reduces avoidable faults. Electrostatic discharge (ESD) is a sudden transfer of static electricity. A discharge too small to feel can damage exposed electronics.",
+        "why": "A routine upgrade should leave the customer’s data and equipment intact. Preparation protects the technician and prevents introducing a second fault.",
+        "how": "Confirm authorization, record symptoms and protect important files before service. Review the manufacturer's instructions. Shut down fully, disconnect external power and isolate the battery as directed. Use an approved grounded ESD mat and wrist strap for unpowered electronic parts. Hold boards by their edges and store them in protective antistatic bags. Clear dust with approved tools, keep fans from spinning during cleaning and keep liquid away from electronics. Stop and escalate swollen batteries, damaged power equipment or work outside your training.",
+        "visual": [
+          "Record the starting condition",
+          "Isolate power and control static",
+          "Make one approved change",
+          "Reassemble, retest and document"
+        ],
+        "example": "A desktop overheats during long video calls. The intake is packed with dust. After approved shutdown and power isolation, a technician cleans the airflow path following the service manual. After reassembly, the technician repeats the same workload, compares temperatures with the original readings and records the result.",
+        "mistake": "A sleeping laptop can still be powered. A wrist strap helps control static and does not protect against an electrical shock. Do not open a power supply or puncture, compress or charge a swollen battery.",
+        "recap": "Protect people and data first. Control static and power separately, make one change at a time and repeat the original workload.",
+        "questions": [
+          [
+            "Power is isolated and an approved grounded ESD workstation is ready. How should a replacement memory module be handled?",
+            "Hold its edges and avoid the contacts",
+            "Grip the row of metal contacts",
+            "Rest it directly on a carpeted surface",
+            "Carry it loose in an ordinary plastic bag",
+            "Holding the edges limits contact with sensitive areas. Carpet and ordinary plastic can accumulate static. Use approved protective packaging."
+          ],
+          [
+            "A technician sees a laptop battery pushing the case apart. What should happen next?",
+            "Stop work and follow the damaged-battery procedure",
+            "Press the case shut to secure the battery",
+            "Recharge the laptop before disconnecting it",
+            "Puncture the battery to reduce pressure",
+            "A swollen battery needs specialist handling. Compression, charging or puncturing can increase the risk of injury or fire."
+          ],
+          [
+            "A desktop only overheated during long calls. After cleaning blocked vents, which evidence best supports closing the ticket?",
+            "Normal temperatures under the original call workload",
+            "A successful startup with the machine idle",
+            "A photograph of the cleaned case exterior",
+            "The absence of a memory error at startup",
+            "Repeat the original trigger after safe reassembly. Idle startup, appearance and a memory check cannot demonstrate stable cooling during the call."
+          ]
+        ]
+      }
+    ]
+  },
+  "core2": {
+    "1": [
+      {
+        "title": "Follow a file from screen to storage",
+        "intro": "An operating system (OS) is the software that lets people and programs use the computer. It shares the processor’s time, manages working memory and controls access to devices and saved files. Windows is one example. A word processor is an application that asks Windows for these services.",
+        "why": "When a student says a report disappeared, first find out which copy they opened and where they last saved it.",
+        "how": "A file holds information. A folder groups files and other folders. A path is the address of an item. In Windows, C:\\ starts at the top of drive C. Each backslash takes you to the next name. A filename extension such as .txt suggests a format. In Windows 11 File Explorer, View → Show → File name extensions makes that ending visible. An edited document normally has a working copy in memory. Save writes changes to storage. Save As can create a separate copy elsewhere.",
+        "visual": [
+          "C: drive",
+          "Users",
+          "Alex",
+          "Documents",
+          "Draft.txt"
+        ],
+        "example": "File Explorer shows C:\\Users\\Alex\\Documents\\Draft.txt modified at 09:10 and C:\\Users\\Alex\\Downloads\\Draft.txt modified at 10:20. The names match but the folders differ. Inspect both files with permission. If the later one contains the missing paragraph, save a separate verified copy before organizing either original.",
+        "mistake": "A recent-files link can point to a different folder than expected. A newer timestamp alone cannot prove which draft contains the right work.",
+        "recap": "The OS manages access. A full path identifies the location. Confirm the contents before replacing a copy.",
+        "questions": [
+          [
+            "In the visual path, what directly contains Draft.txt?",
+            "Documents",
+            "Downloads",
+            "The C: root",
+            "Alex’s home folder",
+            "The folder immediately before the filename is Documents. Alex and the drive root are higher levels. Downloads is a different branch."
+          ],
+          [
+            "A student edits an ordinary local file with automatic saving turned off. Which action writes the current edits to storage?",
+            "Save the document",
+            "Show the extension",
+            "Open the parent folder",
+            "Select the recent link",
+            "Save writes the working copy. Showing an extension, opening a folder and selecting a link help identify files without committing edits."
+          ],
+          [
+            "Two staff members see different content in a file called Roster.txt on one PC. Which comparison best tests whether they opened different files?",
+            "Compare the full paths",
+            "Compare the text editors",
+            "Compare the filename endings",
+            "Compare their display settings",
+            "A full path includes the location as well as the name. The editor, file type and display can match for two different files."
+          ]
+        ]
+      },
+      {
+        "title": "Read a Windows command prompt",
+        "intro": "A command line lets you type a request and read the result. In Windows Command Prompt, a prompt such as C:\\Users\\Alex> names the current folder. Type only what follows the greater-than sign in a worked example. The examples here are simulated.",
+        "why": "A technician can check a reported account and folder without opening a private document or changing its contents.",
+        "how": "Use whoami to identify the account running this window. A result such as LABPC\\alex identifies the computer and local user. Use dir to list the current folder. The marker <DIR> means a folder. Use cd followed by a folder name to enter it, or cd .. to move up one level. A successful change normally shows the new location at the next prompt. Put quotes around names with spaces.",
+        "visual": [
+          "whoami",
+          "Check the account",
+          "dir",
+          "cd Documents",
+          "dir again"
+        ],
+        "example": "At C:\\Users\\Alex>, whoami returns labpc\\alex. The dir listing includes <DIR> Documents. After cd Documents, the prompt reads C:\\Users\\Alex\\Documents>. Another dir shows Draft.txt. This confirms a directory entry exists. Use File Explorer to confirm the right version with Alex. If cd Reports prints “The system cannot find the path specified”, list the current folder and check the spelling before proceeding.",
+        "mistake": "The current folder and the current account are separate. Navigating to a different user’s folder does not sign you in as that person.",
+        "recap": "Read the prompt, verify identity, list what is present, change one level and check the new location.",
+        "questions": [
+          [
+            "The prompt shows C:\\Users\\Alex\\Documents>. Which command moves back to Alex’s folder?",
+            "cd ..",
+            "cd Documents",
+            "whoami",
+            "dir",
+            "Two dots mean the parent directory. Another cd Documents would look for a child folder. The other commands report identity and contents."
+          ],
+          [
+            "The command window opens in C:\\Tools. What reveals which account is using it?",
+            "whoami",
+            "dir",
+            "cd ..",
+            "cd Tools",
+            "whoami reports the account. A directory listing and folder changes do not identify which account launched the window."
+          ],
+          [
+            "From the expected folder, dir lists <DIR> Course Notes. How do you enter this folder and confirm you moved?",
+            "Use cd \"Course Notes\" and check the prompt",
+            "Use dir and look for the folder a second time",
+            "Use cd .. and check the account name",
+            "Use whoami and read the returned path",
+            "The quoted name keeps both words together. Check the next prompt. Another listing stays put, two dots move upward and whoami reports an account."
+          ]
+        ]
+      },
+      {
+        "title": "Separate programs, services and drivers",
+        "intro": "A running program has one or more processes. A service performs work in the background, often without a visible window. A driver helps the OS communicate with a device. Printing can involve all three.",
+        "why": "A busy program, a stalled print queue and a device error call for different checks. Changing everything together hides the cause.",
+        "how": "Task Manager → Processes shows current processor (CPU), memory and disk use. Startup apps lists items scheduled for sign-in. Services shows whether background tasks are running. The Print Spooler service manages waiting print jobs. Device Manager reports hardware and driver status. Event Viewer records past events. In Command Prompt, tasklist lists running processes and their process identifiers (PIDs). A sample row Editor.exe 2840 identifies a running editor. Compare PID 2840 in Task Manager → Details before judging its activity.",
+        "visual": [
+          "Editor process",
+          "Print Spooler service",
+          "Printer driver",
+          "Printer"
+        ],
+        "example": "Simulated tools show Editor.exe at 4% CPU, Print Spooler stopped, and printer device status working properly. Jobs from two apps wait. Inspect the service and its recent events. If authorized, start the service and print a test page. If it stops again, note the time and check the log instead of repeatedly restarting it.",
+        "mistake": "A process in tasklist is not necessarily busy or healthy. Ending a process can lose work. A service may be stopped by design, so check its expected state.",
+        "recap": "Use current process data for load, service status for background work, device status for hardware and logs for past events.",
+        "questions": [
+          [
+            "A job stalls in the queue. Which part of the flow manages waiting print jobs?",
+            "Print Spooler",
+            "Editor process",
+            "Printer driver",
+            "Startup apps",
+            "The spooler queues work. The editor submits it, the driver supports the device and Startup apps lists sign-in programs."
+          ],
+          [
+            "What does a tasklist row showing Notes.exe 3192 establish?",
+            "A process had identifier 3192",
+            "The app used 3192 units of CPU",
+            "The app started automatically",
+            "Its device driver is healthy",
+            "A PID identifies a process at that moment. It does not establish utilization, startup configuration or driver health."
+          ],
+          [
+            "After a camera update, two meeting apps lose the same camera. Other devices work. Which view checks whether Windows can start this device?",
+            "Device Manager status",
+            "Task Manager startup impact",
+            "Print Spooler properties",
+            "The editor’s process ID",
+            "Device Manager shows the camera’s driver and status. Startup impact concerns sign-in, the spooler serves printing and an unrelated process ID gives no camera evidence."
+          ]
+        ]
+      },
+      {
+        "title": "Decide who can do what",
+        "intro": "A user account identifies a person or service. Signing in proves identity. Permissions decide what that identity may do. A group bundles accounts so one access rule can apply to several people.",
+        "why": "Someone who can open a file may still be unable to save changes. Granting full control to fix a single problem can expose other people’s work.",
+        "how": "Read lets someone view a file. Modify normally includes editing and deleting it. A standard user handles everyday tasks. An administrator can approve wider changes. Windows User Account Control asks for approval or administrator credentials when a task needs elevated rights. Use the smallest approved access. For a file reached through a Windows network share, both the sharing rules and the underlying Windows file permissions must allow the action. Opening it directly on the host skips the sharing rules.",
+        "visual": [
+          "Identify account",
+          "Check group grants",
+          "Check share access",
+          "Check file rights",
+          "Test as the user"
+        ],
+        "example": "A server shares a project folder. A design group has Read on the share and Modify on the files. Assume no other rules apply. From a laptop, reading passes both checks. Editing fails the share check. Confirm whether editing is part of the assignment before requesting a change. Retest with the affected user, not the administrator.",
+        "mistake": "Running the editor as administrator can hide a local permissions problem. It does not grant the user permission on a remote server.",
+        "recap": "Separate sign-in from permission. Check the full access path and verify the smallest authorized change.",
+        "questions": [
+          [
+            "Which permission stops the remote edit in the project example?",
+            "Share Read",
+            "File Modify",
+            "The group name",
+            "The sign-in prompt",
+            "The share allows reading only. File Modify would permit editing. Group naming and successful sign-in do not override either rule."
+          ],
+          [
+            "An intern must view one approved folder for a week. Which request best limits access?",
+            "Temporary Read on that folder",
+            "Permanent Read on all projects",
+            "Temporary Modify on that folder",
+            "Administrator rights for one week",
+            "The first option matches the location, duration and action. The others expand scope, permit changes or grant unnecessary system control."
+          ],
+          [
+            "A user edits a file on the server but cannot save to it through a shared folder with the same account. What extra check applies remotely?",
+            "Review the share permissions",
+            "Check the local editor’s theme",
+            "Compare startup applications",
+            "Check the file’s name extension",
+            "Remote access introduces sharing rules. The editor appearance, startup list and extension do not explain why only the shared route fails."
+          ]
+        ]
+      },
+      {
+        "title": "Match Windows features to the job",
+        "intro": "A Windows version identifies a generation such as Windows 11. Its edition, such as Home or Pro, determines which features are included. Settings → System → About shows both. The older Control Panel still contains some detailed settings.",
+        "why": "An unavailable feature can reflect the edition, an organization’s policy or one disabled setting. A new installation is rarely the first diagnostic step.",
+        "how": "A local account belongs to one computer. A traditional Active Directory domain lets an organization manage many accounts and computers together. Pro supports joining that domain. Home cannot join it. A Remote Desktop client initiates a session. A host accepts one. Home includes a client, while Pro can also host. Enterprise and Education serve organizations with their own license agreements. On Windows 11, use System → Display for scaling, Accessibility for reading aids and Privacy & security → Camera for app access.",
+        "visual": [
+          "Check version",
+          "Check edition",
+          "Identify required role",
+          "Check policy",
+          "Verify the setting"
+        ],
+        "example": "A worker wants to connect from a Home laptop to a Pro office desktop. The laptop starts the session, so its client is enough. Check that the office computer is approved for remote access, enabled as a host and reachable through the organization’s approved connection. Never make an office computer publicly reachable to solve this.",
+        "mistake": "A missing permission can look like hardware failure. If one camera app works and a second cannot start video, check app privacy settings and organizational policy before replacing hardware.",
+        "recap": "Check the edition and the direction of the connection, then distinguish feature limits from settings and policy.",
+        "questions": [
+          [
+            "Which device in the example needs the host feature?",
+            "The office desktop",
+            "The Home laptop",
+            "Both devices equally",
+            "Neither device",
+            "The office desktop receives the session. The laptop only starts it, so one host is required."
+          ],
+          [
+            "A Windows 11 display is sharp, but all controls and labels are too small. What should you adjust first?",
+            "System → Display → Scale",
+            "Privacy & security → Camera",
+            "System → About → Edition",
+            "Startup apps → Impact",
+            "Scaling changes the size of controls and text. Camera access, edition information and startup impact have other jobs."
+          ],
+          [
+            "A school requires a traditional domain join. A new PC has Windows 11 Home. What should support check before reinstalling anything?",
+            "Whether a Pro upgrade is licensed",
+            "Whether the camera is allowed",
+            "Whether display scaling is managed",
+            "Whether a remote client is installed",
+            "Home lacks the domain-join feature. An approved edition upgrade may provide it without a clean install. Camera settings, scaling and a remote client cannot add domain membership."
+          ]
+        ]
+      },
+      {
+        "title": "Read a disk map before making changes",
+        "intro": "A physical disk is a storage device. A partition sets aside a region of a disk. A volume is a storage area an OS can use. A file system organizes its files and folders. A drive letter such as D: is one way Windows points to a volume.",
+        "why": "A disk that appears in Disk Management might be missing from File Explorer. Formatting it could put existing data at risk.",
+        "how": "In Disk Management, read the disk number, capacity, volume status, file system and letter. Unallocated space lies outside allocated partitions. It is different from unused room inside a working volume. NTFS supports Windows file permissions. FAT32 cannot hold one file of 4 GiB or larger. A GiB is a unit of storage. For large transfers between recent Windows and Mac computers, exFAT often works on both. Changing a file system by formatting can destroy access to current files.",
+        "visual": [
+          "Disk 1 · 500 GiB",
+          "Data · 400 GiB NTFS",
+          "No letter",
+          "100 GiB unallocated"
+        ],
+        "example": "The simulated disk map shows a healthy 400 GiB Data volume and 100 GiB still unallocated. The volume has no letter. Confirm the disk identity, the intended use and backup status. If this is an ordinary data volume that should be visible, request approval to assign an unused letter. Verify the expected files. Leave recovery and system partitions alone.",
+        "mistake": "Do not treat a missing letter as proof of a blank drive. Unexpected unallocated space on a previously used disk deserves investigation before any writes.",
+        "recap": "Read capacity, allocation, file system and letter separately. Protect existing data before changing a disk.",
+        "questions": [
+          [
+            "How much of this 500 GiB drive lies outside the Data partition?",
+            "100 GiB",
+            "400 GiB",
+            "500 GiB",
+            "0 GiB",
+            "Subtract the 400 GiB partition from the 500 GiB total. The remaining 100 GiB says nothing about free space inside Data."
+          ],
+          [
+            "A Windows team needs individual account permissions on a local data volume. Which choice supplies that feature?",
+            "NTFS",
+            "FAT32",
+            "exFAT",
+            "A drive letter",
+            "NTFS supports Windows file permissions. The other two formats lack those controls. A letter points to storage without defining its permissions."
+          ],
+          [
+            "A 6 GiB video must move from Windows to a recent Mac. A blank FAT32 drive has 40 GiB free. Which plan addresses the actual limit?",
+            "Use an approved exFAT drive",
+            "Use a larger FAT32 drive",
+            "Assign a different drive letter",
+            "Rename the video’s extension",
+            "The single file exceeds FAT32’s limit regardless of free space. exFAT supports the file size on both systems. Letters and names do not alter file size limits."
+          ]
+        ]
+      },
+      {
+        "title": "Plan an installation without losing files",
+        "intro": "An installer puts the operating system on a disk. An in-place upgrade moves a compatible installation to a newer version and may preserve programs and data. A clean installation starts over and can erase files.",
+        "why": "A technician replacing a failing disk needs a way back if the new computer cannot start.",
+        "how": "Check supported hardware, available space, licensing and application requirements. Make a separate backup and restore a sample file to verify it. Save any drive recovery keys securely. Use trusted installation media, such as an approved USB drive. Firmware is the built-in software that starts the computer. Its one-time boot menu lets you start the installer without permanently changing the startup order.",
+        "visual": [
+          "Check support and license",
+          "Test backup and keys",
+          "Start trusted installer",
+          "Confirm target disk",
+          "Update and test",
+          "Verify restored files"
+        ],
+        "example": "A laptop has a new blank 512 GB drive. The installer also lists a 2 TB backup disk. Stop, identify the disks by model and capacity, disconnect the backup safely and confirm the target. Install on the new disk. Apply approved driver and system updates, restart, test the network and verify restored documents with the user.",
+        "mistake": "A disk number can change when devices are connected. Never identify an erase target by number alone.",
+        "recap": "Check compatibility, prove recovery, identify the target and verify the finished system.",
+        "questions": [
+          [
+            "The installer lists only the backup drive. What comes next?",
+            "Stop and check detection of the internal disk",
+            "Install on the only visible drive",
+            "Erase the visible partitions",
+            "Change its drive letter",
+            "The intended disk is missing. Check its connection and required storage driver before writing anything. Letters cannot fix missing hardware."
+          ],
+          [
+            "Which option can keep installed applications on a supported path?",
+            "In-place upgrade",
+            "Clean installation",
+            "Disk formatting",
+            "Replacing the disk with a blank one",
+            "An in-place upgrade may migrate apps. The other choices remove or omit the existing installation."
+          ],
+          [
+            "An upgrade is approved but the only backup has never been opened. What should happen first?",
+            "Restore a sample to a separate location",
+            "Begin the upgrade immediately",
+            "Delete the oldest user documents",
+            "Replace the computer firmware",
+            "Verify recovery before a risky change. Deleting files or updating firmware adds risk without testing the backup."
+          ]
+        ]
+      },
+      {
+        "title": "Recover from a failed update",
+        "intro": "Windows starts through firmware, a boot manager that selects the operating system, and then Windows itself. A driver helps Windows control hardware. The last visible startup stage helps narrow a fault.",
+        "why": "A bad display driver can look like a failed monitor. Identify the stage before replacing parts.",
+        "how": "Record the symptom and check recent changes in Windows Update history. Windows Recovery Environment offers Startup Repair for boot problems. Startup Settings can start Safe Mode with limited drivers and services. If a new driver is implicated, Device Manager → device properties → Driver → Roll Back Driver may restore a previous version. Obtain approval, a recovery key if needed and a verified backup before changes.",
+        "visual": [
+          "Logo visible",
+          "Windows loads",
+          "Display goes dark",
+          "Safe Mode works",
+          "Review recent driver"
+        ],
+        "example": "A laptop shows the firmware logo. After a graphics update the screen goes black as Windows loads. Safe Mode works. Check the device history, roll back only the implicated driver if available, then restart normally. Verify display resolution and an external monitor. Record the working version.",
+        "mistake": "Safe Mode success narrows the investigation. It does not identify one particular driver.",
+        "recap": "Identify the failure stage, test the smallest change and reproduce normal use.",
+        "questions": [
+          [
+            "Which test loads a limited set of drivers?",
+            "Safe Mode",
+            "Normal startup",
+            "A firmware update",
+            "A clean installation",
+            "Safe Mode changes the startup environment without reinstalling. Firmware is earlier in the sequence."
+          ],
+          [
+            "What demonstrates a successful display repair?",
+            "Normal startup and a usable desktop",
+            "Opening recovery options",
+            "Viewing update history",
+            "Seeing the firmware logo",
+            "The original failure occurred after the logo. Test beyond that point in normal use."
+          ],
+          [
+            "A PC reports a missing Windows boot file before sign-in. The disk is detected and a backup is verified. Which built-in recovery option targets this symptom?",
+            "Startup Repair",
+            "Graphics driver rollback",
+            "Printer troubleshooter",
+            "Display scaling",
+            "Startup Repair addresses boot problems. None of the desktop device settings repairs the startup files."
+          ]
+        ]
+      },
+      {
+        "title": "Find files on macOS and Linux",
+        "intro": "macOS and Linux are operating systems with familiar folders and accounts. Finder is the macOS file browser. Linux desktops offer file managers that vary by distribution, the packaged version of Linux.",
+        "why": "A path copied from Windows may not work on another system.",
+        "how": "A slash starts an absolute path at the root and separates folder names. A tilde represents the current user’s home in common terminal shells. In Terminal, pwd prints the working directory. Use ls to list visible entries and cd followed by a directory to change location. Many Linux file systems distinguish capital letters. Mac volumes can vary. Use the exact spelling shown.",
+        "visual": [
+          "Open Terminal",
+          "pwd → /home/lee",
+          "ls → Notes",
+          "cd Notes",
+          "pwd → /home/lee/Notes"
+        ],
+        "example": "On a Mac, pwd shows /Users/lee. The ls listing includes Documents. Enter cd Documents and check that pwd reports /Users/lee/Documents before looking for a file. On Linux the same user might start in /home/lee. For operating system updates use Software Update in macOS System Settings or the approved update manager for the Linux distribution.",
+        "mistake": "A folder called Notes may be different from notes. Check the listing before creating a second folder.",
+        "recap": "Check the platform, current path and precise name before changing anything.",
+        "questions": [
+          [
+            "Which command tells you where you are?",
+            "pwd",
+            "ls",
+            "cd Notes",
+            "cd ..",
+            "pwd prints the path. ls lists entries and cd moves between directories."
+          ],
+          [
+            "Which app browses files on a Mac?",
+            "Finder",
+            "Device Manager",
+            "Disk Management",
+            "Windows Update",
+            "Finder browses Mac files. The other tools manage Windows hardware, disks or updates."
+          ],
+          [
+            "On a case-sensitive Linux volume, cd notes fails. The listing shows Notes. What should you try?",
+            "cd Notes",
+            "cd NOTES",
+            "cd note",
+            "cd ..",
+            "Copy the exact spelling. Two choices change the name and the last moves to the parent."
+          ]
+        ]
+      }
+    ]
+  }
+}

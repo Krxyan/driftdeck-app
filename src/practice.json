@@ -1,0 +1,42 @@
+{
+  "0": [
+    6,
+    [
+      "A clinic has two healthy portals. A broken shared gateway prevents all appointments. Which objective failed?",
+      "Integrity",
+      "Availability",
+      "Attribution",
+      "Confidentiality"
+    ]
+  ],
+  "35": [
+    8,
+    [
+      "A fleet owner budgets to retire devices six months before support ends. Which process is this?",
+      "Remote attestation",
+      "Asset management life cycle",
+      "Configuration drift detection",
+      "Incident containment"
+    ]
+  ],
+  "30": [
+    15,
+    [
+      "A records team assigns sensitivity tiers before choosing protections. Which activity comes first?",
+      "Masking",
+      "Classification",
+      "Retention",
+      "Disposal"
+    ]
+  ],
+  "53": [
+    3,
+    [
+      "An incident lead approves moving one endpoint to an isolated response segment while preserving its evidence. Which phase is illustrated?",
+      "Containment",
+      "Recovery",
+      "Lessons learned",
+      "Eradication"
+    ]
+  ]
+}

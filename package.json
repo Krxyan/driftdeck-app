@@ -1,0 +1,6 @@
+{
+  "name": "driftdeck",
+  "private": true,
+  "scripts": {"test": "node test.cjs", "review-report": "node scripts/review-report.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

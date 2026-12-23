@@ -1,0 +1,3122 @@
+[
+  {
+    "title": "The CIA triad",
+    "obj": "1.1",
+    "goal": "Learn how confidentiality, integrity and availability protect everyday systems.",
+    "lab": "Classify three security incidents",
+    "case": "A payroll file is public. An invoice amount changes without approval. A clinic portal stops responding. Label each incident and suggest one safeguard per incident.",
+    "model": "Public payroll exposes confidential data, so restrict sharing. An unauthorized change breaks integrity, so require approval and keep an audit trail. Downtime harms availability, so test failover.",
+    "q": "A student can secretly change a final grade. Which property is primarily at risk?",
+    "choices": [
+      "Integrity",
+      "Availability",
+      "Confidentiality"
+    ],
+    "why": "Integrity means information stays accurate and changes only with authorization.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/the-cia-triad-sy0-801/",
+    "video": "dtxmcv1lBKk",
+    "vtitle": "The CIA Triad",
+    "duration": "5:04",
+    "units": [
+      [
+        "Confidentiality",
+        "Only approved people should see the information. Think of a bank statement. You and a bank employee helping you may need access. A stranger does not. Encryption protects a stolen copy, while permissions limit who can open the original.",
+        "A clinic hides medical records from visitors.",
+        "A stranger reads a private message without changing it.",
+        "LockKeyhole",
+        "Who sees it?"
+      ],
+      [
+        "Integrity",
+        "You need to trust that data is accurate and changes are authorized. A bank transfer for $50 should arrive as $50. Approvals can prevent unauthorized changes and a trusted fingerprint can reveal edits.",
+        "A payment system flags an altered invoice amount.",
+        "A school detects an unauthorized edit to a grade.",
+        "FileCheck2",
+        "Can I trust it?"
+      ],
+      [
+        "Availability",
+        "People who are allowed to use a service should be able to reach it when needed. If the main banking server fails, a standby can take over. A tested backup helps restore data after a failure.",
+        "A second server keeps a store open during maintenance.",
+        "A power cut leaves nurses unable to open patient records.",
+        "Activity",
+        "Can I reach it?"
+      ]
+    ],
+    "cs": [
+      "What would limit visibility of public payroll records?",
+      "Restrict sharing to approved roles",
+      "Add a standby server",
+      "Compare file digests"
+    ]
+  },
+  {
+    "title": "IP addresses",
+    "obj": "3.2",
+    "goal": "Follow a network connection from one device to another using IP addresses.",
+    "lab": "Read a connection record",
+    "case": "09:15  source 10.0.0.8   destination 192.0.2.20   action allowed. Draw the direction of this connection. Which end is a private address? What is still unknown?",
+    "model": "The source is 10.0.0.8, a private address. The destination is 192.0.2.20, an example address. Allowed tells us the policy decision. It cannot establish the user or outcome.",
+    "q": "Which field names the sender in an IP packet?",
+    "choices": [
+      "Source IP",
+      "Destination IP",
+      "Protocol"
+    ],
+    "why": "Source identifies the sending address as seen at the point of observation.",
+    "source": "Network+",
+    "link": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/introduction-to-ip-n10-009/",
+    "video": "ueth6WvFVMU",
+    "vtitle": "Introduction to IP",
+    "duration": "14:10",
+    "units": [
+      [
+        "Source IP",
+        "A network connects devices. They exchange small units called packets. An Internet Protocol address identifies an interface on that network. Read the source field to see the sending address at the point where you observed a packet.",
+        "The sender field on an outgoing request shows 10.0.0.8.",
+        "A server sends a reply. Its address now occupies the sending field.",
+        "Laptop",
+        "Sender"
+      ],
+      [
+        "Destination IP",
+        "The destination is the address a packet is heading toward. In a request from your laptop to a website, the server is the destination. On the return trip the two roles usually switch.",
+        "A browser sends a packet toward a server at 192.0.2.40.",
+        "A reply is addressed to your laptop. Which field contains the laptop address?",
+        "Server",
+        "Receiver"
+      ],
+      [
+        "Private address",
+        "Some addresses are reserved for internal networks. Look for 10.x.x.x, 172.16 through 172.31, or 192.168.x.x. Different organizations can reuse these ranges, so an address alone cannot identify a person.",
+        "192.168.1.12 belongs to a range reserved for local networks.",
+        "An address starts with 172.20 and can be reused by unrelated companies.",
+        "House",
+        "Internal only"
+      ]
+    ],
+    "cs": [
+      "What does an allowed network event establish on its own?",
+      "The policy permitted the traffic",
+      "The user was identified",
+      "The transaction succeeded"
+    ]
+  },
+  {
+    "title": "Ports and protocols",
+    "obj": "3.2",
+    "goal": "Connect familiar services like web browsing and email to their usual ports.",
+    "lab": "Sort three network events",
+    "case": "A browser connects to TCP 443, a mail client to TCP 993 and a resolver to UDP 53. Map these ports to services. Can you prove the web session is safe?",
+    "model": "Likely HTTPS, encrypted IMAP and DNS respectively. A port suggests a service. Check connection and application records before drawing conclusions.",
+    "q": "Which default port would you associate with HTTPS?",
+    "choices": [
+      "TCP 443",
+      "TCP 80",
+      "UDP 53"
+    ],
+    "why": "HTTPS commonly uses TCP 443 with TLS. Port 80 is commonly plain HTTP.",
+    "source": "Network+",
+    "link": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/common-ports-n10-009/",
+    "video": "jX1pobYmZdE",
+    "vtitle": "Common Ports",
+    "duration": "20:22",
+    "units": [
+      [
+        "HTTPS",
+        "An IP address gets a packet to a device. A port helps the device deliver it to the right service. Secure websites commonly use HTTPS on TCP 443. TLS protects the connection, but the site itself may still be dishonest.",
+        "A browser opens an encrypted page over port 443.",
+        "A web application accepts a protected connection on its usual TCP port.",
+        "Globe",
+        "TCP 443"
+      ],
+      [
+        "IMAPS",
+        "Mail clients use IMAP to read and synchronize messages held on a server. IMAPS protects that connection with TLS on TCP 993. Sending an outgoing message is a separate operation.",
+        "A mail client synchronizes an inbox on port 993.",
+        "An employee reads folders from a mail server over an encrypted IMAP connection.",
+        "Mail",
+        "TCP 993"
+      ],
+      [
+        "DNS",
+        "The Domain Name System translates names into records such as IP addresses. Traditional lookups commonly use UDP 53 and can also use TCP 53. TCP establishes a connection. UDP sends independent messages.",
+        "A resolver receives a name lookup on UDP 53.",
+        "A device asks for the address associated with a website name.",
+        "Network",
+        "UDP 53"
+      ]
+    ],
+    "cs": [
+      "A client contacts TCP port 993. What service fits best?",
+      "Encrypted IMAP",
+      "Web browsing over HTTPS",
+      "Name resolution"
+    ]
+  },
+  {
+    "title": "How DNS works",
+    "obj": "3.2",
+    "goal": "Trace how a browser finds the address behind a website name.",
+    "lab": "Trace a failed lookup",
+    "case": "09:10 portal.example → NXDOMAIN. 09:11 mail.example → 192.0.2.9. Describe the difference. What should support verify first?",
+    "model": "The first name was reported nonexistent. The second resolved. Verify the spelling, expected DNS record and resolver before blaming a network outage.",
+    "q": "Which record maps a name to an IPv4 address?",
+    "choices": [
+      "A",
+      "MX",
+      "AAAA"
+    ],
+    "why": "An A record contains an IPv4 address. AAAA is for IPv6 and MX names a mail exchanger.",
+    "source": "Network+",
+    "link": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/an-overview-of-dns-n10-009/",
+    "video": "S4s3vgm4h84",
+    "vtitle": "An Overview of DNS",
+    "duration": "16:54",
+    "units": [
+      [
+        "A record",
+        "A DNS resolver finds records for a name. An A record supplies an IPv4 address such as 192.0.2.9. If the resolver returns NXDOMAIN it believes the name does not exist. Check the spelling first.",
+        "portal.example points to 192.0.2.8.",
+        "A service needs its name mapped directly to an IPv4 address.",
+        "Monitor",
+        "192.0.2.8"
+      ],
+      [
+        "AAAA record",
+        "IPv6 addresses use longer groups separated by colons. The four letters in AAAA are a memory cue for this longer kind of address. One name can have both IPv4 and IPv6 answers.",
+        "portal.example returns 2001:db8::8.",
+        "The browser requests a 128-bit IPv6 address for a host.",
+        "Network",
+        "2001:db8::8"
+      ],
+      [
+        "MX record",
+        "Mail exchange records identify the servers that accept mail for a domain. They name a server and give it a preference. A smaller preference value normally gets tried first.",
+        "The domain lists mail.example as its preferred mail server.",
+        "A sending mail system looks for the host that receives a domain’s email.",
+        "Mail",
+        "mail.example"
+      ]
+    ],
+    "cs": [
+      "What should support check after NXDOMAIN for only one name?",
+      "The spelling and DNS record",
+      "The user’s mail folders",
+      "The database backup window"
+    ]
+  },
+  {
+    "title": "Reading security logs",
+    "obj": "4.8",
+    "goal": "See how a security operations center (SOC) turns individual events into a timeline.",
+    "lab": "Build a sign-in timeline",
+    "case": "UTC 09:02 lee sign-in failed. 09:03 lee success, same device. 09:07 lee opened report. Record the sequence and one innocent explanation. What would confirm it?",
+    "model": "A mistyped password followed by a successful retry fits these events. Check device history and verify with Lee through a known channel before closing.",
+    "q": "Which field matters most when combining logs from different time zones?",
+    "choices": [
+      "Time offset",
+      "Event severity",
+      "Hostname"
+    ],
+    "why": "Normalize timestamps to a shared time zone before ordering events.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/",
+    "video": "EDru1LTYDJw",
+    "vtitle": "Log Data",
+    "duration": "13:41",
+    "units": [
+      [
+        "Timestamp",
+        "A log is a list of recorded events. Read the time first. UTC is a common reference. For example, 11:00 at UTC+02:00 is 09:00 UTC. Normalize offsets before you decide which event happened first.",
+        "An event occurred at 09:02 UTC.",
+        "You convert a local clock reading to a shared reference before sorting.",
+        "Clock3",
+        "When?"
+      ],
+      [
+        "Actor",
+        "Who or what initiated the action? An account name, device or automated service can be the actor. A username connects events to an account, but a username alone cannot tell you who held the keyboard.",
+        "The account lee requested a sign-in.",
+        "A background service account initiated a scheduled export.",
+        "UserRound",
+        "Who?"
+      ],
+      [
+        "Outcome",
+        "Look for a result like succeeded, failed, allowed or blocked. A failed attempt followed by success might be a typo. Check for other evidence before claiming an account was compromised.",
+        "The identity service denied the request.",
+        "A gateway reports that delivery was blocked.",
+        "CircleCheck",
+        "What happened?"
+      ]
+    ],
+    "cs": [
+      "What can you conclude from Lee’s failed and successful attempts?",
+      "A retry is plausible and needs context",
+      "A compromise is certain",
+      "The first login succeeded"
+    ]
+  },
+  {
+    "title": "Layered defenses",
+    "obj": "1.1",
+    "goal": "Use independent protections so one failed control does not expose everything.",
+    "lab": "Design a layered control plan",
+    "case": "A small clinic relies on a single front door lock to protect records. Map a safeguard to the room, laptop and data. Explain what happens if the door is left open.",
+    "model": "Add badge access and door alerts, lock the laptop automatically and encrypt records with managed keys. Device and data controls still apply if the door is open.",
+    "q": "Which design best illustrates defense in depth?",
+    "choices": [
+      "Independent controls at several layers",
+      "One stronger front door",
+      "Several copies of one policy"
+    ],
+    "why": "Different layers reduce reliance on any single safeguard.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/defense-in-depth-sy0-801/",
+    "video": "wBTMyD_lp_A",
+    "vtitle": "Defense in Depth",
+    "duration": "5:30",
+    "units": [
+      [
+        "Physical layer",
+        "Defense in depth combines safeguards that can fail independently. Begin at the room or building. Controlled doors and badge readers restrict who can physically approach equipment.",
+        "Only badge holders can enter the server room.",
+        "A locked cabinet restricts physical access to network switches.",
+        "DoorClosed",
+        "Building"
+      ],
+      [
+        "Device layer",
+        "A laptop may leave the building. Automatic screen locking and approved security updates protect the device even when a building control fails. Choose controls that still work away from the office.",
+        "An idle workstation automatically locks its screen.",
+        "A managed laptop installs a required operating system fix.",
+        "Laptop",
+        "Endpoint"
+      ],
+      [
+        "Data layer",
+        "Protect the information itself. Encrypt stored records and limit which roles can read them. Keep the keys under separate control so possession of a copied disk alone is insufficient.",
+        "A stolen archive is unreadable without its key.",
+        "Each customer record is encrypted before it is saved.",
+        "Database",
+        "Records"
+      ]
+    ],
+    "cs": [
+      "What still protects records after someone bypasses a locked room?",
+      "Encryption with separately controlled keys",
+      "A second copy of the door policy",
+      "A list of visitor names"
+    ]
+  },
+  {
+    "title": "Security controls",
+    "obj": "1.1",
+    "goal": "Distinguish controls that prevent, detect and correct problems.",
+    "lab": "Sort the controls",
+    "case": "A badge reader denies unknown cards, a camera records entry and a technician restores a broken reader. Label each function and the risk it addresses.",
+    "model": "The reader prevents unauthorized entry, the recording helps detect or investigate an event and the repair corrects a failure.",
+    "q": "Which is primarily a detective control?",
+    "choices": [
+      "An alert on unusual access",
+      "A locked door",
+      "Restoring a backup"
+    ],
+    "why": "Detective controls identify or report activity that has occurred.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/security-controls-sy0-801/",
+    "video": "yrE0fEEChu4",
+    "vtitle": "Security Controls",
+    "duration": "13:09",
+    "units": [
+      [
+        "Preventive",
+        "Classify a control by its primary job. Preventive controls aim to stop an unwanted action before it succeeds. A door that rejects an invalid badge is doing this even if it also writes a log.",
+        "A system refuses an unapproved login.",
+        "A filter stops a prohibited upload before it leaves the device.",
+        "ShieldCheck",
+        "Stop"
+      ],
+      [
+        "Detective",
+        "Detective controls make activity visible. A camera or security alert can help an analyst notice and investigate an incident. Recording an event does not guarantee someone reviews it.",
+        "A camera records entry into a restricted area.",
+        "An alert flags unusual access for human review.",
+        "Eye",
+        "Notice"
+      ],
+      [
+        "Corrective",
+        "Corrective controls repair damage or restore a safe state after a problem. Restoring a clean backup can correct corrupted files. Verify normal operation before you close the incident.",
+        "A technician replaces a failed access reader.",
+        "A team restores a corrupted database from a verified copy.",
+        "Wrench",
+        "Repair"
+      ]
+    ],
+    "cs": [
+      "The badge reader stops working. What is a corrective action?",
+      "Repair and verify the reader",
+      "Review yesterday’s camera footage",
+      "Write a report about entry times"
+    ]
+  },
+  {
+    "title": "Identity and access",
+    "obj": "1.1",
+    "goal": "Separate proving an identity from granting permission and recording actions.",
+    "lab": "Explain a denied request",
+    "case": "Sam signs in successfully. Payroll returns access denied and stores an audit event. Explain each step using authentication, authorization and accounting.",
+    "model": "Authentication succeeded. Authorization denied payroll access. Accounting recorded the decision. Verify role assignments before requesting any change.",
+    "q": "What determines whether Sam can edit payroll?",
+    "choices": [
+      "Authorization",
+      "Authentication",
+      "Accounting"
+    ],
+    "why": "Authorization evaluates the permissions attached to an identity.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/authentication-authorization-and-accounting-sy0-801/",
+    "video": "MwEY32PWy0c",
+    "vtitle": "Authentication, Authorization, and Accounting",
+    "duration": "11:42",
+    "units": [
+      [
+        "Authentication",
+        "First establish who is signing in. A user claims an identity, then proves control of a factor such as a registered security key. A successful sign-in proves only that the required checks passed.",
+        "The sign-in service verifies a passkey.",
+        "An employee provides a fingerprint to unlock a device.",
+        "Fingerprint",
+        "Prove identity"
+      ],
+      [
+        "Authorization",
+        "Next decide what the established identity may do. Compare the request against roles and rules. A valid employee can sign in successfully and still receive a denial when requesting payroll.",
+        "A role check blocks an attempt to change salaries.",
+        "The policy decides whether a manager may approve an expense.",
+        "KeyRound",
+        "Check rights"
+      ],
+      [
+        "Accounting",
+        "Finally record actions and decisions for review. Useful records include the account, time, resource and result. Protect them from alteration so an analyst can reconstruct events later.",
+        "The system stores a dated record of an access decision.",
+        "An activity log preserves which user downloaded a report.",
+        "NotebookPen",
+        "Log actions"
+      ]
+    ],
+    "cs": [
+      "Sam signed in but cannot open payroll. What should you check first?",
+      "Payroll role assignment",
+      "The clock on the backup server",
+      "Account creation date alone"
+    ]
+  },
+  {
+    "title": "Zero trust",
+    "obj": "1.1",
+    "goal": "Learn why device health and identity matter even inside the office.",
+    "lab": "Review a device decision",
+    "case": "A known employee signs in on an unmanaged laptop at headquarters. Payroll requires a managed device. Decide whether access is justified and offer a safe next step.",
+    "model": "Deny payroll access on this device and direct the employee to an enrolled laptop. Physical location alone cannot satisfy device policy.",
+    "q": "What fits a zero trust approach?",
+    "choices": [
+      "Evaluate identity and context for access",
+      "Trust every office device",
+      "Grant permanent broad access"
+    ],
+    "why": "Zero trust avoids implicit trust based on network location.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/zero-trust-sy0-801/",
+    "video": "JQo9OBdKJsw",
+    "vtitle": "Zero Trust",
+    "duration": "7:27",
+    "units": [
+      [
+        "Identity check",
+        "Zero trust grants no automatic access just because a device is inside the office. Verify the account using an appropriate authentication method. Consider fresh verification for sensitive actions.",
+        "The payroll service requires a registered passkey.",
+        "The user must prove control of their account again before changing bank details.",
+        "UserCheck",
+        "Who are you?"
+      ],
+      [
+        "Device posture",
+        "A valid account can arrive on an unsafe device. Check whether the laptop is enrolled, patched and encrypted. If the device fails policy, direct its user to an approved alternative.",
+        "Access depends on the laptop being managed and patched.",
+        "The policy checks whether disk encryption is enabled on the workstation.",
+        "Laptop",
+        "Is it healthy?"
+      ],
+      [
+        "Least privilege",
+        "Limit access to the specific task and the time required. Someone who needs to view a report rarely needs permission to edit it. Review privileges again as responsibilities change.",
+        "An intern receives read-only access to one report.",
+        "An administrator receives elevated rights for a single maintenance window.",
+        "KeyRound",
+        "How much access?"
+      ]
+    ],
+    "cs": [
+      "A valid user brings an unmanaged laptop to an office with a managed-device policy. What should you recommend?",
+      "Use an enrolled device",
+      "Approve because of office location",
+      "Temporarily ignore device checks"
+    ]
+  },
+  {
+    "title": "Managing change",
+    "obj": "1.2",
+    "goal": "Plan a safe update with testing, approval and a way to recover.",
+    "lab": "Write a change request",
+    "case": "A browser update is due on 80 workstations. Draft the scope, pilot group, approval, success check and condition for rolling back.",
+    "model": "Pilot with five representative users, secure owner approval and schedule a window. Verify app logins. Pause rollout and use the approved recovery plan if essential apps fail.",
+    "q": "What helps restore service if a change fails?",
+    "choices": [
+      "A tested rollback plan",
+      "A larger rollout group",
+      "An asset label"
+    ],
+    "why": "A rollback plan defines when and how to return to a working configuration.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/change-management-sy0-801/",
+    "video": "ZVpqdcbDC0Y",
+    "vtitle": "Change Management",
+    "duration": "13:08",
+    "units": [
+      [
+        "Approval",
+        "A change can interrupt work or introduce risk. Document scope, affected services and responsible people. Get the authorized owner’s decision before the rollout and record the planned window.",
+        "A service owner signs off on a maintenance request.",
+        "A change board authorizes the scheduled upgrade.",
+        "ClipboardCheck",
+        "Approve"
+      ],
+      [
+        "Pilot",
+        "Test the change on a small representative group. Decide how you will measure success before the test. A successful installation alone means little if staff cannot use essential applications.",
+        "Five volunteers try the new browser before wider rollout.",
+        "A representative group tests payroll access after a trial update.",
+        "Users",
+        "Try small"
+      ],
+      [
+        "Rollback",
+        "Agree on a trigger and a tested way to return to the previous working state. If a critical application fails after deployment, pause expansion and follow the approved recovery plan.",
+        "The team restores the previous version when logins fail.",
+        "An update breaks printing and engineers revert the affected machines.",
+        "RotateCcw",
+        "Restore"
+      ]
+    ],
+    "cs": [
+      "When should an update move beyond its pilot?",
+      "After approval and verification of essential functions",
+      "When the package finishes downloading",
+      "When the first computer restarts"
+    ]
+  },
+  {
+    "title": "Encryption basics",
+    "obj": "1.3",
+    "goal": "Compare shared keys with public and private key pairs.",
+    "lab": "Protect a laptop backup",
+    "case": "A team stores a backup and its only decryption key on the same portable disk. Identify two failure modes and redesign key storage.",
+    "model": "Theft can expose both items and loss can make recovery impossible. Keep keys separately in a controlled, backed-up key store and test recovery.",
+    "q": "Which method uses the same secret for encryption and decryption?",
+    "choices": [
+      "Symmetric encryption",
+      "Asymmetric encryption",
+      "Hashing"
+    ],
+    "why": "Symmetric algorithms use one shared secret, while asymmetric systems use a key pair.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/",
+    "video": "dx_UYePRdZY",
+    "vtitle": "Encrypting Data",
+    "duration": "9:48",
+    "units": [
+      [
+        "Symmetric encryption",
+        "Encryption turns readable data into ciphertext. With symmetric encryption the same secret encrypts and decrypts it. This is efficient for large backups, but everyone holding that key must protect it.",
+        "An archive is locked and opened with one shared secret.",
+        "A system encrypts bulk records with a single AES key.",
+        "KeyRound",
+        "One secret"
+      ],
+      [
+        "Asymmetric encryption",
+        "A related pair of keys has different roles. In a typical public-key encryption example, a sender uses the recipient’s public key. Only the corresponding private key should unlock the message.",
+        "A sender encrypts using a recipient’s public key.",
+        "A confidential message can be decrypted only with the matching private key.",
+        "KeySquare",
+        "Key pair"
+      ],
+      [
+        "Key management",
+        "Protect keys throughout creation, storage, rotation and retirement. A copy beside the encrypted data weakens protection. A missing key can make a good backup useless, so test authorized key recovery.",
+        "A recovery team tests access to a protected key vault.",
+        "An organization replaces an aging key and retires its predecessor.",
+        "Vault",
+        "Protect keys"
+      ]
+    ],
+    "cs": [
+      "Where should the only recovery key for a portable backup be kept?",
+      "In a separate protected recovery system",
+      "Beside the archive on the disk",
+      "Inside the encrypted archive only"
+    ]
+  },
+  {
+    "title": "Hashes and signatures",
+    "obj": "1.3",
+    "goal": "Check file integrity and understand what a digital signature adds.",
+    "lab": "Compare file fingerprints",
+    "case": "Use the local SHA-256 tool below on the text hello, then Hello. Compare the results. Explain why a matching hash from an untrusted source is insufficient.",
+    "model": "The case change gives a different digest. A trusted reference matters because a substituted file and digest can match. Verify an authentic publisher signature when available.",
+    "q": "What can a trusted matching SHA-256 digest help establish?",
+    "choices": [
+      "File integrity",
+      "File confidentiality",
+      "Service availability"
+    ],
+    "why": "A digest is a fingerprint of content. It does not hide the content or keep a service online.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+    "video": "x_yGRSG3q4A",
+    "vtitle": "Hashing and Digital Signatures",
+    "duration": "16:29",
+    "units": [
+      [
+        "Hash",
+        "A hash is a compact fingerprint of input bytes. SHA-256 produces a fixed-size digest. Compare it with a trusted reference to check content integrity. Changing even a capital letter usually changes the digest completely.",
+        "The team compares a download’s SHA-256 with a known reference.",
+        "Two file fingerprints differ after a one-character edit.",
+        "Fingerprint",
+        "Compare"
+      ],
+      [
+        "Digital signature",
+        "A publisher signs content with a private key. A recipient verifies with the trusted public key. A valid signature supports origin and integrity. Anyone with the document may still be able to read it.",
+        "A vendor signs its release so customers can verify the publisher.",
+        "The verifier uses a trusted public key to check who signed an update.",
+        "FileSignature",
+        "Verify origin"
+      ],
+      [
+        "Encryption",
+        "Encryption hides content from people without a decryption key. Unlike a hash, it is designed to be reversible for an authorized recipient. Authenticated encryption can also detect changes.",
+        "A confidential archive requires a decryption key to read.",
+        "A clinic protects stored documents from unauthorized readers by turning them into ciphertext.",
+        "LockKeyhole",
+        "Hide"
+      ]
+    ],
+    "cs": [
+      "Why might matching a published digest still be insufficient?",
+      "The reference might have been replaced too",
+      "A hash always reveals plaintext",
+      "Changing case never affects a digest"
+    ]
+  },
+  {
+    "title": "Public key infrastructure",
+    "obj": "1.3",
+    "goal": "Follow the chain of trust from a website to a trusted authority.",
+    "lab": "Draw a trust chain",
+    "case": "A server certificate was issued by College CA, whose certificate was issued by Campus Root. Sketch the order and identify what the client must already trust.",
+    "model": "Server → College CA → Campus Root. The client needs a trusted root and a valid chain. It also checks the hostname, validity and applicable revocation information.",
+    "q": "Who issues and signs public key certificates?",
+    "choices": [
+      "Certificate authority",
+      "DNS resolver",
+      "Network switch"
+    ],
+    "why": "A certificate authority binds a public key to an identity through a signed certificate.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/public-key-infrastructure-sy0-801/",
+    "video": "2byIgTsN4xw",
+    "vtitle": "Public Key Infrastructure",
+    "duration": "7:55",
+    "units": [
+      [
+        "Root CA",
+        "Public key infrastructure links identities to public keys. A certificate authority (CA) signs certificates. Trust starts from a root already accepted by the client, often through its operating system trust store.",
+        "A client relies on a preinstalled trust anchor.",
+        "The highest authority in the chain is trusted by the operating system.",
+        "Landmark",
+        "Trust anchor"
+      ],
+      [
+        "Intermediate CA",
+        "A root can delegate issuance to another authority. This intermediate sits between the root and server certificate. Its own certificate must link back to an accepted root.",
+        "A delegated authority issues website certificates under a parent root.",
+        "The missing middle certificate prevents a client from building a trusted chain.",
+        "Network",
+        "Delegate"
+      ],
+      [
+        "Leaf certificate",
+        "The server presents a certificate identifying the service and its public key. The client checks the chain, service name and validity. A chain alone cannot tell you whether a different hostname is acceptable.",
+        "The web server presents its own service identity.",
+        "A certificate at the end of the chain lists the requested website’s name.",
+        "Globe",
+        "Website"
+      ]
+    ],
+    "cs": [
+      "Which object must a client already trust in the example chain?",
+      "Campus Root",
+      "Every website in the domain",
+      "The server’s IP address"
+    ]
+  },
+  {
+    "title": "Certificate checks",
+    "obj": "1.3",
+    "goal": "Spot expired certificates and names that do not match a service.",
+    "lab": "Investigate a browser warning",
+    "case": "Requested site payroll.example. Certificate names reports.example. Dates are valid. Explain the warning and write guidance for the user.",
+    "model": "The requested name is missing. Stop the connection and ask the service owner to check the certificate and binding. Current dates alone are insufficient.",
+    "q": "Where do modern browsers check the certified DNS names?",
+    "choices": [
+      "Subject alternative name",
+      "Serial number",
+      "Signature algorithm"
+    ],
+    "why": "The subject alternative name extension carries the names covered by the certificate.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/certificates-sy0-801/",
+    "video": "95NEPMw5ghc",
+    "vtitle": "Certificates",
+    "duration": "17:25",
+    "units": [
+      [
+        "Name match",
+        "The subject alternative name (SAN) lists names a certificate covers. Compare the exact requested hostname with those entries. A valid certificate for another site can still produce a warning.",
+        "The browser requests pay.example but only mail.example is listed.",
+        "The analyst compares the browser address with certified DNS names.",
+        "Globe",
+        "Right host?"
+      ],
+      [
+        "Validity period",
+        "A certificate has start and end dates. Check that the current time falls within them and that the device clock is correct. Expiration requires investigation even on a familiar service.",
+        "The certificate expired yesterday.",
+        "A device clock is earlier than the certificate’s first valid day.",
+        "CalendarDays",
+        "In date?"
+      ],
+      [
+        "Revocation",
+        "An issuer can withdraw a certificate before its scheduled expiry, for example when a private key may be compromised. Check trusted status information where supported. Report warnings instead of bypassing them.",
+        "An issuer invalidates a certificate after loss of a private key.",
+        "The certificate appears on the issuer’s list of withdrawn credentials.",
+        "Ban",
+        "Withdrawn?"
+      ]
+    ],
+    "cs": [
+      "What should you do if the service name does not match the certificate?",
+      "Stop and report the mismatch",
+      "Rely on the expiration date alone",
+      "Assume the two services are equivalent"
+    ]
+  },
+  {
+    "title": "Masking sensitive data",
+    "obj": "1.3",
+    "goal": "Decide when to hide part of a value, replace it or encrypt it.",
+    "lab": "Redesign a support screen",
+    "case": "Support only needs the final four digits of a customer reference. Analysts need stable IDs for reports. Propose a display rule and an analytics identifier.",
+    "model": "Mask all but four digits in support. Use a stable token for analytics and restrict access to any mapping table. Check exports for unnecessary raw data.",
+    "q": "Which method replaces a value with a surrogate linked to the original?",
+    "choices": [
+      "Tokenization",
+      "Masking",
+      "Compression"
+    ],
+    "why": "A token stands in for the original data, typically using a protected mapping.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/obfuscation-sy0-801/",
+    "video": "OZsjwZTAjUM",
+    "vtitle": "Obfuscation",
+    "duration": "5:04",
+    "units": [
+      [
+        "Masking",
+        "Show only the part of a value the viewer needs. A service agent might see the last four digits of an account. Check exports and logs because the original can remain in storage.",
+        "A help desk sees stars followed by the final four digits.",
+        "An interface hides most characters of a customer reference.",
+        "EyeOff",
+        "Hide digits"
+      ],
+      [
+        "Tokenization",
+        "Replace the original value with a surrogate. An approved service can link the token to the original through a protected mapping. Stable tokens can let analysts join reports without seeing raw identifiers.",
+        "A reporting system uses a substitute ID backed by a protected lookup table.",
+        "A payment service returns a surrogate reference instead of a card number.",
+        "Ticket",
+        "Replace value"
+      ],
+      [
+        "Encryption",
+        "Turn the value into unreadable ciphertext using a key. An authorized process can decrypt it when needed. Keep keys separate from protected records and restrict access to the decryption operation.",
+        "A storage service uses a cryptographic key to protect all fields.",
+        "An approved process recovers a readable value from ciphertext with a key.",
+        "LockKeyhole",
+        "Scramble"
+      ]
+    ],
+    "cs": [
+      "Support needs only four digits. What should appear on screen?",
+      "Only the last four digits",
+      "The entire value for every agent",
+      "The key for the stored value"
+    ]
+  },
+  {
+    "title": "Threat actors",
+    "obj": "2.2",
+    "goal": "Separate an actor’s motivation from their resources and access.",
+    "lab": "Assess an attribution claim",
+    "case": "Someone claims a service outage proves a nation-state was involved. Record two other causes and the evidence you would need before naming an actor.",
+    "model": "Misconfiguration and equipment failure remain possible. Review incident evidence and reliable intelligence. Downtime alone tells us little about attribution.",
+    "q": "Which motive best fits a demand for payment to recover data?",
+    "choices": [
+      "Financial gain",
+      "Ideological protest",
+      "Curiosity"
+    ],
+    "why": "A payment demand suggests financial motivation. It cannot identify the actor on its own.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-actors-sy0-801/",
+    "video": "KQjXBidMuKY",
+    "vtitle": "Threat Actors",
+    "duration": "12:21",
+    "units": [
+      [
+        "Financial gain",
+        "Threat actors have different goals. A demand for money or sale of stolen information suggests profit. A motive can help set priorities, but an outage alone cannot identify the group responsible.",
+        "Someone asks for payment to return stolen files.",
+        "A group sells stolen records for money.",
+        "Banknote",
+        "Profit"
+      ],
+      [
+        "Espionage",
+        "Espionage seeks information that gives someone a strategic advantage. Confidential research, negotiations and designs can be targets. Consider which data was accessed before claiming a motive.",
+        "A competitor secretly collects an unreleased product design.",
+        "A rival quietly gathers confidential negotiations to gain an advantage.",
+        "Eye",
+        "Information"
+      ],
+      [
+        "Ideology",
+        "Some actors seek visibility for a political or social cause. A public protest claim may be a clue. Analysts check independent evidence because a statement can be misleading.",
+        "A group explicitly links its actions to a political protest.",
+        "An activist claims responsibility to publicize a social campaign.",
+        "Megaphone",
+        "Cause"
+      ]
+    ],
+    "cs": [
+      "How much can an outage alone tell you about the responsible group?",
+      "Attribution needs more evidence",
+      "It confirms an ideological motive",
+      "It proves a foreign government acted"
+    ]
+  },
+  {
+    "title": "Recognizing phishing",
+    "obj": "2.3",
+    "goal": "Identify suspicious requests without interacting with their links or files.",
+    "lab": "Triage a payroll email",
+    "case": "From Payroll <pay@outside.example>. Reply to rush@another.example. Message says a new bank account must be confirmed today. Flag two clues and write a safe response.",
+    "model": "A mismatched reply address and urgent financial change justify suspicion. Preserve and report the message. Verify with payroll through an established channel.",
+    "q": "How should you verify an unexpected payment change?",
+    "choices": [
+      "Call a known number on file",
+      "Reply to the message",
+      "Use its supplied contact link"
+    ],
+    "why": "An independent trusted channel avoids relying on details supplied in a suspicious message.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/",
+    "video": "9SD6DRCKZFU",
+    "vtitle": "Phishing",
+    "duration": "6:32",
+    "units": [
+      [
+        "Sender mismatch",
+        "Phishing tries to persuade someone to take a harmful action. Display names are easy to imitate. Compare the actual sender and reply addresses with known organizational addresses. A mismatch deserves investigation.",
+        "A display name says Payroll but the reply goes to an unrelated domain.",
+        "The address behind a familiar executive’s name belongs to another company.",
+        "MailWarning",
+        "Check address"
+      ],
+      [
+        "Urgency",
+        "Time pressure can discourage careful checks. Watch for unusual financial requests paired with threats or secrecy. Even legitimate emails can be urgent, so treat pressure as a clue to investigate.",
+        "A message threatens account closure in five minutes.",
+        "An email demands immediate payment before a countdown ends.",
+        "Timer",
+        "Spot pressure"
+      ],
+      [
+        "Independent verification",
+        "Pause the requested action. Use a trusted directory or a previously verified contact channel to check the request. Report the original through your organization’s approved process without opening attachments.",
+        "An employee confirms a change by calling a number already on file.",
+        "A recipient opens the official staff directory to contact finance directly.",
+        "Phone",
+        "Call back"
+      ]
+    ],
+    "cs": [
+      "Which pair of clues makes the payroll message suspicious?",
+      "Unrelated reply address and urgent bank change",
+      "A familiar job title and a date",
+      "An existing payroll process and normal timing"
+    ]
+  },
+  {
+    "title": "Message threats",
+    "obj": "2.3",
+    "goal": "Recognize social engineering across text, chat and phone calls.",
+    "lab": "Compare two help desk messages",
+    "case": "A text asks for a sign-in code. A caller then claims to be IT and asks for the same code. Name both channels and write a one-line user warning.",
+    "model": "The text suggests smishing and the call suggests vishing. Never share sign-in codes. End contact and report both messages to the official help desk.",
+    "q": "Which term describes phishing by text message?",
+    "choices": [
+      "Smishing",
+      "Vishing",
+      "Shoulder surfing"
+    ],
+    "why": "Smishing uses SMS or similar text messages. Vishing uses voice.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/message-threat-vectors-sy0-801/",
+    "video": "uJ8VQs5NPCk",
+    "vtitle": "Message Threat Vectors",
+    "duration": "4:53",
+    "units": [
+      [
+        "Smishing",
+        "Social engineering exploits trust. Smishing uses text messages to pressure the recipient into action. Keep the message for reporting and avoid using a link supplied by an unexpected sender.",
+        "An unsolicited SMS asks for an account code.",
+        "A phone receives a deceptive parcel delivery text.",
+        "MessageSquare",
+        "Text"
+      ],
+      [
+        "Vishing",
+        "Voice phishing uses calls or voice messages. Caller ID is weak evidence of identity. End an unexpected call and contact the organization through a trusted number.",
+        "A caller pretends to be an IT technician.",
+        "A voicemail claims to be the bank and asks for a secret code.",
+        "Phone",
+        "Voice"
+      ],
+      [
+        "Business email compromise",
+        "A forged or compromised business mailbox can make a payment request look routine. Check changes independently and use required financial approvals, even when a familiar email thread looks legitimate.",
+        "An email from an executive account redirects a supplier payment.",
+        "A compromised vendor mailbox sends altered bank instructions.",
+        "Mail",
+        "Business email"
+      ]
+    ],
+    "cs": [
+      "A caller requests a secret login code after a suspicious text. What should you do?",
+      "End contact and report through the official channel",
+      "Trust matching claims across both messages",
+      "Use the number in the text to verify"
+    ]
+  },
+  {
+    "title": "Supply chain risk",
+    "obj": "2.4",
+    "goal": "Trace how a supplier problem can affect multiple internal services.",
+    "lab": "Map a dependency",
+    "case": "Payroll and scheduling share a document vendor. The vendor announces a security incident. List affected workflows, two questions for the vendor and an interim check.",
+    "model": "Map both workflows. Ask which versions and dates are involved and whether customer records were affected. Review vendor access logs with each service owner.",
+    "q": "What provides an inventory of software components?",
+    "choices": [
+      "Software bill of materials",
+      "Service level agreement",
+      "Business impact analysis"
+    ],
+    "why": "An SBOM records software components and their relationships, helping teams find exposed dependencies.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/supply-chain-vulnerabilities-sy0-701/",
+    "video": "WqvCJLpwExY",
+    "vtitle": "Supply Chain Vulnerabilities",
+    "duration": "9:12",
+    "units": [
+      [
+        "Dependency inventory",
+        "A supply chain includes software and services your organization relies on. A software bill of materials (SBOM) lists components and versions. Connect them to business services so you can see which systems might be affected.",
+        "A team maps a shared library to every product using it.",
+        "An engineer checks an SBOM for a specific package version.",
+        "Boxes",
+        "What is used?"
+      ],
+      [
+        "Vendor assurance",
+        "Check what the supplier has established. Ask for the affected versions, incident dates and evidence of remediation. Record which claims are verified and which still need confirmation.",
+        "The supplier provides a dated statement of affected products.",
+        "A security lead requests proof of the supplier’s corrective actions.",
+        "FileCheck2",
+        "Supplier evidence"
+      ],
+      [
+        "Internal investigation",
+        "A vendor incident does not automatically establish local impact. Compare your own access records and deployments with the supplier’s time window. Record gaps for owners to resolve.",
+        "An analyst reviews local records of third-party account use.",
+        "The team correlates its own sign-in history with the incident window.",
+        "Search",
+        "Our records"
+      ]
+    ],
+    "cs": [
+      "A vendor supports payroll and scheduling. What should a scope review cover?",
+      "Both workflows and relevant access logs",
+      "Only the service named first",
+      "Only the public announcement date"
+    ]
+  },
+  {
+    "title": "Malware symptoms",
+    "obj": "2.5",
+    "goal": "Read endpoint symptoms carefully and recognize when to escalate.",
+    "lab": "Review a device alert",
+    "case": "Three users report unreadable files and new payment notices in a shared folder. Identify a likely incident and draft a first escalation.",
+    "model": "Possible ransomware affecting shared storage. Escalate urgently under the incident plan, preserve timestamps and identify affected hosts. Let authorized responders coordinate containment.",
+    "q": "What behavior most strongly suggests ransomware?",
+    "choices": [
+      "Files become unreadable alongside a payment demand",
+      "One browser tab stops loading",
+      "A scheduled update restarts a laptop"
+    ],
+    "why": "A demand paired with loss of access strongly suggests extortion involving data or systems.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/an-overview-of-malware-sy0-701/",
+    "video": "-eZs8wjjGGE",
+    "vtitle": "An Overview of Malware",
+    "duration": "6:06",
+    "units": [
+      [
+        "Ransomware",
+        "Malware is software designed to cause harm. Ransomware can make files unavailable and demand payment. Treat widespread unexpected file changes plus a demand as urgent and escalate using the incident plan.",
+        "Several users see newly unreadable documents and an extortion note.",
+        "A payment notice appears after shared documents are encrypted without approval.",
+        "LockKeyhole",
+        "Extortion"
+      ],
+      [
+        "Spyware",
+        "Spyware gathers information without proper consent. An alert about unauthorized tracking needs corroboration from endpoint records and approved software inventories. A slow computer alone is weak evidence.",
+        "A review confirms covert collection of a user’s browsing history.",
+        "Unapproved software secretly records a user’s activity for a third party.",
+        "Eye",
+        "Covert collection"
+      ],
+      [
+        "Worm",
+        "A worm can spread copies of itself between devices without users manually sharing the file. Similar alerts on many hosts warrant a scope review. Confirm replication before describing the cause.",
+        "A malicious program is confirmed to copy itself between hosts.",
+        "Investigators establish that the program spreads autonomously to other computers.",
+        "Network",
+        "Self replication"
+      ]
+    ],
+    "cs": [
+      "Which fact is most important for scoping a possible shared folder incident?",
+      "Which users and devices show related changes",
+      "The length of the payment notice",
+      "The age of the office furniture"
+    ]
+  },
+  {
+    "title": "Indicators and context",
+    "obj": "2.1",
+    "goal": "Weigh the strength of an indicator before declaring an incident.",
+    "lab": "Challenge a weak signal",
+    "case": "A feed flags an IP used by a shared cloud service. One workstation contacted it yesterday. Record a limitation and two sources for corroboration.",
+    "model": "A shared IP can serve unrelated customers. Check the requested domain, endpoint process and timing against current intelligence before escalating.",
+    "q": "What improves confidence in a single indicator?",
+    "choices": [
+      "Independent supporting evidence",
+      "Copying the same alert twice",
+      "Raising its severity label"
+    ],
+    "why": "Corroboration adds new information and reduces false positives.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/",
+    "video": "x72hG9GvkaQ",
+    "vtitle": "Indicators of Compromise",
+    "duration": "10:59",
+    "units": [
+      [
+        "Indicator",
+        "An indicator is an observable clue that may be associated with a threat. A file fingerprint or address listed in a feed gives you a starting point. Check the source and date before using it.",
+        "A threat feed lists a suspicious file digest.",
+        "An address is reported as potentially associated with harmful traffic.",
+        "Flag",
+        "Clue"
+      ],
+      [
+        "Context",
+        "Consider the environment around a clue. A shared address might serve hundreds of customers, and a scheduled backup can explain heavy traffic. Ask what is normal for this device.",
+        "The asset owner explains that the address hosts many customers.",
+        "A scheduled maintenance window explains an unusual time of activity.",
+        "Map",
+        "Environment"
+      ],
+      [
+        "Corroboration",
+        "Look for another independent record that supports a claim. A matching endpoint event and network record can strengthen a conclusion. Copies of one alert add no independent evidence.",
+        "Device logs independently confirm a gateway observation.",
+        "Two separate systems record matching activity for the same account.",
+        "Files",
+        "Independent proof"
+      ]
+    ],
+    "cs": [
+      "Why might a shared IP produce an incorrect alert?",
+      "Unrelated customers can use the same address",
+      "An IP is always unique to one user",
+      "Cloud traffic is always legitimate"
+    ]
+  },
+  {
+    "title": "Configuration risk",
+    "obj": "2.4",
+    "goal": "Recognize unsafe settings and distinguish exposure from confirmed access.",
+    "lab": "Review a sharing policy",
+    "case": "A folder intended for finance is readable by everyone with a link. No access history is available. State what is known and what remains uncertain.",
+    "model": "Excessive sharing is confirmed. Actual external access is unknown. Request restricted sharing, preserve available records and notify the data owner.",
+    "q": "What is the confirmed finding?",
+    "choices": [
+      "Misconfiguration",
+      "Proven data theft",
+      "Hardware failure"
+    ],
+    "why": "The access setting conflicts with the intended policy. Evidence of access would be needed to claim disclosure.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/misconfiguration-vulnerabilities-sy0-701/",
+    "video": "NBKzlUqzVmE",
+    "vtitle": "Misconfiguration Vulnerabilities",
+    "duration": "7:09",
+    "units": [
+      [
+        "Configuration",
+        "A misconfiguration is a setting that disagrees with the intended policy. Compare what is configured with what the owner approved. A broad sharing setting can be wrong even if nobody has used it.",
+        "The saved rule allows public access despite an internal-only policy.",
+        "An administrator finds an incorrect default sharing setting.",
+        "Settings",
+        "Setting"
+      ],
+      [
+        "Exposure",
+        "Exposure describes what could be reached under the current conditions. Identify which people could access which data and for how long. Potential access is distinct from a verified read.",
+        "Anyone with the link could read the folder, but usage is unknown.",
+        "A review estimates how many users could have opened a report.",
+        "Users",
+        "Potential reach"
+      ],
+      [
+        "Confirmed access",
+        "A reliable record showing a successful read supports a stronger claim than permission alone. Identify the account, resource and time. Even a successful read may not establish further sharing.",
+        "A trusted audit record confirms the file was opened.",
+        "A logged event proves an external account downloaded the document.",
+        "FileCheck2",
+        "Actual event"
+      ]
+    ],
+    "cs": [
+      "A public link is confirmed but access logs are missing. What remains unknown?",
+      "Whether anyone used the link",
+      "Whether the setting allowed public access",
+      "Whether the policy specified restricted access"
+    ]
+  },
+  {
+    "title": "New vulnerabilities",
+    "obj": "2.4",
+    "goal": "Distinguish a newly discovered flaw from a known issue with a patch.",
+    "lab": "Plan interim protection",
+    "case": "A vendor confirms an actively exploited flaw and has no patch yet. Its advisory recommends temporarily disabling an optional feature. Draft a response for the owner.",
+    "model": "Confirm affected versions, assess dependencies and seek approval for the vendor workaround. Monitor advisories, schedule the fix and verify once available.",
+    "q": "What is a temporary safeguard used while a primary control is unavailable?",
+    "choices": [
+      "Compensating control",
+      "Risk register",
+      "Digital signature"
+    ],
+    "why": "A compensating control provides alternative protection until a full solution is possible.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-day-vulnerabilities-sy0-701/",
+    "video": "FDFxGLnZtoY",
+    "vtitle": "Zero-day Vulnerabilities",
+    "duration": "3:02",
+    "units": [
+      [
+        "Advisory",
+        "A vulnerability is a weakness. A newly discovered flaw may have no available fix. Read the vendor’s advisory to identify affected versions, known impact and any supported interim measures.",
+        "A supplier bulletin lists affected releases.",
+        "The security team reads a notice explaining a newly disclosed weakness.",
+        "FileText",
+        "Read notice"
+      ],
+      [
+        "Compensating control",
+        "When the intended fix is unavailable, an approved alternative may reduce risk. Check business dependencies before adopting a temporary measure and set an owner and expiry for it.",
+        "An approved temporary restriction reduces risk while a patch is pending.",
+        "A vendor-supported workaround protects systems until a permanent fix arrives.",
+        "ShieldCheck",
+        "Reduce risk"
+      ],
+      [
+        "Remediation",
+        "Address the underlying weakness. Once a supported fix exists, test it, schedule deployment and verify the resulting state. Retire temporary safeguards only when the owner confirms it is safe.",
+        "A team installs and validates the official permanent fix.",
+        "A corrected release resolves the underlying defect on affected devices.",
+        "Wrench",
+        "Fix and verify"
+      ]
+    ],
+    "cs": [
+      "When is a temporary safeguard due for review?",
+      "When a supported fix becomes available",
+      "Only after another incident",
+      "Never if the service still works"
+    ]
+  },
+  {
+    "title": "Prioritizing findings",
+    "obj": "4.3",
+    "goal": "Balance severity, exposure and business impact when ordering fixes.",
+    "lab": "Rank two findings",
+    "case": "A critical flaw affects a disconnected lab PC. A high severity issue with known exploitation affects a public patient portal. Pick a priority and explain uncertainty.",
+    "model": "Prioritize the exposed portal given active exploitation and critical data. Confirm isolation of the lab PC and arrange its fix as well.",
+    "q": "Which factor most directly indicates current real-world activity?",
+    "choices": [
+      "Confirmed exploitation reports",
+      "A longer advisory",
+      "An older asset name"
+    ],
+    "why": "Confirmed exploitation changes likelihood and can justify faster remediation.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/analyzing-vulnerabilities-sy0-801/",
+    "video": "VcjEJScs-Rg",
+    "vtitle": "Analyzing Vulnerabilities",
+    "duration": "4:55",
+    "units": [
+      [
+        "Severity",
+        "Severity describes how serious a weakness could be under stated conditions. A technical rating is a useful starting point. Local priorities also depend on who can reach the asset and what it supports.",
+        "A technical score rates the flaw critical.",
+        "A report estimates potential damage under standardized conditions.",
+        "Gauge",
+        "How serious?"
+      ],
+      [
+        "Likelihood",
+        "Likelihood asks how plausible an event is here. Evidence of current exploitation and reachable affected services increases urgency. Confirm the actual version and existing safeguards before ranking it.",
+        "Verified active exploitation makes an incident more probable.",
+        "An exposed service faces current attacks documented by a trusted source.",
+        "ChartNoAxesColumnIncreasing",
+        "How likely?"
+      ],
+      [
+        "Business impact",
+        "Assess consequences for people, finances, sensitive data and operations. Losing a patient portal and losing a test workstation may have very different costs, even with identical technical scores.",
+        "An outage could interrupt urgent clinical work.",
+        "The owner estimates the cost to customers if the system fails.",
+        "Building",
+        "What is at stake?"
+      ]
+    ],
+    "cs": [
+      "Which asset deserves faster review in the case?",
+      "Public patient portal with current exploitation",
+      "Isolated lab machine solely because of severity",
+      "A disconnected device without the affected software"
+    ]
+  },
+  {
+    "title": "AI and threat intelligence",
+    "obj": "2.6",
+    "goal": "Check AI-generated claims against trustworthy evidence and protect private data.",
+    "lab": "Audit an AI summary",
+    "case": "An AI summary calls an alert confirmed theft, cites no sources and asks for raw customer logs. List two risks and propose a safe verification workflow.",
+    "model": "The claim may be fabricated and sharing logs can expose private data. Use approved tools with minimized inputs, consult original evidence and require human review.",
+    "q": "What describes a plausible but fabricated AI claim?",
+    "choices": [
+      "Hallucination",
+      "Tokenization",
+      "Federation"
+    ],
+    "why": "A model can produce convincing inaccurate statements. Verify claims against primary evidence.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-intelligence-sy0-801/",
+    "video": "CbPscRvoOJg",
+    "vtitle": "Threat Intelligence",
+    "duration": "12:38",
+    "units": [
+      [
+        "Hallucination",
+        "An AI assistant may produce a convincing claim with no supporting evidence. Treat generated conclusions as hypotheses. Check original records, dates and independent sources before repeating them.",
+        "A summary invents a breach absent from the logs.",
+        "A model confidently cites a report that never existed.",
+        "BrainCircuit",
+        "Invented fact"
+      ],
+      [
+        "Data leakage",
+        "Inputs can contain confidential information. Sending customer logs to an unapproved service can disclose private details. Use approved tools and remove unnecessary identifiers before analysis.",
+        "An operator shares unredacted private records with an unauthorized AI service.",
+        "A public chatbot receives confidential account details from a pasted ticket.",
+        "FileWarning",
+        "Exposed input"
+      ],
+      [
+        "Human oversight",
+        "Keep an accountable reviewer between AI output and a decision that affects users. Review evidence and authority before acting. Treat instructions inside untrusted documents as content rather than policy.",
+        "An analyst checks the original event before approving an automated recommendation.",
+        "A reviewer rejects an unsupported proposal to disable a customer account.",
+        "UserCheck",
+        "Verify result"
+      ]
+    ],
+    "cs": [
+      "How should an analyst check an AI-generated claim of data theft?",
+      "Review primary evidence in approved tools",
+      "Accept a confident summary",
+      "Upload unredacted customer logs to a public tool"
+    ]
+  },
+  {
+    "title": "Cloud responsibility",
+    "obj": "3.1",
+    "goal": "Identify who protects accounts, data and infrastructure in a cloud service.",
+    "lab": "Split the responsibilities",
+    "case": "A company uses hosted email. Staff assume the provider reviews every user permission. Assign responsibility for facilities, user roles and sharing settings.",
+    "model": "The provider generally protects facilities. The customer manages its users and sharing policies. Verify service-specific boundaries in the agreement.",
+    "q": "What usually remains a customer responsibility in SaaS?",
+    "choices": [
+      "Assigning user access",
+      "Replacing data center drives",
+      "Maintaining physical server racks"
+    ],
+    "why": "A hosted application still needs customer decisions about users, permissions and data.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/",
+    "video": "8qpQ8Q6xxiU",
+    "vtitle": "Cloud Infrastructures",
+    "duration": "9:56",
+    "units": [
+      [
+        "Provider duties",
+        "With software as a service (SaaS), the supplier operates the hosted application and underlying infrastructure. It usually manages data center facilities and hardware. Read the contract for the exact boundary.",
+        "The host replaces a failed physical storage drive.",
+        "The service operator maintains physical security at its data center.",
+        "Server",
+        "Infrastructure"
+      ],
+      [
+        "Customer duties",
+        "An organization still controls which employees should have access and what data they put in the service. Review accounts during staff changes and restrict public sharing.",
+        "The business removes an employee’s mailbox access after departure.",
+        "A tenant administrator assigns appropriate access to payroll users.",
+        "UserCog",
+        "Access"
+      ],
+      [
+        "Shared planning",
+        "Some outcomes depend on both parties. For an incident, the provider may supply platform logs while the customer investigates its own identities. Agree on communication, escalation and recovery obligations in advance.",
+        "Both organizations rehearse their incident handoff.",
+        "A joint plan defines how a supplier and client coordinate outage recovery.",
+        "Handshake",
+        "Joint response"
+      ]
+    ],
+    "cs": [
+      "Who typically maintains data center equipment for a hosted mailbox?",
+      "The service provider",
+      "Each employee",
+      "The customer’s payroll department"
+    ]
+  },
+  {
+    "title": "Network segmentation",
+    "obj": "3.2",
+    "goal": "Separate guest, staff and sensitive services with clear access rules.",
+    "lab": "Draw three trust zones",
+    "case": "A school offers guest Wi-Fi, staff tools and a records database. Sketch the zones. Specify which business connection is necessary and which should be denied.",
+    "model": "Allow guests internet access only. Staff reach the approved application, which alone reaches the database on its required service. Deny direct guest access to internal systems.",
+    "q": "Which approach limits the spread of an incident across networks?",
+    "choices": [
+      "Segmentation",
+      "Compression",
+      "Load balancing"
+    ],
+    "why": "Segmentation defines boundaries and limits communication between areas.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/",
+    "video": "yDeDGCh_PDs",
+    "vtitle": "Segmentation and Access Control",
+    "duration": "6:06",
+    "units": [
+      [
+        "Guest zone",
+        "Segmentation separates systems by trust and purpose. Guests usually need internet access without direct access to internal systems. A separate network boundary limits what a guest device can reach.",
+        "Visitors receive internet-only Wi-Fi.",
+        "Personal visitor devices are isolated from internal applications.",
+        "Wifi",
+        "Visitors"
+      ],
+      [
+        "Application zone",
+        "A business application can mediate requests between users and sensitive records. It checks permissions and sends only the necessary requests to storage. This limits direct exposure of the database.",
+        "A staff portal checks user permissions before requesting records.",
+        "The approved service processes business requests on behalf of employees.",
+        "AppWindow",
+        "Business logic"
+      ],
+      [
+        "Data zone",
+        "Store sensitive records behind the narrowest practical boundary. Permit approved service connections and record access. Deny unnecessary direct connections from user networks.",
+        "A restricted database accepts only approved service connections.",
+        "A protected storage tier holds the records behind the application.",
+        "Database",
+        "Records"
+      ]
+    ],
+    "cs": [
+      "Which path meets the school’s separation goal?",
+      "Staff reach records through the approved application",
+      "Guests connect directly to the database",
+      "All users share one unrestricted network"
+    ]
+  },
+  {
+    "title": "Firewall decisions",
+    "obj": "3.2",
+    "goal": "Read a small rule set and explain why order matters.",
+    "lab": "Follow the first matching rule",
+    "case": "In this example the first matching rule wins. Rule 1 denies guests to payroll. Rule 2 permits all users to payroll. A guest requests payroll. Record the decision and review rule 2.",
+    "model": "Rule 1 denies the guest. Rule 2 is overly broad for other users. Restrict it to authorized roles and test both permitted and denied paths.",
+    "q": "What does a stateful firewall track?",
+    "choices": [
+      "Connection state",
+      "Certificate ownership",
+      "File hashes only"
+    ],
+    "why": "Stateful devices consider existing connections when evaluating traffic.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/",
+    "video": "mq1HRM-zGtQ",
+    "vtitle": "Firewall Types",
+    "duration": "8:00",
+    "units": [
+      [
+        "Rule order",
+        "A firewall evaluates network traffic against policy. On a first-match device, the first applicable rule decides the result. Review the ordered list because a broad early rule can hide a later restriction.",
+        "The first applicable rule decides before a later rule can apply.",
+        "A broad entry above a specific denial changes the outcome.",
+        "ListOrdered",
+        "First match"
+      ],
+      [
+        "State tracking",
+        "A stateful firewall remembers connections. It can recognize a reply as part of an already permitted exchange. This is different from evaluating each packet independently.",
+        "A firewall recognizes return traffic from an established session.",
+        "The device checks an existing connection table before accepting a response.",
+        "Network",
+        "Session"
+      ],
+      [
+        "Default deny",
+        "A default policy handles traffic that matches no explicit rule. Default deny blocks unmatched traffic. Document the specific business flows that need an exception and review them periodically.",
+        "A packet with no matching permission is dropped by the fallback policy.",
+        "The final policy rejects all traffic without an explicit allowance.",
+        "Ban",
+        "Fallback"
+      ]
+    ],
+    "cs": [
+      "What happens if the first matching rule denies guests to payroll?",
+      "The request is denied",
+      "A later general permission overrides the first match",
+      "Both rules cancel each other"
+    ]
+  },
+  {
+    "title": "Secure connections",
+    "obj": "3.2",
+    "goal": "Understand what encrypted transport protects on an untrusted network.",
+    "lab": "Review a remote work policy",
+    "case": "A remote employee uses public Wi-Fi and a company service with an invalid certificate. Explain which checks must succeed before sending sensitive information.",
+    "model": "Use an approved connection, valid certificate and verified service name. Report warnings. Encryption alone cannot prove who controls an unverified destination.",
+    "q": "Which protocol protects web traffic in transit for HTTPS?",
+    "choices": [
+      "TLS",
+      "DNS",
+      "DHCP"
+    ],
+    "why": "TLS provides confidentiality, integrity and authentication when configured and validated correctly.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/",
+    "video": "uU3e_ntg-3g",
+    "vtitle": "Secure Communication",
+    "duration": "9:55",
+    "units": [
+      [
+        "Transport encryption",
+        "HTTPS uses Transport Layer Security (TLS) to protect data moving between endpoints. Encryption limits what an observer can read. It cannot make a dishonest website trustworthy.",
+        "An observer on public Wi-Fi cannot read the protected web content.",
+        "Captured network traffic does not reveal the readable message body.",
+        "LockKeyhole",
+        "Private"
+      ],
+      [
+        "Server identity",
+        "The client checks that a trusted certificate covers the requested name. If it fails, stop and report the warning. A protected connection to the wrong system still risks disclosure.",
+        "The browser checks the certificate against the requested hostname.",
+        "A name mismatch prevents verification of the intended service.",
+        "BadgeCheck",
+        "Authentic"
+      ],
+      [
+        "Message integrity",
+        "TLS also detects unauthorized changes to protected messages during transit. Integrity checks help ensure the data received is what the peer sent. They cannot establish that the original claims were honest.",
+        "The receiver detects a modified protected message.",
+        "Tampering with a protected record causes its authentication check to fail.",
+        "FileCheck2",
+        "Unchanged"
+      ]
+    ],
+    "cs": [
+      "Which check matters before sending payroll information over HTTPS?",
+      "The certificate is valid for the intended service",
+      "The page uses a familiar logo",
+      "The browser has a saved bookmark"
+    ]
+  },
+  {
+    "title": "Operational technology",
+    "obj": "3.1",
+    "goal": "Account for safety and uptime when protecting industrial systems.",
+    "lab": "Plan a maintenance window",
+    "case": "A factory controller requires a vendor update and cannot stop during production. List stakeholders, a test and a recovery condition.",
+    "model": "Coordinate with operations, safety staff and the vendor. Test in a nonproduction environment and plan a safe maintenance window with an approved recovery process.",
+    "q": "What is a primary concern when changing an industrial controller?",
+    "choices": [
+      "Physical safety and continuity",
+      "Desktop theme consistency",
+      "Marketing analytics"
+    ],
+    "why": "Operational technology can control physical processes, so changes need safety review.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/",
+    "video": "HDiNPPrGhzE",
+    "vtitle": "Other Infrastructure Concepts",
+    "duration": "14:24",
+    "units": [
+      [
+        "Physical safety",
+        "Operational technology (OT) controls equipment and processes in the physical world. A change might affect a production line or people nearby. Involve authorized safety personnel before deciding on action.",
+        "Engineers review whether a change could injure workers.",
+        "A safety officer evaluates hazards to people near the equipment.",
+        "HardHat",
+        "Protect people"
+      ],
+      [
+        "Service continuity",
+        "Determine when the process may safely pause. Coordinate with operations and the vendor, then choose a window that limits disruption. Some systems need a controlled transition before maintenance.",
+        "The plant schedules work around a planned production break.",
+        "An operations owner coordinates a maintenance window to avoid an unexpected shutdown.",
+        "Factory",
+        "Keep running"
+      ],
+      [
+        "Recovery readiness",
+        "Test changes in a representative nonproduction setting and define an approved route back to safe operation. Verify who can authorize recovery and what evidence will confirm success.",
+        "A team rehearses restoration of a known safe configuration.",
+        "The vendor and plant staff verify the fallback procedure in a test environment.",
+        "RotateCcw",
+        "Return safely"
+      ]
+    ],
+    "cs": [
+      "Who should review a factory controller change?",
+      "Operations, safety staff and the vendor",
+      "Only a new desktop user",
+      "Only the web content team"
+    ]
+  },
+  {
+    "title": "Classifying data",
+    "obj": "3.3",
+    "goal": "Choose handling rules based on sensitivity and business impact.",
+    "lab": "Label three documents",
+    "case": "Sort a published brochure, an internal team directory and a medical record into public, internal or restricted. Name a sharing rule for each.",
+    "model": "A brochure can be public. Keep the directory internal. Restrict medical records to approved roles and apply relevant legal and handling requirements.",
+    "q": "Who usually decides how business data should be classified?",
+    "choices": [
+      "Data owner",
+      "Every visitor",
+      "Hardware supplier"
+    ],
+    "why": "The owner is accountable for classification and appropriate use. Custodians implement protections.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/",
+    "video": "R0W0_gZCVzk",
+    "vtitle": "Data Types and Classifications",
+    "duration": "5:54",
+    "units": [
+      [
+        "Public",
+        "Classification assigns a label such as public or confidential. The data owner decides how information should be handled. Public material is approved for unrestricted distribution. Even a public document needs integrity controls so nobody can quietly replace it.",
+        "A company publishes an approved brochure for anyone to read.",
+        "A press release is cleared for general distribution.",
+        "Globe",
+        "Everyone"
+      ],
+      [
+        "Internal",
+        "Internal material is intended for members of the organization. A staff directory may be useful to employees without belonging on the public internet. Use approved internal channels and review sharing settings.",
+        "A routine staff directory is available only to employees.",
+        "An employee handbook is intended for the whole workforce but no outside readers.",
+        "Building",
+        "Employees"
+      ],
+      [
+        "Restricted",
+        "Highly sensitive records require tighter controls than general employee access. Use named roles, record activity and follow applicable privacy requirements. Classification names vary between organizations.",
+        "Only an assigned clinical team can view a patient chart.",
+        "A sensitive legal file is available to three named reviewers.",
+        "LockKeyhole",
+        "Named roles"
+      ]
+    ],
+    "cs": [
+      "Who needs access to a highly sensitive patient record?",
+      "Approved personnel with a care-related need",
+      "All company employees",
+      "Anyone with an account"
+    ]
+  },
+  {
+    "title": "Data in motion and at rest",
+    "obj": "3.3",
+    "goal": "Distinguish stored, transmitted and actively processed data.",
+    "lab": "Map a report lifecycle",
+    "case": "A report sits on disk, travels over a network and opens in an analyst’s application. Name each state and one relevant protection.",
+    "model": "At rest use disk encryption. In transit use authenticated TLS. In use limit application access and isolate processes.",
+    "q": "Which state describes a report being processed in memory?",
+    "choices": [
+      "In use",
+      "At rest",
+      "In transit"
+    ],
+    "why": "Active computation uses data in memory. Stored and transmitted copies need their own protections.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/states-of-data-sy0-701/",
+    "video": "71RQaYQ4QSw",
+    "vtitle": "States of Data",
+    "duration": "6:07",
+    "units": [
+      [
+        "At rest",
+        "Stored information is at rest. Think of a document on a disk or a database backup sitting in storage. Encryption and access controls protect these copies even when nobody is using them.",
+        "A saved report sits on a laptop disk.",
+        "An encrypted backup remains in long-term storage.",
+        "HardDrive",
+        "Stored"
+      ],
+      [
+        "In transit",
+        "Information moves between endpoints when an application sends or receives it. Use authenticated encryption such as TLS for network transfers. Check the destination before sharing sensitive files.",
+        "A browser transfers a report over HTTPS.",
+        "A protected file travels from a branch office to a data center.",
+        "Cable",
+        "Moving"
+      ],
+      [
+        "In use",
+        "An application often needs readable data while it works. Limit which processes and users can access working memory or the active screen. Disk encryption alone does not protect an unlocked application.",
+        "A spreadsheet calculates totals from records in memory.",
+        "A database engine processes customer values in working memory.",
+        "Cpu",
+        "Processing"
+      ]
+    ],
+    "cs": [
+      "What protects a report in storage on a lost disk?",
+      "Disk encryption with protected keys",
+      "TLS during yesterday’s transfer",
+      "Time zone normalization"
+    ]
+  },
+  {
+    "title": "Backup strategy",
+    "obj": "3.4",
+    "goal": "Compare the amount of data at risk with the frequency of backups.",
+    "lab": "Check a recovery promise",
+    "case": "A store backs up at midnight. It fails at 18:00. The business can lose at most four hours of orders. Calculate the gap and suggest a change.",
+    "model": "Up to 18 hours are exposed, exceeding the target by 14 hours. Plan recovery points at least every four hours, keep protected copies and test restoration.",
+    "q": "What defines acceptable data loss measured in time?",
+    "choices": [
+      "Recovery point objective",
+      "Recovery time objective",
+      "Mean time to repair"
+    ],
+    "why": "RPO measures how far back recovered data can be. RTO concerns time to restore service.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/",
+    "video": "8mGSwRScqIM",
+    "vtitle": "Backups",
+    "duration": "12:16",
+    "units": [
+      [
+        "Recovery point objective",
+        "RPO sets the maximum tolerable loss of recent data expressed in time. If recovery goes back to noon after a 15:00 outage, three hours of updates may be missing. Compare that gap with the target.",
+        "A store can afford to lose at most fifteen minutes of orders.",
+        "The owner wants restored records to be no more than one hour old at failure.",
+        "History",
+        "Data loss"
+      ],
+      [
+        "Recovery time objective",
+        "RTO sets a target for how quickly a service must return. Measure from disruption to usable recovery. A restored database is only part of recovery if customers still cannot submit orders.",
+        "Service must return within two hours of disruption.",
+        "The business sets a 30-minute deadline to reopen after an outage.",
+        "Timer",
+        "Downtime"
+      ],
+      [
+        "Recovery testing",
+        "A completed backup job is a claim that a copy was made. Restore a copy in an approved test environment, check its contents and measure the actual recovery gap and duration.",
+        "Staff restore sample data and compare it with expected records.",
+        "A rehearsal verifies that archived orders can actually be recovered.",
+        "ClipboardCheck",
+        "Prove recovery"
+      ]
+    ],
+    "cs": [
+      "Midnight backup and an 18:00 failure. By how much is a four-hour loss target exceeded?",
+      "14 hours",
+      "18 hours",
+      "4 hours"
+    ]
+  },
+  {
+    "title": "Keeping services available",
+    "obj": "3.4",
+    "goal": "Find a single point of failure and recommend a resilient design.",
+    "lab": "Trace a shared dependency",
+    "case": "Two web servers share one power supply and one database. Identify two ways service can still fail and propose redundancy.",
+    "model": "A shared power loss or database outage can affect both servers. Use independent power paths and tested database failover across failure domains.",
+    "q": "Which design reduces a shared power failure risk?",
+    "choices": [
+      "Independent power sources",
+      "A second server on the same outlet",
+      "More disk space"
+    ],
+    "why": "Redundancy helps when the alternatives avoid a common cause of failure.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/",
+    "video": "sb0dRaQbuBA",
+    "vtitle": "Resiliency",
+    "duration": "9:42",
+    "units": [
+      [
+        "Redundancy",
+        "Provide a spare component that can replace a failed one. Two web servers can keep requests moving when one fails, provided the remaining server can handle the load.",
+        "A service maintains a second server as a spare.",
+        "An extra network link is available if a primary cable fails.",
+        "Server",
+        "Add spare"
+      ],
+      [
+        "Failure isolation",
+        "Find shared dependencies. Two machines on one power supply can fail together. Independent power paths or separate facilities reduce the likelihood of one event disabling all copies.",
+        "The backup equipment uses an independent electrical circuit.",
+        "Copies are placed in separate facilities to avoid one building outage.",
+        "Unplug",
+        "Separate risks"
+      ],
+      [
+        "Failover",
+        "Failover is the transition from a failed component to a healthy one. It may be manual or automatic. Test whether users regain service and whether the standby contains the required data.",
+        "A standby takes over when the active server fails.",
+        "A service automatically sends requests to a healthy replacement after disruption.",
+        "RefreshCw",
+        "Switch over"
+      ]
+    ],
+    "cs": [
+      "Two servers share one database. What failure can still interrupt both?",
+      "Loss of the shared database",
+      "Failure of one redundant web server alone",
+      "Replacement of a spare cable"
+    ]
+  },
+  {
+    "title": "Recovery exercises",
+    "obj": "3.4",
+    "goal": "Test whether a recovery plan meets its promised deadline.",
+    "lab": "Score a restoration drill",
+    "case": "Outage 08:00. Data restored 09:10. Users regain service 10:20. Target recovery time two hours. Record the result and next step.",
+    "model": "Usable recovery took 140 minutes, 20 minutes late. Review the 70 minutes between data restoration and service return. Assign improvements and retest.",
+    "q": "Which exercise lets teams talk through a scenario without switching production systems?",
+    "choices": [
+      "Tabletop exercise",
+      "Live failover",
+      "Full interruption test"
+    ],
+    "why": "A tabletop uses discussion to uncover gaps in roles, decisions and procedures.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/",
+    "video": "IhT7Odu4xHc",
+    "vtitle": "Recovery Testing",
+    "duration": "5:18",
+    "units": [
+      [
+        "Tabletop exercise",
+        "A facilitator describes a fictional incident. Participants explain what they would do and who would decide. This exposes communication gaps without touching production systems.",
+        "Managers discuss an imagined outage around a table.",
+        "A facilitator asks teams to explain decisions without changing any systems.",
+        "MessagesSquare",
+        "Discuss"
+      ],
+      [
+        "Parallel test",
+        "Run a recovery environment alongside the normal service using controlled test data. Compare outputs and timing without sending live users to the recovery system. This reduces disruption during exercises.",
+        "A recovery system processes test copies alongside normal operations.",
+        "Engineers compare production results with a separate recovery environment running concurrently.",
+        "Columns2",
+        "Run alongside"
+      ],
+      [
+        "Full interruption",
+        "An authorized exercise actually interrupts the primary service to test real recovery. This carries the most operational risk. It requires formal approval, safety controls and a fallback plan.",
+        "A scheduled drill stops the primary service and uses the recovery site.",
+        "An approved exercise deliberately takes the live primary system offline.",
+        "Power",
+        "Switch live"
+      ]
+    ],
+    "cs": [
+      "Users regain service at 10:20 after an 08:00 outage. How did the two-hour recovery target fare?",
+      "20 minutes late",
+      "50 minutes early",
+      "Exactly on target"
+    ]
+  },
+  {
+    "title": "Asset inventory",
+    "obj": "4.2",
+    "goal": "Connect devices to owners and handle retired equipment responsibly.",
+    "lab": "Repair an inventory record",
+    "case": "Laptop L17 appears in sign-in records. Inventory lists it as retired with no assigned owner. Write three checks before changing its status.",
+    "model": "Confirm identifiers and event time, ask IT about reassignment and verify disposal records. Escalate unexplained use and document the confirmed owner.",
+    "q": "What makes an asset record actionable for remediation?",
+    "choices": [
+      "An accountable owner",
+      "The wallpaper color",
+      "A purchase receipt alone"
+    ],
+    "why": "Ownership routes action to the person or team responsible for the asset.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/",
+    "video": "BJ2UMB4a04g",
+    "vtitle": "Asset Management",
+    "duration": "8:37",
+    "units": [
+      [
+        "Inventory",
+        "A useful asset record includes a unique identifier, model, location, status and software version. Match multiple identifiers when devices are renamed. Stale records can make legitimate activity look suspicious.",
+        "An analyst records a laptop’s serial number and installed version.",
+        "A team reconciles current devices with the asset register.",
+        "Laptop",
+        "Track"
+      ],
+      [
+        "Ownership",
+        "Assign a person or team accountable for each asset. The owner helps confirm business purpose, approves decisions and receives action items. An asset without an owner tends to stay unresolved.",
+        "A service lead accepts responsibility for coordinating a fix.",
+        "A register identifies the team accountable for a workstation.",
+        "UserCheck",
+        "Assign"
+      ],
+      [
+        "Retirement",
+        "Plan replacement before hardware becomes obsolete as part of the asset management life cycle. When equipment leaves service, remove access, follow approved data sanitization rules and record disposal. Activity after retirement needs review because an identifier may have been reused.",
+        "An administrator documents secure disposal and removal from service.",
+        "A record confirms that a retired laptop was sanitized and decommissioned.",
+        "Archive",
+        "Retire"
+      ]
+    ],
+    "cs": [
+      "What should you check if a retired laptop appears in sign-in records?",
+      "Device identifiers and disposal history",
+      "Only the current account display name",
+      "Only the original purchase price"
+    ]
+  },
+  {
+    "title": "Secure baselines",
+    "obj": "4.1",
+    "goal": "Compare actual settings against an approved configuration.",
+    "lab": "Find configuration drift",
+    "case": "Policy requires encryption on, screen lock at five minutes and audit logs enabled. Laptop A has encryption on, lock at 30 minutes and logging off. Report the deviations.",
+    "model": "The screen lock interval and logging differ. Check approved exceptions, restore the baseline through change control and verify both settings.",
+    "q": "What is the approved reference for system settings?",
+    "choices": [
+      "Configuration baseline",
+      "Incident timeline",
+      "Risk appetite"
+    ],
+    "why": "A baseline describes the intended state so deviations can be identified.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-baselines-sy0-701/",
+    "video": "BWPJD9Eb9iE",
+    "vtitle": "Secure Baselines",
+    "duration": "4:11",
+    "units": [
+      [
+        "Baseline",
+        "A configuration baseline states the approved settings for a type of device. Typical requirements include encryption, screen locking and audit logging. Make the version and intended scope clear.",
+        "Policy requires a five-minute screen lock for all staff laptops.",
+        "A signed standard specifies the expected audit settings for servers.",
+        "ListChecks",
+        "Expected"
+      ],
+      [
+        "Drift",
+        "Compare observed settings with the approved baseline. A difference is drift. It can arise from mistakes or deliberate changes. Confirm the scope and reason before assigning blame.",
+        "A laptop is configured for 30 minutes although policy says five.",
+        "A comparison finds logging unexpectedly switched off.",
+        "Diff",
+        "Observed gap"
+      ],
+      [
+        "Exception",
+        "A documented exception permits a defined deviation for a limited scope and time. Record the owner, reason, compensating safeguards and expiry. Revisit the difference when the approval ends.",
+        "The owner approves a temporary deviation with an expiry date.",
+        "A team documents a time-limited exemption for a legacy device.",
+        "ClipboardCheck",
+        "Approved deviation"
+      ]
+    ],
+    "cs": [
+      "The lock is set to 30 minutes and logging is off. What needs correction under the example baseline?",
+      "Both the lock interval and logging",
+      "Only disk encryption",
+      "Only the device name"
+    ]
+  },
+  {
+    "title": "Endpoint alerts",
+    "obj": "4.1",
+    "goal": "Use endpoint detection and response records to check a device alert.",
+    "lab": "Review a blocked event",
+    "case": "EDR reports a blocked file on L17 at 15:02. No execution is recorded. A second device received the same file. State the known outcome and the next check.",
+    "model": "L17 recorded a block. The second device remains unverified. Check its endpoint telemetry, parent activity and coverage before assessing scope.",
+    "q": "Which tool typically supplies process-level endpoint telemetry?",
+    "choices": [
+      "EDR",
+      "DHCP server",
+      "Load balancer"
+    ],
+    "why": "Endpoint detection and response tools collect device activity and support investigations.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/",
+    "video": "83pCkSSj1IQ",
+    "vtitle": "Endpoint Security",
+    "duration": "9:25",
+    "units": [
+      [
+        "Endpoint telemetry",
+        "An endpoint is a device such as a laptop. Endpoint detection and response (EDR) collects activity like process starts, users and file events. Look for the device ID and timestamp in each record.",
+        "A device sensor records a new process and its parent.",
+        "An endpoint agent captures which account started an application.",
+        "Monitor",
+        "Device event"
+      ],
+      [
+        "Prevention result",
+        "Read the action field. A reported block is stronger evidence than a detection alone, but only for that action on that device. Check whether any activity occurred earlier.",
+        "The agent reports that a particular file was blocked.",
+        "A workstation confirms it quarantined a file before launch.",
+        "ShieldCheck",
+        "Action taken"
+      ],
+      [
+        "Scope",
+        "Ask which other people, accounts or devices may be involved. Receipt on another host needs a separate outcome check. Missing telemetry is an uncertainty, not proof of safety.",
+        "An analyst checks which other machines received the same file.",
+        "The team identifies additional hosts with similar alerts.",
+        "Network",
+        "Other hosts"
+      ]
+    ],
+    "cs": [
+      "A file was blocked on one laptop and delivered to another. What is still unknown?",
+      "The second laptop’s outcome",
+      "Whether the first device recorded a block",
+      "Whether either device received a file"
+    ]
+  },
+  {
+    "title": "Remediation checks",
+    "obj": "4.3",
+    "goal": "Follow an issue from assignment through a verified fix.",
+    "lab": "Close a patch ticket",
+    "case": "A console says an update was sent to 40 devices. Two were offline and three await restart. How many are ready for verification? Define closure evidence.",
+    "model": "35 appear ready if the groups are distinct. Confirm installed versions and validation results for all 40 or track approved exceptions before closure.",
+    "q": "Which evidence best confirms remediation?",
+    "choices": [
+      "A post-change check of the affected version",
+      "An email announcing the patch",
+      "A scheduled maintenance window"
+    ],
+    "why": "Distribution and scheduling show intent. Verification establishes the actual state.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/",
+    "video": "P9xakfmX70c",
+    "vtitle": "Vulnerability Remediation",
+    "duration": "8:45",
+    "units": [
+      [
+        "Deployment",
+        "Sending a patch begins the correction. Track delivery, installation and pending restarts separately. A device can receive a package without running the new version yet.",
+        "A management service sends a patch to 40 devices.",
+        "A rollout dashboard records package delivery to a workstation.",
+        "Package",
+        "Send"
+      ],
+      [
+        "Verification",
+        "Check the actual installed version and confirm that the affected component is running the corrected release. Keep the result as evidence. Ticket closure should reflect the observed outcome.",
+        "A follow-up check confirms the expected version is running.",
+        "An analyst validates the fixed component after restart.",
+        "BadgeCheck",
+        "Confirm"
+      ],
+      [
+        "Outstanding work",
+        "Track offline devices and failed installs separately. Assign an owner, follow-up date and temporary safeguards where needed. An approved exception still needs a plan for review.",
+        "Two offline devices are assigned a later remediation date.",
+        "An unresolved restart is placed on an owner’s follow-up list.",
+        "ListChecks",
+        "Follow up"
+      ]
+    ],
+    "cs": [
+      "Out of 40 devices, two are offline and three others await restart. How many are ready for verification?",
+      "35",
+      "38",
+      "40"
+    ]
+  },
+  {
+    "title": "Monitoring and alerts",
+    "obj": "4.4",
+    "goal": "Understand how a SIEM combines events into alerts for analysts.",
+    "lab": "Investigate a quiet dashboard",
+    "case": "The security information and event management system shows no events since 10:00 for one host. Local records continue. What should you verify?",
+    "model": "Check the forwarding agent, connection, timestamps, filters and ingestion status. Record the visibility gap and verify fresh events after recovery.",
+    "q": "What is the main benefit of correlating events in a SIEM?",
+    "choices": [
+      "Recognizing patterns across sources",
+      "Replacing all endpoint agents",
+      "Encrypting database backups"
+    ],
+    "why": "A SIEM brings together logs and relates events across systems.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/",
+    "video": "np2WI_rM-Ok",
+    "vtitle": "Security Monitoring",
+    "duration": "10:27",
+    "units": [
+      [
+        "Collection",
+        "Security information and event management (SIEM) platforms bring together records from many sources. Agents or connectors forward events. Compare local and central timestamps to spot missing data.",
+        "A connector sends workstation events to a central store.",
+        "A log forwarding service delivers fresh records from a server.",
+        "Layers",
+        "Gather"
+      ],
+      [
+        "Correlation",
+        "Link related records by account, device and time. A sign-in followed by an unusual download can be more meaningful than either event alone. Check that identifiers actually refer to the same entity.",
+        "An analyst connects a login and a download by user and time.",
+        "A rule joins endpoint and identity records into a single pattern.",
+        "Network",
+        "Connect"
+      ],
+      [
+        "Alerting",
+        "An alert signals that something warrants review. It might indicate an incident or a normal action. Even missing records can trigger an alert when a source is expected to report regularly.",
+        "The monitoring system notifies staff of a silent sensor.",
+        "A matching rule creates a ticket for an analyst to investigate.",
+        "Bell",
+        "Notify"
+      ]
+    ],
+    "cs": [
+      "Local records continue while the central dashboard is silent. What do you check?",
+      "Forwarding and ingestion health",
+      "Whether all local records must be false",
+      "Whether no events happened anywhere"
+    ]
+  },
+  {
+    "title": "Account lifecycle",
+    "obj": "4.5",
+    "goal": "Review what must change when employees move teams or leave.",
+    "lab": "Audit a role transfer",
+    "case": "An employee moves from finance to support but retains payroll export rights. Another leaves tomorrow. Write an action for each and a verification step.",
+    "model": "Remove old entitlements after owner review and grant only needed support access. Disable the departing account on schedule, revoke sessions and confirm completion.",
+    "q": "What describes the gradual accumulation of unnecessary rights?",
+    "choices": [
+      "Privilege creep",
+      "Federation",
+      "Load balancing"
+    ],
+    "why": "Privilege creep occurs when previous access remains after responsibilities change.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/",
+    "video": "ZoOyyqhptik",
+    "vtitle": "Identity and Access Management",
+    "duration": "12:46",
+    "units": [
+      [
+        "Provisioning",
+        "A new staff member needs an approved account and only the permissions required for their role. Document the owner and starting permissions so later changes can be reviewed.",
+        "A new hire receives an approved starter account.",
+        "An employee receives initial access on their first day.",
+        "UserPlus",
+        "Join"
+      ],
+      [
+        "Role transfer",
+        "When a person changes jobs, remove obsolete rights and approve new ones. Keeping unnecessary permissions over time is called privilege creep. Check group membership and individual grants.",
+        "A move from finance to support triggers a permission review.",
+        "An employee changes teams but still has the old department’s export rights.",
+        "RefreshCw",
+        "Move"
+      ],
+      [
+        "Offboarding",
+        "When employment ends, follow the authorized departure schedule. Disable access, revoke active sessions, recover assets and confirm that dependent services still have legitimate owners.",
+        "A departing worker’s sessions are revoked at exit.",
+        "The company disables an account when its owner leaves.",
+        "UserMinus",
+        "Leave"
+      ]
+    ],
+    "cs": [
+      "What should happen to obsolete payroll privileges after a transfer?",
+      "Review and remove them",
+      "Preserve them permanently",
+      "Copy them to the new team"
+    ]
+  },
+  {
+    "title": "Multifactor authentication",
+    "obj": "4.5",
+    "goal": "Recognize when two checks provide genuinely different authentication factors.",
+    "lab": "Compare two sign-in flows",
+    "case": "Flow A uses a password and a PIN. Flow B uses a password and a registered hardware key. Classify the factors and recommend a flow.",
+    "model": "Password and PIN both use knowledge. Flow B combines knowledge with possession. Prefer an approved phishing-resistant key where supported.",
+    "q": "Which is an inherence factor?",
+    "choices": [
+      "Fingerprint",
+      "Passphrase",
+      "Security token"
+    ],
+    "why": "Inherence is something you are. Knowledge is something you know and possession is something you have.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/",
+    "video": "MpIzA4fNWew",
+    "vtitle": "Multifactor Authentication",
+    "duration": "4:29",
+    "units": [
+      [
+        "Knowledge",
+        "Authentication factors fall into categories. Something you know includes passwords and PINs. Two different secrets are still one factor type. Multifactor authentication combines different types.",
+        "A user types a memorized PIN.",
+        "An employee supplies a secret passphrase.",
+        "BrainCircuit",
+        "Know"
+      ],
+      [
+        "Possession",
+        "Something you have is a registered object or device. A hardware security key can prove possession through a cryptographic operation. Combining it with a password introduces another factor type.",
+        "A registered security key proves the user holds the device.",
+        "A person uses an enrolled physical token to confirm a login.",
+        "KeyRound",
+        "Have"
+      ],
+      [
+        "Inherence",
+        "Something you are is a biometric characteristic such as a fingerprint. A device may compare it locally to unlock a credential. Consider accessibility and approved recovery alternatives.",
+        "The device checks a fingerprint.",
+        "A face match verifies a physical characteristic.",
+        "Fingerprint",
+        "Are"
+      ]
+    ],
+    "cs": [
+      "How many distinct factor types do a password and PIN provide?",
+      "One",
+      "Two",
+      "Three"
+    ]
+  },
+  {
+    "title": "Access models",
+    "obj": "4.5",
+    "goal": "Match job roles and contextual attributes to access decisions.",
+    "lab": "Review an access matrix",
+    "case": "Nurses may view assigned patient records while on shift. Billing staff see payment details only. Identify a role and two conditions that could refine access.",
+    "model": "Nurse and billing are roles. Patient assignment and shift time are contextual attributes. Test both allowed and denied examples.",
+    "q": "Which model bases access on user, resource and environment attributes?",
+    "choices": [
+      "ABAC",
+      "RBAC alone",
+      "Discretionary access alone"
+    ],
+    "why": "Attribute-based access control uses conditions such as time, assignment and device status.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/",
+    "video": "9ANHcZwJfdQ",
+    "vtitle": "Access Controls",
+    "duration": "7:49",
+    "units": [
+      [
+        "Role-based access",
+        "Role-based access control (RBAC) groups permissions around job functions. A billing clerk gets the permissions attached to the billing role. Review membership whenever responsibilities change.",
+        "Access follows membership in the nurse role.",
+        "All payroll clerks receive permissions through a job category.",
+        "Users",
+        "Job role"
+      ],
+      [
+        "Attribute-based access",
+        "Attribute-based access control (ABAC) evaluates properties of the person, resource or environment. A rule can require both an assigned patient and an active shift. Think of conditions that change the outcome.",
+        "A rule checks shift time and patient assignment.",
+        "The decision depends on device health, department and current location.",
+        "ListFilter",
+        "Conditions"
+      ],
+      [
+        "Discretionary access",
+        "Discretionary access control (DAC) lets an authorized owner decide who receives access to their resource. A familiar example is a file owner sharing a document with a colleague.",
+        "A file owner chooses which teammate may edit a document.",
+        "A resource creator grants a named colleague permission at their own discretion.",
+        "UserCheck",
+        "Owner decides"
+      ]
+    ],
+    "cs": [
+      "Which condition adds context beyond a nurse’s job role?",
+      "Whether the shift is active",
+      "The job title alone",
+      "The role name alone"
+    ]
+  },
+  {
+    "title": "Email authentication",
+    "obj": "4.4",
+    "goal": "Interpret SPF, DKIM and DMARC results alongside message content.",
+    "lab": "Review a mail verdict",
+    "case": "A gateway records SPF pass, DKIM pass and DMARC pass. The message still requests unusual payment changes. Decide whether to close and explain why.",
+    "model": "Authentication supports domain legitimacy. It cannot guarantee honest intent. Verify the request independently and review for a compromised or lookalike sender.",
+    "q": "Which mechanism evaluates alignment with the visible From domain and publishes handling policy?",
+    "choices": [
+      "DMARC",
+      "TLS",
+      "IMAP"
+    ],
+    "why": "DMARC checks aligned SPF or DKIM results against the visible sender domain.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/email-security-sy0-701/",
+    "video": "v6ht9efsnRI",
+    "vtitle": "Email Security",
+    "duration": "7:05",
+    "units": [
+      [
+        "SPF",
+        "Sender Policy Framework checks whether the sending server is authorized for the envelope sender domain. This is the technical return address used in mail delivery. It can differ from the From name a person sees.",
+        "A receiver checks the sending server against the envelope domain’s permitted hosts.",
+        "A mail gateway tests whether a sending IP is authorized by the envelope domain.",
+        "Server",
+        "Sending host"
+      ],
+      [
+        "DKIM",
+        "DomainKeys Identified Mail uses a signature to verify selected message fields and body content against a signing domain. A valid signature cannot guarantee that the sender’s request is honest.",
+        "The gateway verifies a domain signature over selected message content.",
+        "The receiver checks a signed message using the signing domain’s public key.",
+        "FileSignature",
+        "Signature"
+      ],
+      [
+        "DMARC",
+        "DMARC compares the visible From domain with a passing SPF or DKIM identity and publishes a handling policy for failures. One aligned pass can suffice. A payment request still needs independent checks.",
+        "The gateway evaluates domain alignment and a published rejection policy.",
+        "A receiver checks whether a passing mail identity aligns with the visible From address.",
+        "MailCheck",
+        "Alignment"
+      ]
+    ],
+    "cs": [
+      "All mail authentication checks pass. What still requires verification?",
+      "The legitimacy of the payment request",
+      "Whether a passing result exists",
+      "Whether an email was checked at all"
+    ]
+  },
+  {
+    "title": "Safe automation",
+    "obj": "4.6",
+    "goal": "Choose which repetitive checks to automate and where humans should approve actions.",
+    "lab": "Design an alert workflow",
+    "case": "A team wants to disable every account with an unusual login. Outline a lower-risk workflow with enrichment, review and rollback.",
+    "model": "Collect asset and account context, check duplicate alerts and queue evidence for an analyst. Require authorization before disruption, log decisions and plan restoration.",
+    "q": "Which step is usually safest to automate first?",
+    "choices": [
+      "Adding read-only asset context",
+      "Disabling every flagged account",
+      "Deleting all flagged documents"
+    ],
+    "why": "Read-only enrichment can save time without changing production access.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/",
+    "video": "R9ojg881dLs",
+    "vtitle": "Scripting and Automation",
+    "duration": "8:20",
+    "units": [
+      [
+        "Enrichment",
+        "Automation can add context without changing access. For a sign-in alert, look up the asset owner and recent approved maintenance. Record the source and time of each lookup.",
+        "A workflow attaches the asset owner to a ticket.",
+        "A read-only lookup adds device history to an alert.",
+        "Search",
+        "Gather context"
+      ],
+      [
+        "Approval gate",
+        "Consequential changes need authority and safeguards. When a recommendation could interrupt work, route the evidence to an authorized reviewer. Make it clear who can approve or decline.",
+        "A human reviewer must authorize a disruptive action.",
+        "An automated workflow pauses for an incident lead’s decision.",
+        "UserCheck",
+        "Authorize"
+      ],
+      [
+        "Recovery path",
+        "Plan how to undo an incorrect automated change. Keep an audit trail, preserve the previous state and verify that normal access returns. Test the recovery route before broad use.",
+        "A workflow can restore prior permissions after an error.",
+        "Responders use a tested reversal plan to undo an incorrect restriction.",
+        "RotateCcw",
+        "Undo"
+      ]
+    ],
+    "cs": [
+      "What protects against disruption if automation makes a wrong decision?",
+      "A tested reversal process",
+      "Deleting the action history",
+      "Skipping approval for future alerts"
+    ]
+  },
+  {
+    "title": "Governance documents",
+    "obj": "5.1",
+    "goal": "Tell a policy, a mandatory technical standard and a procedure apart.",
+    "lab": "Sort a policy pack",
+    "case": "Classify these extracts. Protect sensitive data. Use approved encryption for stored records. Open the approved settings panel and verify encryption status.",
+    "model": "The first describes policy intent, the second sets a mandatory standard and the third describes a procedural step.",
+    "q": "Which document provides repeatable instructions to perform a task?",
+    "choices": [
+      "Procedure",
+      "Policy",
+      "Risk appetite statement"
+    ],
+    "why": "A procedure describes how people carry out a specific task.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/",
+    "video": "5kY9kvzeWjA",
+    "vtitle": "Security Policies",
+    "duration": "11:02",
+    "units": [
+      [
+        "Policy",
+        "A policy sets management’s intent. It explains the outcome an organization expects, who it applies to and who is accountable. Think of a broad requirement to protect sensitive information.",
+        "Leadership mandates that staff protect private information.",
+        "A governance document sets the organization’s overall direction for acceptable use.",
+        "Flag",
+        "Intent"
+      ],
+      [
+        "Standard",
+        "A standard translates intent into a mandatory, measurable rule. A team can compare an actual setting with that requirement. Distinguish mandatory rules from suggestions in a guideline.",
+        "All managed laptops must use approved disk encryption.",
+        "An organization specifies a mandatory minimum for log retention.",
+        "Ruler",
+        "Rule"
+      ],
+      [
+        "Procedure",
+        "A procedure describes the sequence for completing a task. It should tell an operator where to start, what to check and what evidence to record so others can repeat it.",
+        "A technician follows ordered steps to verify a device setting.",
+        "A checklist walks an administrator through a recurring account review.",
+        "ListOrdered",
+        "Steps"
+      ]
+    ],
+    "cs": [
+      "Which statement is a mandatory standard?",
+      "Every managed laptop must use approved disk encryption",
+      "Protect information responsibly",
+      "Open the settings panel and select the device"
+    ]
+  },
+  {
+    "title": "Measuring risk",
+    "obj": "5.2",
+    "goal": "Estimate annual loss and communicate uncertainty in a risk register.",
+    "lab": "Calculate expected loss",
+    "case": "An outage costs $4,000 per event and is expected once every two years. Estimate annual loss, identify an owner and state a limitation.",
+    "model": "Estimated annual loss is $2,000. Assign a service owner and record uncertainty around frequency, indirect costs and future changes.",
+    "q": "Which calculation estimates annual loss expectancy?",
+    "choices": [
+      "Loss per event × annual frequency",
+      "Asset value + incident count",
+      "Recovery time × number of users"
+    ],
+    "why": "ALE multiplies single loss expectancy by the annualized rate of occurrence.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/",
+    "video": "Ykx7t54y-oo",
+    "vtitle": "Risk Analysis",
+    "duration": "9:13",
+    "units": [
+      [
+        "Single loss expectancy",
+        "Single loss expectancy (SLE) estimates the cost of one event. Include relevant downtime and recovery costs. If an asset worth $10,000 loses 20% of its value, that event costs an estimated $2,000.",
+        "One outage costs an estimated $4,000.",
+        "The team estimates $700 in damage from a single incident.",
+        "Banknote",
+        "Cost per event"
+      ],
+      [
+        "Annualized rate of occurrence",
+        "Annualized rate of occurrence (ARO) estimates how often the event happens each year. Once every two years becomes 0.5 events per year. Estimates depend on evidence and can change.",
+        "An outage is expected twice per year.",
+        "A failure every four years translates to 0.25 events annually.",
+        "CalendarDays",
+        "Events per year"
+      ],
+      [
+        "Annual loss expectancy",
+        "Multiply loss per event by yearly frequency to estimate annual loss expectancy (ALE). A $2,000 loss occurring three times per year yields $6,000 per year. This is an average for planning, not a guaranteed bill.",
+        "A model combines cost and frequency to estimate yearly losses.",
+        "The risk register shows an expected annual cost of $1,500.",
+        "Calculator",
+        "Annual estimate"
+      ]
+    ],
+    "cs": [
+      "What is the expected annual loss for a $4,000 incident every two years?",
+      "$2,000",
+      "$8,000",
+      "$4,000"
+    ]
+  },
+  {
+    "title": "Vendor risk",
+    "obj": "5.3",
+    "goal": "Assess a supplier before giving it access to sensitive information.",
+    "lab": "Write a vendor checklist",
+    "case": "A payroll vendor requests employee records. Draft questions about data access, incident notification, independent assurance and contract exit.",
+    "model": "Ask about least privilege, breach notification deadlines, recent assurance reports and verified return or deletion of data at termination.",
+    "q": "What is an example of vendor due diligence?",
+    "choices": [
+      "Reviewing relevant independent assurance before contracting",
+      "Accepting a marketing claim",
+      "Giving permanent access by default"
+    ],
+    "why": "Due diligence checks evidence of safeguards before accepting supplier risk.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/",
+    "video": "13KNjPexnEI",
+    "vtitle": "Third-party Risk Assessment",
+    "duration": "11:36",
+    "units": [
+      [
+        "Due diligence",
+        "Before signing with a supplier, examine evidence of its safeguards. Ask whether an independent review covers the service, location and period you will rely on. A marketing claim is weak assurance.",
+        "A buyer reviews an independent report before choosing a supplier.",
+        "The security team assesses a prospective vendor’s controls before contracting.",
+        "Search",
+        "Before signing"
+      ],
+      [
+        "Contract requirements",
+        "Put obligations in writing. Define what information may be used, deadlines for incident notification and evidence required at contract end. Clearly assign responsibilities to both parties.",
+        "A signed agreement sets a 24-hour notification deadline.",
+        "A binding clause requires verified deletion after termination.",
+        "FileSignature",
+        "Agree terms"
+      ],
+      [
+        "Ongoing monitoring",
+        "Risk can change after the purchase. Periodically check supplier performance, assurance reports and use of customer access. Follow up on missed commitments and record changes.",
+        "The owner reviews a current supplier’s access every quarter.",
+        "A team tracks compliance with service targets throughout the relationship.",
+        "Activity",
+        "Reassess"
+      ]
+    ],
+    "cs": [
+      "Which obligation helps at the end of a vendor contract?",
+      "Verified data return or deletion",
+      "Permanent access to customer records",
+      "No formal closeout process"
+    ]
+  },
+  {
+    "title": "Privacy and compliance",
+    "obj": "5.4",
+    "goal": "Limit collection, use and retention of personal information.",
+    "lab": "Minimize a training dataset",
+    "case": "A course completion report contains staff IDs, addresses, birthdays and completion dates. Managers need completion status by team. Redesign the report.",
+    "model": "Use team totals and status where possible. Remove addresses, birthdays and unnecessary IDs. Set access and retention according to approved requirements.",
+    "q": "What principle limits personal data to what the purpose requires?",
+    "choices": [
+      "Data minimization",
+      "High availability",
+      "Non-repudiation"
+    ],
+    "why": "Collect and retain only the information needed for a defined legitimate purpose.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/",
+    "video": "WGXrbAh0LUI",
+    "vtitle": "Privacy",
+    "duration": "5:21",
+    "units": [
+      [
+        "Minimization",
+        "Collect and keep only information necessary for a defined purpose. If managers need team completion rates, aggregate counts may be sufficient. Fewer sensitive fields mean less exposure.",
+        "A report omits personal phone numbers that serve no purpose.",
+        "An application stops collecting birth dates it does not need.",
+        "ListFilter",
+        "Collect less"
+      ],
+      [
+        "Purpose limitation",
+        "Use data for the authorized reason it was collected. Information gathered for course administration may require separate authorization before reuse in advertising. Ask the privacy owner about a new purpose.",
+        "A training team declines to use enrollment records for marketing.",
+        "The reviewer asks whether a new use fits the original permission.",
+        "Target",
+        "Use as agreed"
+      ],
+      [
+        "Retention",
+        "Set how long each record must be kept according to business and legal requirements. Apply required holds before approved disposal. An expiry rule avoids keeping personal data indefinitely.",
+        "A team follows a schedule for deleting expired records.",
+        "A legal hold suspends the ordinary disposal deadline.",
+        "Timer",
+        "Keep until"
+      ]
+    ],
+    "cs": [
+      "Managers need completion by team. What data is sufficient?",
+      "Team totals and completion counts",
+      "Every employee’s birthday",
+      "All home addresses"
+    ]
+  },
+  {
+    "title": "Audits and evidence",
+    "obj": "5.5",
+    "goal": "Connect a control claim to dated, reviewable evidence.",
+    "lab": "Build an audit evidence list",
+    "case": "Policy requires quarterly access reviews. The owner supplies a blank template and an unsigned list. Identify what is missing and request stronger evidence.",
+    "model": "Request dated review results for each quarter, scope, reviewer approval and proof of follow-up. A template establishes design but cannot show operation.",
+    "q": "What best demonstrates a control operated during a period?",
+    "choices": [
+      "Dated records of completed reviews",
+      "An unused form",
+      "A future project plan"
+    ],
+    "why": "Evidence of performed work should identify the relevant scope, time and outcome.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/",
+    "video": "uo2Yw720mv4",
+    "vtitle": "Audits and Assessments",
+    "duration": "2:49",
+    "units": [
+      [
+        "Control design",
+        "An audit checks claims against evidence. A policy or blank form can show what a control is designed to do. It cannot establish that anyone actually performed the review.",
+        "A template lists the fields a reviewer must complete.",
+        "A policy describes how quarterly reviews should be structured.",
+        "FileText",
+        "Expected"
+      ],
+      [
+        "Operating evidence",
+        "To show the control worked during a specific period, collect dated evidence of actual performance. Check the scope, approval and results for each required time interval.",
+        "Signed reports show each quarterly review occurred.",
+        "A timestamped record confirms the reviewer performed the check in March.",
+        "FileCheck2",
+        "Performed"
+      ],
+      [
+        "Follow-up",
+        "An identified issue needs an owner and due date. Keep evidence of corrective action and independent verification where required. Record overdue work instead of treating a promise as closure.",
+        "An owner documents and verifies removal of excess rights found during audit.",
+        "The reviewer checks whether a previously reported issue was fixed.",
+        "ClipboardCheck",
+        "Resolved"
+      ]
+    ],
+    "cs": [
+      "Which gap remains when the only audit evidence is a blank form?",
+      "Whether anyone performed the review",
+      "Whether the form exists",
+      "Whether a template can be printed"
+    ]
+  },
+  {
+    "title": "Review · Core concepts",
+    "obj": "1.3",
+    "goal": "Explain how a signed document supports integrity and accountability.",
+    "lab": "Resolve a disputed approval",
+    "case": "A manager disputes a signed purchase approval. Identify what to validate before relying on the signature and one remaining uncertainty.",
+    "model": "Check the signature against the original document, certificate trust and key status at signing. Investigate potential misuse or sharing of the signing key.",
+    "q": "Which goal addresses a signer later denying an action?",
+    "choices": [
+      "Non-repudiation",
+      "Availability",
+      "Obfuscation"
+    ],
+    "why": "Valid signatures and protected keys help provide verifiable evidence of origin.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/non-repudiation-sy0-801/",
+    "video": "CYaG_clGRgU",
+    "vtitle": "Non-repudiation",
+    "duration": "10:52",
+    "units": [
+      [
+        "Integrity check",
+        "Consider a disputed electronic approval. Compare a fingerprint to a trusted reference to check if the document changed. A fingerprint by itself says little about who created the document.",
+        "A reviewer compares the signed content with the original digest.",
+        "A team checks whether one amount changed after approval.",
+        "Fingerprint",
+        "Content"
+      ],
+      [
+        "Signer identity",
+        "Verify the signature against a trusted public key and check the certificate binding. Look at validity and status at the relevant time. This ties the event to a signing key.",
+        "A reviewer checks which person a trusted certificate associates with the key.",
+        "An analyst validates the identity named in a signing certificate.",
+        "UserRound",
+        "Identity"
+      ],
+      [
+        "Non-repudiation",
+        "A verifiable signature, protected private key and supporting records can make it harder to deny a transaction. Investigate reports of shared or compromised keys before drawing conclusions about the person.",
+        "Evidence makes it difficult for someone to deny a recorded approval.",
+        "A business needs defensible evidence against a later denial of an action.",
+        "Scale",
+        "Accountability"
+      ]
+    ],
+    "cs": [
+      "What could weaken a claim that the signer personally approved a payment?",
+      "The signing key may have been shared",
+      "The document had a signature",
+      "The signer’s certificate listed a name"
+    ]
+  },
+  {
+    "title": "Review · Threats",
+    "obj": "2.3",
+    "goal": "Distinguish a delivery channel from a vulnerability and an observed result.",
+    "lab": "Write an evidence summary",
+    "case": "A gateway quarantined an unsolicited invoice attachment before delivery. Users report no interaction. Identify the vector, action and evidence gap.",
+    "model": "Email attachment was the vector. The gateway reports quarantine. Check delivery records and related messages before claiming no other recipients were exposed.",
+    "q": "What is the delivery vector in this case?",
+    "choices": [
+      "Email attachment",
+      "Missing software patch",
+      "Data loss"
+    ],
+    "why": "A vector is the route by which a threat reaches a target. Impact is a separate question.",
+    "source": "V8",
+    "link": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/attachment-threat-vectors-sy0-801/",
+    "video": "rUrvTQ7sL0Q",
+    "vtitle": "Attachment Threat Vectors",
+    "duration": "12:02",
+    "units": [
+      [
+        "Vector",
+        "A threat vector is the route a threat uses to reach someone or something. For example, an unsolicited email attachment is a possible route even if a gateway stops it before delivery.",
+        "A suspicious document arrives through an unsolicited email.",
+        "A deceptive text message is the route by which a request reaches a user.",
+        "Mail",
+        "Route"
+      ],
+      [
+        "Weakness",
+        "A vulnerability is a weakness that could be exploited. A missing security update or overly broad file permission may create risk. Its presence alone does not prove an incident occurred.",
+        "A viewer application lacks a required security update.",
+        "A system grants broader file permissions than its policy allows.",
+        "ShieldAlert",
+        "Weak spot"
+      ],
+      [
+        "Observed outcome",
+        "State what the records actually establish. Quarantine is evidence of a gateway action. Check separately for delivery, interaction and any actual loss before announcing impact.",
+        "A gateway confirms the message was quarantined before delivery.",
+        "Mail records confirm that the recipient never received the held file.",
+        "ClipboardCheck",
+        "Result"
+      ]
+    ],
+    "cs": [
+      "A gateway quarantined one attachment. What still needs checking?",
+      "Other recipients and related deliveries",
+      "Whether that event reported quarantine",
+      "Whether an attachment is a possible vector"
+    ]
+  },
+  {
+    "title": "Review · Architecture",
+    "obj": "3.3",
+    "goal": "Combine access controls, encryption and recovery into a single design.",
+    "lab": "Protect a customer export",
+    "case": "A team needs a one-day file exchange with a partner. Document access rules, data protection, expiry and evidence of completion.",
+    "model": "Minimize fields, restrict named recipients, require authenticated encrypted transfer and storage, expire access after one day and review logs for completion.",
+    "q": "Which control most directly limits access after the agreed period?",
+    "choices": [
+      "Automatic access expiry",
+      "An integrity hash",
+      "A larger backup disk"
+    ],
+    "why": "Time-bound authorization removes ongoing access when the business need ends.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/",
+    "video": "leX_Qa7wqB4",
+    "vtitle": "Protecting Data",
+    "duration": "14:28",
+    "units": [
+      [
+        "Data scope",
+        "An external exchange should contain only what the partner needs. Remove extra identifiers or replace them with tokens. Review the actual exported file because hidden fields may travel with it.",
+        "An export contains only the requested order numbers.",
+        "A team removes customer addresses from a partner report.",
+        "ListFilter",
+        "Limit fields"
+      ],
+      [
+        "Transfer protection",
+        "Choose an authenticated encrypted channel. Validate the receiving service and protect stored copies at both ends. A strong connection does not correct an incorrectly chosen recipient.",
+        "A partner receives a report over an approved encrypted connection.",
+        "A company uses secure file transfer to protect data moving between sites.",
+        "LockKeyhole",
+        "Secure transfer"
+      ],
+      [
+        "Access lifetime",
+        "Limit access to named recipients and the agreed time window. Automatic expiry reduces lingering permissions. Review logs afterward and verify any required deletion of downloaded copies.",
+        "A sharing permission automatically ends after one day.",
+        "A temporary reviewer’s access expires at the agreed deadline.",
+        "Clock3",
+        "Expire access"
+      ]
+    ],
+    "cs": [
+      "What should happen to a partner’s one-day permission when the exchange ends?",
+      "Expire it and verify access records",
+      "Keep it open for future convenience",
+      "Grant an unrestricted permanent link"
+    ]
+  },
+  {
+    "title": "Review · Operations",
+    "obj": "4.7",
+    "goal": "Order the response to a confirmed incident and communicate who owns each action.",
+    "lab": "Build a response checklist",
+    "case": "A responder confirms a compromised company mailbox. Outline containment, removal of persistence, recovery and follow-up. Keep actions within the approved plan.",
+    "model": "Authorized responders restrict access and revoke sessions, review unauthorized forwarding and remove it, restore secure access and monitor. Preserve evidence throughout and record lessons.",
+    "q": "What is the immediate goal of containment?",
+    "choices": [
+      "Limit further impact",
+      "Write the final retrospective",
+      "Replace every system"
+    ],
+    "why": "Containment restricts spread and damage while the team investigates and recovers.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/",
+    "video": "X2UiMLxRdhE",
+    "vtitle": "Incident Response",
+    "duration": "9:14",
+    "units": [
+      [
+        "Containment",
+        "Incident response begins with preparation and detection. Once a threat is confirmed, authorized responders act to limit spread. Moving an affected host onto a private virtual local area network (VLAN) can separate it from other devices. Preserve evidence throughout.",
+        "Responders restrict an affected mailbox to limit further harm.",
+        "An infected device is separated from ordinary business traffic.",
+        "Unplug",
+        "Limit spread"
+      ],
+      [
+        "Eradication",
+        "Address the cause and remove remaining unauthorized changes under the response plan. Document what was found and what changed. Merely limiting access may leave the underlying problem intact.",
+        "A responder removes an unauthorized forwarding rule.",
+        "A team eliminates the confirmed cause of a compromise.",
+        "Eraser",
+        "Remove cause"
+      ],
+      [
+        "Recovery",
+        "Restore normal service in a controlled way. Verify that legitimate users can work and watch for recurrence. Afterward, document lessons and assign improvements to the response plan.",
+        "The owner verifies normal email access after restoration.",
+        "Monitoring continues as a cleaned system returns to production.",
+        "RefreshCw",
+        "Restore"
+      ]
+    ],
+    "cs": [
+      "What should follow safe restoration of service?",
+      "Monitor for recurrence and review lessons",
+      "Discard all evidence",
+      "Ignore unresolved scope questions"
+    ]
+  },
+  {
+    "title": "Review · Governance",
+    "obj": "5.6",
+    "goal": "Measure whether awareness training changes reporting behavior and check your exam gaps.",
+    "lab": "Build an exam readiness plan",
+    "case": "Reporting rose from 12 of 60 staff to 30 of 60 after training. Calculate the rates. Record three weak points from this course with next steps. Use the optional exam objectives to find more.",
+    "model": "Rates rose from 20% to 50%, a 30 percentage point increase. Check reporting quality too. For each weak objective schedule a new scenario and a closed-book explanation.",
+    "q": "Which metric measures behavior most directly?",
+    "choices": [
+      "Proportion reporting suspicious messages correctly",
+      "Number of slides shown",
+      "Training budget"
+    ],
+    "why": "Behavioral measures show application. Compare similar groups and check report quality.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/",
+    "video": "W_Npxwk4fbI",
+    "vtitle": "Security Awareness",
+    "duration": "6:45",
+    "units": [
+      [
+        "Participation",
+        "Training attendance measures how many people took part. Use a denominator so two groups of different sizes can be compared. Completion alone cannot establish a change in behavior.",
+        "A report counts how many employees finished a course.",
+        "The team calculates the fraction of assigned staff who attended a session.",
+        "Users",
+        "Attendance"
+      ],
+      [
+        "Knowledge",
+        "A closed-book assessment tests whether someone can recall or apply an idea. Compare performance on similar tasks before and after training. Correct answers in a quiz do not guarantee real-world action.",
+        "A quiz asks learners to recognize a suspicious request.",
+        "A short test measures recall of the reporting procedure.",
+        "BrainCircuit",
+        "Recall"
+      ],
+      [
+        "Behavior",
+        "Measure actions in a suitable simulation or observed workflow. For a reporting exercise, divide valid reports by opportunities. Check for incorrect reports too, so higher volume is interpreted in context.",
+        "A team measures correct reports of simulated phishing emails.",
+        "The analyst compares how often staff actually use the reporting channel.",
+        "Activity",
+        "Real action"
+      ]
+    ],
+    "cs": [
+      "What is the increase from 12 of 60 to 30 of 60 valid reports?",
+      "30 percentage points",
+      "18 percentage points",
+      "50 percentage points"
+    ]
+  },
+  {
+    "title": "Alert triage",
+    "obj": "4.4",
+    "goal": "Practice the first decision a junior SOC analyst makes when an alert arrives.",
+    "lab": "Prioritize a queue",
+    "case": "A routine update completed, an inactive admin account signed in, and a test printer lost connection. Rank the queue and write your first two checks.",
+    "model": "Review the privileged sign-in first. Confirm account status and maintenance activity, then inspect sign-in context. Check business impact before ranking the other two.",
+    "q": "Which factor increases the potential impact of the sign-in?",
+    "choices": [
+      "Administrative privileges",
+      "A familiar font",
+      "A short account name"
+    ],
+    "why": "Privileged accounts can affect many systems. Their use deserves careful verification.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
+    "video": "ZDJ-BLPLWq4",
+    "vtitle": "Monitoring Data",
+    "duration": "7:25",
+    "units": [
+      [
+        "Impact",
+        "Triage means deciding which alerts need attention first. A privileged account may affect many systems. Consider what could be harmed, how many people depend on it and how sensitive the records are.",
+        "An administrator could change settings for an entire company.",
+        "A service interruption could affect all emergency department users.",
+        "Gauge",
+        "Consequence"
+      ],
+      [
+        "Confidence",
+        "Assess how strongly the facts support your interpretation. Independent sources can increase confidence. One unverified report can still require fast review when the potential consequences are serious.",
+        "Two independent records support the same suspicious sign-in.",
+        "A single stale indicator leaves the conclusion uncertain.",
+        "BadgeCheck",
+        "Certainty"
+      ],
+      [
+        "Urgency",
+        "Consider whether harm is ongoing or a decision is time-sensitive. Weigh deadlines alongside impact and confidence. Assign an owner and record why another item can wait.",
+        "An active incident needs immediate review before more users are affected.",
+        "The escalation window closes in ten minutes.",
+        "Timer",
+        "Time pressure"
+      ]
+    ],
+    "cs": [
+      "What would you investigate first in this queue?",
+      "An unexpected sign-in by an inactive administrator",
+      "A completed routine update",
+      "An offline test printer"
+    ]
+  },
+  {
+    "title": "Preserving evidence",
+    "obj": "4.8",
+    "goal": "Record where evidence came from and how it was handled.",
+    "lab": "Create a custody entry",
+    "case": "At 14:00 UTC Jo exports a synthetic alert report as R7. At 14:12 Jo passes it to Kai for review. Draft the chain of custody entry and list missing details.",
+    "model": "Record identifier, source, collection time, collector, both parties, transfer time and reason. Add hash, storage location and acknowledgments. Preserve the original.",
+    "q": "Which record documents who handled evidence over time?",
+    "choices": [
+      "Chain of custody",
+      "Asset depreciation table",
+      "Patch schedule"
+    ],
+    "why": "A custody record traces the collection, handling, transfer and storage of evidence.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/",
+    "video": "UtDWApdO8Zk",
+    "vtitle": "Digital Forensics",
+    "duration": "9:54",
+    "units": [
+      [
+        "Provenance",
+        "Record where evidence came from and how it was collected. Include source, collector, time zone, collection method and a unique reference. This lets another analyst understand what the artifact represents.",
+        "An export record identifies the source service and collector.",
+        "A report describes when and how the original evidence was obtained.",
+        "FileSearch",
+        "Origin"
+      ],
+      [
+        "Integrity verification",
+        "Calculate a fingerprint at collection and compare later copies to that trusted reference. Preserve the original and analyze an approved working copy. A matching digest does not identify the handler.",
+        "An analyst compares a working copy’s digest with its original fingerprint.",
+        "A repeated SHA-256 check supports that an export has not changed.",
+        "Fingerprint",
+        "Unchanged?"
+      ],
+      [
+        "Chain of custody",
+        "Track possession from collection through storage and transfer. For every handoff record who released and received the item, when, why and where it went. Keep acknowledgments with the case.",
+        "A transfer record lists both custodians and the handoff time.",
+        "A log documents every person who held a particular evidence item.",
+        "Users",
+        "Possession"
+      ]
+    ],
+    "cs": [
+      "Jo transfers evidence to Kai. Which details should accompany the handoff?",
+      "Both identities, time, reason and item ID",
+      "Only the file size",
+      "Only Kai’s first name"
+    ]
+  },
+  {
+    "title": "Shift handoff",
+    "obj": "4.7",
+    "goal": "Write an escalation that another analyst can act on without repeating the investigation.",
+    "lab": "Prepare a handoff note",
+    "case": "At 16:40 UTC two users report a payroll lure. One says they clicked. Gateway search is pending. Write a brief handoff with impact, owner and next check.",
+    "model": "State the time, two reports and one reported click. Credential exposure is unknown. Assign the next analyst to check delivery, endpoint and sign-in data and escalate per policy.",
+    "q": "What makes a handoff actionable?",
+    "choices": [
+      "A named owner and concrete next check",
+      "An unsupported verdict",
+      "A raw alert count alone"
+    ],
+    "why": "Specific ownership and a testable next step prevent duplicated or missed work.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/",
+    "video": "CYFe16lCRMk",
+    "vtitle": "Incident Planning",
+    "duration": "6:50",
+    "units": [
+      [
+        "Confirmed facts",
+        "A shift handoff should distinguish observations from conclusions. List times, sources, affected accounts and verified outcomes. A reported click is a fact about a report. Actual activity still needs corroboration.",
+        "The ticket records two user reports received at 16:40 UTC.",
+        "Gateway logs confirm delivery to three mailboxes.",
+        "FileCheck2",
+        "Verified"
+      ],
+      [
+        "Open questions",
+        "Make uncertainties explicit. Write the specific missing evidence and explain how it could change the verdict. This helps the next analyst avoid treating assumptions as facts.",
+        "The analyst states that credential exposure remains unknown.",
+        "The handoff notes that no evidence yet confirms file execution.",
+        "CircleHelp",
+        "Unknown"
+      ],
+      [
+        "Next owner",
+        "Name a responsible role, a concrete check and a deadline or escalation condition. A good handoff tells the next analyst where to begin and what finding requires urgent action.",
+        "The incoming analyst is assigned to check delivery records by 17:00.",
+        "The incident lead will review device logs before the next briefing.",
+        "UserCheck",
+        "Owner"
+      ]
+    ],
+    "cs": [
+      "A user reports a click. What remains uncertain?",
+      "Whether account information was exposed",
+      "Whether a report was made",
+      "Whether someone needs to review the ticket"
+    ]
+  },
+  {
+    "title": "Choosing SOC tools",
+    "obj": "4.4",
+    "goal": "Decide which source can answer each question in an investigation.",
+    "lab": "Correlate three sources",
+    "case": "Mail logs show delivery at 09:00. Web logs show a visit at 09:06. Endpoint data is missing. Write a timeline and explain what remains unproven.",
+    "model": "Delivery and a visit are observed. Confirm user and device correlation. Execution is unknown, so request device telemetry and document the coverage gap.",
+    "q": "Where would you first check whether a process started on a workstation?",
+    "choices": [
+      "Endpoint telemetry",
+      "A mail delivery receipt",
+      "A building access log"
+    ],
+    "why": "Endpoint monitoring can record process creation and device context.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/",
+    "video": "nNiNTviiacU",
+    "vtitle": "Security Tools",
+    "duration": "14:06",
+    "units": [
+      [
+        "Mail gateway",
+        "A mail gateway records message handling, recipients and delivery decisions. It can establish whether a message was accepted, rejected or quarantined. Delivery alone cannot establish that someone opened it.",
+        "An analyst checks whether an invoice email reached a mailbox.",
+        "A team needs the final delivery status for a particular message ID.",
+        "Mail",
+        "Delivery"
+      ],
+      [
+        "Web proxy",
+        "A web proxy records requests passing through it. Compare the destination, device or user, timestamp and response status. A request may be automated, so avoid inferring who clicked from the URL alone.",
+        "A web log records a request to a specific site.",
+        "A reviewer investigates which web destination a workstation contacted.",
+        "Globe",
+        "Web request"
+      ],
+      [
+        "Endpoint sensor",
+        "Endpoint telemetry can record process creation, files and the user context on a particular device. Check whether the sensor was healthy at the relevant time. Missing data leaves a gap.",
+        "A device record shows which application launched a process.",
+        "An analyst checks whether a downloaded program started on a laptop.",
+        "Laptop",
+        "Execution"
+      ]
+    ],
+    "cs": [
+      "Can mail delivery and a web visit alone prove a program ran?",
+      "No, device evidence is needed",
+      "Yes, delivery alone proves execution",
+      "Yes, every web request launches the attachment"
+    ]
+  },
+  {
+    "title": "The analyst interview",
+    "obj": "5.2",
+    "goal": "Explain an investigation in plain language and connect your work to business risk.",
+    "lab": "Rehearse a 90-second walkthrough",
+    "case": "Choose a saved case. Record the situation, your role, evidence, decision, remaining uncertainty and a measurable follow-up. Explain it without relying on acronyms.",
+    "model": "A strong answer identifies a simulated case, explains the reasoning and names the evidence that would change your mind. Avoid claiming real employment or results from a lab.",
+    "q": "What is the risk left after controls have been applied?",
+    "choices": [
+      "Residual risk",
+      "Inherent risk",
+      "Risk appetite"
+    ],
+    "why": "Residual risk remains after safeguards. Inherent risk describes exposure before considering controls.",
+    "source": "V7",
+    "link": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/",
+    "video": "cLhUMoQS1a8",
+    "vtitle": "Risk Management",
+    "duration": "3:30",
+    "units": [
+      [
+        "Inherent risk",
+        "Describe the exposure before considering safeguards. In an interview, explain what could happen and why it matters to the business. Use a simulated case and identify your own role honestly.",
+        "A team estimates the original exposure before considering any protection.",
+        "The analyst models potential loss in the absence of controls.",
+        "Gauge",
+        "Before"
+      ],
+      [
+        "Risk treatment",
+        "Explain the decision you recommended and why it fits the evidence. A team can reduce, avoid, transfer or accept risk. Name a trade-off and how you would measure the result.",
+        "An owner chooses to reduce likelihood by improving access controls.",
+        "A company decides to transfer part of a financial risk through insurance.",
+        "ShieldCheck",
+        "Decision"
+      ],
+      [
+        "Residual risk",
+        "After safeguards, some exposure usually remains. Explain it in plain language and identify who should review it. Finish an interview example with the evidence that would change your recommendation.",
+        "The owner reviews what could still go wrong after safeguards.",
+        "A limited chance of loss remains even after the improvements.",
+        "Activity",
+        "Remaining"
+      ]
+    ],
+    "cs": [
+      "How should you describe a simulated investigation to an interviewer?",
+      "Identify it as a lab and explain your evidence and decision",
+      "Describe it as paid employment",
+      "Claim you stopped a real breach"
+    ]
+  }
+]

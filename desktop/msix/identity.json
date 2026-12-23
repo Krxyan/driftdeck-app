@@ -1,0 +1,7 @@
+{
+  "_help": "Copy these values from Partner Center: Apps and games > Driftdeck > Product management > Product identity. Keep DisplayName equal to the reserved name.",
+  "IdentityName": "PASTE Package/Identity/Name",
+  "Publisher": "PASTE Package/Identity/Publisher (starts with CN=)",
+  "PublisherDisplayName": "PASTE Package/Properties/PublisherDisplayName",
+  "DisplayName": "Driftdeck"
+}

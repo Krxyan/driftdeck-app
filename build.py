@@ -13,7 +13,7 @@ assert all(d['obj'] in codes for d in lessons)
 links=json.loads(text('links.json'))
 questions=[r.split('|') for r in text('mock.txt').strip().splitlines()]
 assert len(lessons)==60 and len(questions)==85 and all(len(q)==7 for q in questions)
-parts=['sprint-core','lab-core','ui','preview','progress','objectives','dashboard','experiments','labs','sprint','study','mock','soc','store','learn','desk','studyLog','tickets','workshop','videos','aplus-windows','advanced','question-review','aplus-board','aplus-visual','aplus-tools','worked','core-exam','service','courses','sim-world','invoice','benefits','operations','sim-engine','sim-backup','sim-store','sim-export','sim-kit','invoice-ui','benefits-ui','operations-ui','sim-ui','studio','analyst','guided','weekly','repair','casefiles','toolkit','shift','guide']
+parts=['sprint-core','lab-core','ui','preview','progress','objectives','dashboard','experiments','labs','sprint','study','mock','soc','store','learn','desk','studyLog','tickets','workshop','videos','aplus-windows','advanced','question-review','aplus-board','aplus-visual','aplus-tools','worked','core-exam','service','aplus-ui','courses','sim-world','invoice','benefits','operations','sim-engine','sim-backup','sim-store','sim-export','sim-kit','invoice-ui','benefits-ui','operations-ui','sim-ui','studio','analyst','guided','weekly','repair','casefiles','toolkit','shift','guide']
 js='const samples='+jsdata(json.loads(text('practice.json')))+',links='+jsdata(links)+',data='+jsdata(lessons)+',icons='+jsdata(json.loads(text('icons.json')))+';\n'
 units=json.loads(text('units.json'))
 assert [sum(u['path']==k for u in units) for k in ['core1','core2','net']]==[5,4,5]
@@ -83,10 +83,6 @@ for row in text('aplus-videos.txt').splitlines():
   path,objective,vid,title,duration=f
   assert len(vid)==11 and all(c.isalnum() or c in '-_' for c in vid) and title and duration.replace(':','').isdigit()
   videos['videos'][path].append({'objective':objective,'video':vid,'title':title,'duration':duration,'questions':[]})
- elif kind=='S':
-  video=videos['videos'][path][-1]
-  assert len(f)==1 and f[0].strip() and 'summary' not in video and not video['questions'],row
-  video['summary']=f[0]
  else:
   assert kind=='Q' and len(f)==6 and all(f) and len(set(f[1:5]))==4 and '<' not in row,row
   videos['videos'][path][-1]['questions'].append(f)
@@ -94,8 +90,22 @@ for path in ('core1','core2'):
  objectives={g[0] for u in units if u['path']==path for g in u['guide']}
  listed={v['objective'] for v in videos['videos'][path]}
  assert listed==objectives,(path,objectives^listed)
- assert all(v.get('summary') and len(v['questions'])>=3 for v in videos['videos'][path])
+ assert all(len(v['questions'])>=3 for v in videos['videos'][path])
  assert len({v['video'] for v in videos['videos'][path]})==len(videos['videos'][path])
+# One reading and at least six questions per video. See docs/APLUS-QUESTION-QUALITY.md for the wider screen.
+topics=json.loads(text('aplus-lessons.json'))
+assert list(topics)==[v['video'] for p in ('core1','core2') for v in videos['videos'][p]]
+for path in ('core1','core2'):
+ for v in videos['videos'][path]:
+  lesson=v['lesson']=topics[v['video']]
+  assert {'title','means','why','how','example','mistake','terms','existing','questions'}<=set(lesson)<={'title','means','why','how','flow','example','mistake','terms','existing','questions'},v['video']
+  assert 2<=len(lesson['how'])<=8 and lesson['terms'] and all(len(t)==2 and all(t) for t in lesson['terms'])
+  assert len(lesson['existing'])==len(v['questions']) and all(len(q['wrong'])==3 and all(q['wrong']) for q in lesson['existing']+lesson['questions'])
+  assert 6<=len(v['questions'])+len(lesson['questions'])<=8,v['video']
+  for q in lesson['questions']:
+   assert len(q['a'])==4 and len({a.strip().casefold() for a in q['a']})==4 and q['q'] and q['why'] and q['q'] not in seen,q['q']
+   assert q['level'] in ('recall','apply','diagnose','reason') and (q['ref'] in lesson)
+   seen.add(q['q'])
 foundations=json.loads(text('foundations.json'))
 for path,domains in foundations.items():
  for domain,chapters in domains.items():
@@ -134,12 +144,18 @@ for c in transfer:
  assert all(isinstance(v,str) and v.strip() for v in [c['title'],c['question'],c['evidence'],*c['options'],*c['feedback']])
 js+='const transferData='+jsdata(transfer)+';\n'
 js+='const workedData='+jsdata(worked)+';\n'
+quiz_lessons=json.loads(text('unit-quiz-lessons.json'))
+assert len(quiz_lessons)==135 and all(v in topics for v in quiz_lessons.values())
+practice_lessons=json.loads(text('practice-lessons.json'))
+assert all(v in topics for v in practice_lessons.values())
+js+='const practiceLessons='+jsdata(practice_lessons)+';\n'
+js+='const unitQuizLessons='+jsdata(quiz_lessons)+';\n'
 js+='const topicVideoData='+jsdata(videos)+';\n'
 js+='\n'.join(text(x+'.js') for x in parts)+'\nboot();render(false)'
 statuses=json.loads(text('question-review.json'))
 assert all(v.get('review') in ('unreviewed','rewritten','verified') for v in statuses.values())
 js=js.replace('REVIEWDATA',jsdata(statuses)).replace('QUESTIONDATA',jsdata(questions))
-css='\n'.join(text(x+'.css') for x in ['style','slate','design','labs','sprint','new','frame','palette','reader','courses','aplus-visual','studio','guide']).replace('FONTDATA',raw('geist.woff2')).replace('SERIFDATA',raw('newsreader.woff2'))
+css='\n'.join(text(x+'.css') for x in ['style','slate','design','labs','sprint','new','frame','palette','reader','courses','aplus-visual','aplus-ui','studio','guide']).replace('FONTDATA',raw('geist.woff2')).replace('SERIFDATA',raw('newsreader.woff2'))
 assert '</script' not in js.lower() and '</style' not in css.lower()
 labcss=text('sim.css')+'\n'+text('invoice.css')+'\n'+text('benefits.css')+'\n'+text('operations.css')
 assert '</style' not in labcss

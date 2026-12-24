@@ -1,48 +1,12 @@
-// Screen original items for review without modifying editorial status.
-const assert=require('node:assert/strict'),fs=require('node:fs')
-const keys=require('./question-review.json')
-const words=s=>new Set(s.toLowerCase().match(/[a-z0-9]+/g))
-const warnings=[],prompts=new Map(),batch=[]
-const normalize=s=>[...words(s)].join(' ')
-const groups={}
-for(const core of [1,2]){
- const prefix='220-120'+core
- const objectives=new Set(fs.readFileSync(__dirname+'/guides.txt','utf8').trim().split('\n').slice(core===1?0:27,core===1?27:63).map(line=>line.split('|')[0]))
- for(const type of ['practice','reserved']){
-  const file=__dirname+'/'+type+'-core'+core+'.txt'
-  if(type==='reserved'&&!fs.existsSync(file))continue
-  const rows=fs.readFileSync(file,'utf8').trim().split('\n').map(r=>r.split('|'))
-  const counts=Array(core===1?5:4).fill(0)
-  rows.forEach(([obj,q,answer,...rest],i)=>{
-   const id=prefix+'-'+(type==='practice'?'applied':'reserved')+'-'+i
-   const explanation=rest.pop(),opts=[answer,...rest]
-   assert(keys[id]?.review&&objectives.has(obj),id)
-   assert.equal(opts.length,4,id)
-   assert(opts.every(x=>x.trim())&&explanation.trim()&&q.trim(),id)
-   assert.equal(new Set(opts.map(s=>s.trim().toLowerCase())).size,4,id)
-   assert(!prompts.has(q.toLowerCase()),id)
-   prompts.set(q.toLowerCase(),id)
-   const t=words(q)
-   for(const [other,u] of batch){
-    if(Math.min(t.size,u.size)<Math.max(t.size,u.size)*.73)continue
-    let n=0
-    for(const word of u)if(t.has(word))n++
-    if(n/(u.size+t.size-n)>.73)warnings.push(id+' similar to '+other)
-   }
-   batch.push([id,t])
-   counts[parseInt(obj)-1]++
-   if(answer.length>Math.max(...rest.map(s=>s.length)))warnings.push(id+' longest')
-   if(answer.length<Math.min(...rest.map(s=>s.length)))warnings.push(id+' shortest')
-   if(words(explanation).size<10||normalize(answer)===normalize(explanation))warnings.push(id+' brief explanation')
-  })
-  groups[prefix+' '+type]=counts
- }
+// The published quality report matches the questions, and its checks do catch faults.
+const {report,audit}=require('../scripts/aplus-question-quality.cjs'),assert=require('node:assert/strict')
+const q=(id,over={})=>({id,prompt:'Sample prompt '+id,options:['Alpha part','Beta part','Gamma part','Delta part'],why:'A long enough explanation.',wrong:Array(3).fill('A long enough reason.'),level:'apply',type:'',ref:'how',...over})
+const lesson=questions=>({lessons:[{path:'core1',title:'Sample',objective:'1.1',text:'alpha beta',parts:['how'],base:3,questions}],objectives:{core1:['1.1'],core2:[]},status:Object.fromEntries(questions.map(x=>[x.id,{objective:'1.1',review:'unreviewed'}]))})
+const base=[1,2,3,4,5].map(n=>q('s'+n))
+assert.deepEqual(audit(lesson(base)).errors,[])
+for(const [fault,reason] of [[{id:'s1'},/duplicate ID/],[{prompt:'Sample prompt s1'},/same prompt/],[{options:['Alpha','alpha ','Beta','Gamma']},/repeated option/],[{options:['Alpha','Beta','Gamma']},/four options/],
+ [{why:''},/missing explanation/],[{wrong:['A long enough reason.']},/wrong option/],[{level:'hard'},/unknown level/],[{ref:'video'},/missing lesson part/]]){
+ assert(audit(lesson([...base.slice(0,4),{...base[4],...fault}])).errors.some(e=>reason.test(e)),String(reason))
 }
-console.log('Review screen:',groups,warnings.length,'warnings. Use --details for item IDs.')
-if(process.argv.includes('--details'))console.log(warnings.join('\n'))
-// Legacy ID blocks and objective practice add to 300 per core, including the 5 introductory questions per domain.
-for(const [i,expected] of [[1,[39,69,75,33,84]],[2,[84,84,69,63]]]){
- const guides=fs.readFileSync(__dirname+'/guides.txt','utf8').split('\n').slice(i===1?0:27,i===1?27:63)
- const counts=groups['220-120'+i+' practice']
- assert.deepEqual(counts.map((n,j)=>n+5+guides.filter(g=>parseInt(g)===j+1).length),expected)
-}
+assert(audit(lesson(base.slice(0,4))).errors.some(e=>/expected 5 to 8/.test(e)))
+report(true).catch(e=>{console.error(e);process.exitCode=1})

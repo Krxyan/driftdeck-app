@@ -160,25 +160,38 @@ Walkthrough and full directory: [Practice labs guide](Practice-labs.md).
 
 ## 10. CompTIA A+ and CompTIA Network+
 
-![CompTIA A+ overview with sample study progress](screenshots/aplus-dashboard.png)
+![CompTIA A+ Home with one next step](screenshots/aplus-redesign/after-home-used-desktop.webp)
 
-The A+ overview shows one next action, your total units passed across both cores and a progress panel for the selected core. **How progress works** explains the calculation. Each unit has three checkpoints, one verified repair and one passed unit quiz. The 25 steps in Core 1 and 20 in Core 2 are counted separately. The percentage measures completed coursework. Exam domain weights do not change it.
+### CompTIA A+
 
-**Practice** compares first and latest answers across distinct practice and unit quiz questions. A retry replaces only the latest answer. The video counter tracks completed quizzes, including a zero score, and ignores repeat attempts. It does not track viewing time.
+A+ has four places. **Home** shows one next step. **Course** lists every lesson. **Practice** has four choices. **Progress** shows what your answers so far do and do not say. Settings holds backups, question reports and archived activities.
+
+| Exam | Course | Practice |
+| --- | --- | --- |
+| Core 1 · 220-1201 | 62 lessons in 5 units, 27 objectives, 376 lesson questions | 300 practice questions, 50 unit quiz questions, two 90-question exams |
+| Core 2 · 220-1202 | 74 lessons in 4 units, 36 objectives, 450 lesson questions | 300 practice questions, 40 unit quiz questions, two 90-question exams |
+
+- **Lessons.** Each covers one topic: what it is, how it works, an example, a common mistake and the words to know. Watch the Professor Messer video or read. The reading works offline and covers what the questions ask. Nothing loads from YouTube until you press Play. Copies opened straight from disk open the video in your browser.
+- **Questions.** One at a time. Choose, then press **Check answer**. You see why your choice was right or wrong, and why the others do not fit. Four of five finishes a lesson. Try as often as you like. Retries bring back what you missed first.
+- **Unit quiz.** Opens when the lessons in a unit are done. Four of five completes the unit and opens the next one. A retry uses a second set. You can read lessons in locked units at any time.
+- **Practice.** Quick practice, Review mistakes, Weakest topic and Practice exam. None of them changes your lessons.
+- **Progress.** Shows “Not tested” with no answers and “Limited data” under five. Practice percentages are not CompTIA scores.
+- **Archived activities.** The older repair simulations, help desk tickets, matching and labs are under Settings. They still work and keep your saved work, but they are not part of the course.
+- **Earlier progress.** Completed units, checkpoints and video scores from older versions still count.
+- **Backups.** Settings → **Save backup** keeps both cores in one file.
+
+### CompTIA Network+
 
 | Track | Included |
 | --- | --- |
-| A+ Core 1 · 220-1201 | 5 units, 27 topics, 5 simulations, 300 practice questions, 50 final questions |
-| A+ Core 2 · 220-1202 | 4 units, 36 topics, 4 simulations, 300 practice questions, 40 final questions |
 | Network+ · N10-009 | 5 units, 25 topics, 5 simulations, 50 practice questions, 50 final questions |
 
 - **Study guide** outlines each exam domain so you can read ahead without changing unlocks.
-- **Watch and check.** Every official 220-1201 and 220-1202 objective lists its free Professor Messer videos (136 in all) under the lesson checkpoint. **Read** expands a short explanation offline. **Play** opens the video in place, and three or four questions on that video appear when it ends, or straight away with **Questions**. The study guide links to the current unlocked checkpoint in each unit. Look for **Watch and check** under its objectives. Each video keeps its best score. The latest answer to each video question also feeds Retry missed and Practice my weakest domain. Nothing loads from YouTube until you press Play, and copies opened straight from disk open the video in your browser instead.
 - Each unit has three checkpoint sections, an optional matching warm-up and a **simulated repair ticket**. Inspect the ticket, run commands like `ipconfig /all` or `show vlan`, change a setting, retest and **Verify repair**. Commands are teaching shortcuts with simulated output and never touch your real computer.
 - **Guided** mode offers a command to try and explains the first failing setting. **Independent** mode leaves the diagnosis to you.
 - The five-question **unit final** unlocks the next unit at 4 correct. A retry uses a second form.
 - **Mixed quiz** and **Retry missed** for practice that never affects unlocks.
-- Choose **Save both cores** in either A+ core to save one file. Single-core exports and restores remain available. Network+ has a separate backup.
+- Network+ has its own backup.
 
 Details: [A+ and Network+ guide](Workshops.md).
 

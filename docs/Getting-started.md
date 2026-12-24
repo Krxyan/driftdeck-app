@@ -8,9 +8,9 @@ Driftdeck is an offline study app for CompTIA A+, Network+ and Security+, with p
 
 ## Your first session
 
-1. On the certification picker, open **Read the guide**. Choose **CompTIA A+** for computer repair, **CompTIA Network+** for connections or **CompTIA Security+** for investigating alerts. A+ starts at Core 1. You can switch cores from Certifications.
-2. Choose **Start lesson** or **Start unit**. If you have ten minutes, read one section and answer its checkpoint. For an unfamiliar term, search **Words to know** in the guide.
-3. Answer all three checkpoints correctly. Try the guided case in Security+ or the simulated support ticket in A+ and Network+. The matching warm-up is optional. In a ticket, try a suggested command, compare the output to the ticket, change a setting and verify the repair.
+1. On the certification picker, open **Read the guide**. Choose **CompTIA A+** for computer repair, **CompTIA Network+** for connections or **CompTIA Security+** for investigating alerts. A+ starts at Core 1. Switch cores at the top of the screen.
+2. Press the main button on your overview. An A+ lesson takes about 10 minutes. If you have ten minutes, read one section and answer its checkpoint. For an unfamiliar term, search **Words to know** in the guide.
+3. In A+, watch or read, then answer five questions. Four right finishes the lesson. In Security+ and Network+, answer all three checkpoints correctly, then try the guided case or the simulated support ticket. The matching warm-up is optional. In a ticket, try a suggested command, compare the output to the ticket, change a setting and verify the repair.
 4. Take the five-question final. Four correct answers unlock the next lesson or unit. Read the explanations before retrying. Some reports keep both the first and latest results.
 5. Back up once a week and before updating, switching devices or moving files. See [Backups](#backups) below.
 
@@ -18,20 +18,20 @@ Security+ is planned as 60 one-hour lessons, five weekdays a week for 12 weeks. 
 
 ## Checking A+ progress
 
-Switch between Core 1 and Core 2 to see the next step, repairs, checkpoints and units passed. Finish three checkpoints, a repair and a unit quiz to earn all five steps in a unit. Use **Read** beside a video to study offline. Video quizzes count separately. You can skip them without losing course progress.
+Open **Progress**. It shows lessons finished, unit quizzes passed, how your latest answers look in each exam topic, and your practice exams. **Not tested** means no answers yet. **Limited data** means fewer than five. Work from earlier versions still counts.
 
 ## How each part works
 
 | Part | What it is |
 | --- | --- |
-| **Lessons and units** | Security+ lessons have three sections, a guided case and a five-question final quiz. A+ and Network+ units have three checkpoints, a support ticket lab and a five-question unit quiz. 4 out of 5 passes. |
-| **Practice** | Try a domain quiz or a mixed set of 10. Find mistakes in **Practice** in Security+ or **Retry missed** in the other tracks. Practice never changes what is unlocked. **Practice my weakest domain** picks the area that needs the most work. |
-| **A+ videos** | Open a checkpoint from **Study guide**. Look for **Watch and check** under its objectives. Play the video or go straight to the 3 or 4 questions. If **Watch** opens a browser, return to Driftdeck and choose **Questions**. |
+| **Lessons and units** | Security+ lessons have three sections, a guided case and a five-question final quiz. A+ units are short lessons, each with five questions, then a five-question unit quiz. Network+ units have three checkpoints, a support ticket lab and a five-question quiz. 4 out of 5 passes. |
+| **Practice** | Try a domain quiz or a mixed set of 10. Go back over mistakes or work on your weakest topic. Practice never changes what is unlocked. |
+| **A+ videos** | Every A+ lesson has one. Press **Play video**, or read the lesson below it instead. The questions only ask what the reading covers. |
 | **Review (Security+)** | Brings back ideas from earlier lessons so you keep them. |
 | **Investigation lab** | 14 fictional cases at a pretend company. It opens in **Guided** mode, with highlights and three levels of hints. Move to **Standard** when that feels easy, and try **Exam** (25 minutes, no hints) before interviews. |
 | **Practice labs** | 124 hands-on exercises with analyst tools such as Event Viewer, log search and a Linux terminal. Separate from course scores. **Preview** items are still being finished. |
 | **Projects (Security+)** | Portfolio write-ups with fictional details that you can export as a report. |
-| **Notes and search** | Each lesson and unit has a notes box that saves as you type. In Security+, **Ctrl + K** finds lessons, projects and labs. Try “week 1” or an objective code such as “1.1”. |
+| **Notes and search** | Each lesson and unit has a notes box that saves as you type. In A+, find a lesson from the **Course** page. In Security+, **Ctrl + K** finds lessons, projects and labs. Try “week 1” or an objective code such as “1.1”. |
 
 ### Help inside the labs
 
@@ -45,7 +45,7 @@ Every hands-on area explains itself:
 
 Your browser profile and Windows app save separately. There is no automatic sync. Each area needs its own file.
 
-- **Each exam** — Open Settings → **Save backup**. For A+, choose **Save both cores**. Restore this file from either core. Older single-core files still open in the matching core. Keep these plain-text files private. Use Restore in the same exam on the new device.
+- **Each exam** — Open Settings → **Save backup**. The A+ file holds both cores. Older single-core files still open in the matching core. Keep these plain-text files private. Use Restore in the same exam on the new device.
 - **Investigations** — Select **Save and leave** and wait for the case list or course to appear before closing. From Investigation lab, use **Back up investigations** and **Restore investigations**. If storage is unavailable, copy your work before leaving.
 - **Practice labs** — Open **Practice files** → **Download encrypted file**. Opening a private copy keeps it separate from local work. Download an updated encrypted copy before closing the private session.
 
@@ -57,7 +57,7 @@ Use at least 12 characters for a lab passphrase and keep it safe. Lost passphras
 
 - Study a little every weekday. One focused hour beats a long weekend cram.
 - After each section, explain the idea out loud in one sentence without looking. If you can't, read it again.
-- Wrong answers are the most useful part. Read the explanation for every miss, then use **Retry missed**.
+- Wrong answers are the most useful part. Read the explanation for every miss, then use **Review mistakes** or **Retry missed**.
 - Once a week, press **Practice my weakest domain** and spend that session there.
 - Write notes in your own words. Copied notes are easy to forget.
 - Aim for a steady 80% or better in every domain before you book the exam, not 100% in one.

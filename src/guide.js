@@ -8,12 +8,12 @@ const guideTips=[
  'Study a little every weekday. One focused hour beats a long weekend cram.',
  'After each section, explain the idea out loud in one sentence without looking. If you can’t, read it again.',
  'Read the explanation for a missed question. Close it and explain why the other choices were wrong.',
- 'Once a week, press Practice my weakest domain and spend that session there.',
+ 'Once a week, practice your weakest topic and spend that session there.',
  'Write notes in your own words. Copied notes are easy to forget.',
  'Save a backup every Friday and keep the file somewhere safe, such as OneDrive or a USB drive.',
  'Start the Investigation lab in Guided mode. Hints are recorded separately from your score.',
  'Missed a day? Nothing breaks. Open Driftdeck and continue with your next lesson.',
- 'A passing lesson quiz unlocks the next lesson. Check your skills against the exam objectives before booking.',
+ 'Check your skills against the official exam objectives before booking.',
  'Use made-up details only. Never type real passwords, personal information or work logs into the app.'
 ]
 function guideHidden(){if(hiddenHere)return true;try{return localStorage.getItem(guideKey)==='1'}catch{return false}}
@@ -22,7 +22,7 @@ function tipOfDay(){return guideTips[Math.floor(now().getTime()/dayMS)%guideTips
 function guideBanner(fresh){
  if(!fresh||guideHidden())return ''
  return `<aside class="backupNudge guideWelcome" aria-label="Getting started"><span>${I('Compass',18)}<strong>Need a starting point?</strong> Compare the three tracks and see how to finish your first lesson.</span>
- ${B('helpGuide:0','Read the guide','primary')}${B('hideGuide','Hide','noteLink')}</aside>`
+ ${B('helpGuide:0','Read the guide','secondary')}${B('hideGuide','Hide','noteLink')}</aside>`
 }
 function guideTipLine(){return `<p class="guideTip">${I('Lightbulb',16)}<span><strong>Tip</strong> · ${tipOfDay()}</span>${B('helpGuide:2','More tips','noteLink')}</p>`}
 const guideStep=(n,head,body)=>`<li><b>${n}</b><span><strong>${head}</strong>${body}</span></li>`
@@ -31,7 +31,7 @@ function guidePage(t){
  if(t===0){
   const picker=!!main.querySelector('.launchZone')
   const paths=[
-   ['core1','CompTIA A+','Learn how computers work and how to fix them. Start with Core 1 for hardware or Core 2 for operating systems.'],
+   ['core1','CompTIA A+','Learn how computers work and how to fix them. New to IT? Start with Core 1.'],
    ['net','CompTIA Network+','Learn how devices connect and how to trace a broken connection.'],
    ['security','CompTIA Security+','Learn to protect systems and investigate alerts. Start here for a security operations center (SOC) role.']
   ]
@@ -43,24 +43,24 @@ function guidePage(t){
    <p>${picker?'Select a track to open its overview. You can switch later without losing your place.':'Use Certifications to switch tracks. Each one saves progress separately.'}</p>
    <div class="guidePaths">${routes}</div>
    <h3>Your first session</h3><ol class="guideSteps">
-   ${guideStep(1,'Start small.',' Choose Start lesson for Security+ or Start unit for A+ and Network+. Aim for one checkpoint if you only have a few minutes.')}
-   ${guideStep(2,'Read and answer.',' Explain the idea in your own words. Answer each of the three checkpoints correctly to move on. Read the feedback and try again if needed.')}
-   ${guideStep(3,'Apply it.',' Complete the guided case in Security+ or the repair simulation in A+ and Network+. Use only fictional details.')}
+   ${guideStep(1,'Start small.',' Choose Start on your overview. An A+ lesson takes about 10 minutes. In Security+ and Network+, aim for one checkpoint if you are short of time.')}
+   ${guideStep(2,'Read and answer.',' Explain the idea in your own words, then answer the questions. Read the feedback and try again if needed.')}
+   ${guideStep(3,'Apply it.',' Complete the guided case in Security+ or the repair simulation in Network+. A+ has no simulations to finish. Use only fictional details.')}
    ${guideStep(4,'Take the quiz.',' Get 4 of 5 correct to unlock the next lesson or unit. You can retry. Some reports keep both your first and latest scores.')}
-   ${guideStep(5,'Back up weekly.',' Open Settings → Save backup, or Save both cores for A+. On a small Security+ screen, open Navigation first. Keep the file somewhere safe. The two labs have separate backups under How it works.')}
+   ${guideStep(5,'Back up weekly.',' Open Settings → Save backup, which covers both A+ cores. On a small Security+ screen, open Navigation first. Keep the file somewhere safe. The two labs have separate backups under How it works.')}
    </ol><p>Security+ has 60 one-hour lessons, or 12 weeks at five lessons a week. A+ has nine units across two cores. Network+ has five. Missing a day never locks you out.</p>
    <div class="courseActions">${B('helpGuide:1','How each part works '+I('ArrowRight',16),'secondary')}</div>`
  }
  if(t===1)return `<div class="guideParts">
- ${guidePart('BookOpen','Lessons and units','<p><strong>Security+:</strong> each lesson has three sections, a guided case and a five-question final quiz. <strong>A+ and Network+:</strong> each unit has three checkpoints, a hands-on support ticket lab and a five-question unit quiz. In both, 4 out of 5 passes and unlocks the next one.</p>')}
- ${guidePart('Target','Practice','<p>Try a mixed set of 10 or choose a domain. Revisit mistakes under Practice in Security+ or Retry missed in A+ and Network+. Practice never changes what is unlocked, so use it freely. Practice my weakest domain picks the area that needs the most work.</p>')}
- ${guidePart('MonitorPlay','A+ videos','<p>Open an A+ unit and look for <strong>Watch and check</strong> under an objective. Play loads a Professor Messer video from YouTube and opens 3 or 4 questions at the end. If you see Watch, return from the browser and choose Questions. Choose Read for a short offline explanation, then Questions to practice. Video quizzes are optional. The percentage on each core counts three checkpoints, a repair and the unit quiz for every unit.</p>')}
+ ${guidePart('BookOpen','Lessons and units','<p><strong>Security+:</strong> each lesson has three sections, a guided case and a five-question final quiz. <strong>A+:</strong> each lesson is a short video or reading, then five questions. Finish the lessons in a unit to open its five-question quiz. <strong>Network+:</strong> each unit has three checkpoints, a support ticket lab and a five-question quiz. In all three, 4 out of 5 passes.</p>')}
+ ${guidePart('Target','Practice','<p>Try a mixed set of 10, go back over mistakes, or work on your weakest topic. Practice never changes what is unlocked, so use it freely. A+ and Security+ also have timed practice exams.</p>')}
+ ${guidePart('MonitorPlay','A+ videos','<p>Each A+ lesson gives you a choice. Play video loads a Professor Messer video from YouTube, or read the lesson below it, which works offline. The reading covers what the questions ask, so the video is optional.</p>')}
  ${guidePart('Layers','Review (Security+)','<p>Brings back ideas from earlier lessons so you don’t forget them. Try to answer without your notes. The sidebar shows a number when items are due.</p>')}
  ${guidePart('Radar','Investigation lab','<p>14 fictional cases in a pretend company. You read alerts and logs, collect evidence and decide what happened, like a junior SOC analyst. It opens in <strong>Guided</strong> mode, which highlights where to look and offers three levels of hints. Move to Standard when Guided feels easy, and try Exam (25 minutes, no hints) before interviews. Inside a case, the <strong>Guide</strong> button in the top bar explains every part of the screen.</p>')}
  ${guidePart('FlaskConical','Practice labs','<p>124 extra hands-on exercises with analyst tools such as Windows Event Viewer, log search, packet analysis and a Linux terminal. They are separate from your course scores. Items marked <em>Preview</em> are still being finished. Each lab has a <strong>How this lab works</strong> section under its goal.</p>')}
  ${guidePart('FolderClosed','Projects (Security+)','<p>Portfolio write-ups such as a phishing report or an incident handoff. Use fictional details, then export the report to show employers what you can do. <strong>How this works</strong> next to the title explains each part of a project page.</p>')}
- ${guidePart('NotebookPen','Notes and search','<p>Every lesson and unit has a notes box that saves as you type. On an A+ overview use Search A+ for lessons, readings, videos and labs. Use Question reports for the private notes saved through This looks wrong. In Security+, press Ctrl + K to search lessons, projects and labs.</p>')}
- ${guidePart('HardDrive','Backups','<p>Progress stays in this browser profile or desktop app. The two do not sync. Back up each area before moving or updating.</p><ul><li><strong>Each exam:</strong> Settings → Save backup. For A+, choose Save both cores. Restore this file from either core or open a single-core file in its matching core. These files are plain text. Use Restore in the same exam.</li><li><strong>Investigations:</strong> Investigation lab → Back up investigations. Use Restore investigations to load the file.</li><li><strong>Practice labs:</strong> Practice labs → Practice files → Download encrypted file. Open private copy starts a separate session in memory. Save another encrypted file before closing.</li></ul><p>Keep your lab passphrases safe. Use at least 12 characters. Lost passphrases cannot be recovered. Optional videos and external links use the internet.</p>')}
+ ${guidePart('NotebookPen','Notes and search','<p>Every lesson and unit has a notes box that saves as you type. In A+, find a lesson from the Course page. This looks wrong saves a private note about a question, listed under Settings. In Security+, press Ctrl + K to search lessons, projects and labs.</p>')}
+ ${guidePart('HardDrive','Backups','<p>Progress stays in this browser profile or desktop app. The two do not sync. Back up each area before moving or updating.</p><ul><li><strong>Each exam:</strong> Settings → Save backup. The A+ file holds both cores. These files are plain text. Use Restore in the same exam.</li><li><strong>Investigations:</strong> Investigation lab → Back up investigations. Use Restore investigations to load the file.</li><li><strong>Practice labs:</strong> Practice labs → Practice files → Download encrypted file. Open private copy starts a separate session in memory. Save another encrypted file before closing.</li></ul><p>Keep your lab passphrases safe. Use at least 12 characters. Lost passphrases cannot be recovered. Optional videos and external links use the internet.</p>')}
  </div><div class="courseActions">${B('signal',I('Radar',16)+'Open the Investigation lab','secondary')}${labLink()}</div>`
  if(t===2)return `<h3>Studying</h3><ul class="guideList">${guideTips.slice(0,5).concat(guideTips[8]).map(x=>'<li>'+x+'</li>').join('')}</ul>
  <h3>Using the app</h3><ul class="guideList"><li>${guideTips[5]}</li><li>${guideTips[7]}</li><li>Settings includes larger text, higher contrast and reduced motion. Security+ also offers focus mode.</li><li>Press <kbd>?</kbd> on a course page outside text fields and dialogs to open this guide. In Security+, <kbd>Ctrl</kbd> + <kbd>K</kbd> searches and <kbd>Alt</kbd> + <kbd>L</kbd> opens your next lesson. <kbd>F11</kbd> toggles full screen.</li></ul>
@@ -206,7 +206,7 @@ function practiceHelp(lab){
  <dt>Guided cases</dt><dd>One exercise for each Security+ lesson (G01 to G60), in lesson order.</dd>
  <dt>Weekly labs</dt><dd>Longer end-of-week labs (W01 to W12).</dd>
  <dt>Portfolio and Quick projects</dt><dd>Exercises that end with a report you can export for your portfolio.</dd>
- <dt>CompTIA A+ and Network+</dt><dd>Repair and network troubleshooting simulations.</dd>
+ <dt>CompTIA Network+</dt><dd>Network troubleshooting simulations. The older A+ simulations are archived but still work.</dd>
  <dt>SOC review</dt><dd>Follow-up exercises for the Investigation lab cases.</dd>
  <dt>Review</dt><dd>Missed checks return immediately. Completed labs return after seven days. Preview activities are excluded.</dd></dl>
  <h3>Where to start</h3><ol><li>Open <b>Analyst tools → A2 SPL-style search</b>.</li><li>Read the goal under the title.</li><li>Keep <b>Guided</b> on so the Case file shows hints.</li><li>Do the task, then press <b>Check result</b> at the bottom.</li><li>Next, try <b>B3 Linux terminal</b>, then a Guided case that matches your current lesson.</li></ol>

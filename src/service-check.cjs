@@ -16,7 +16,7 @@ const desk=require('./service.json')
    const run=a=>press('[data-desk="'+a+'"]')
    const open=i=>press('.deskMenu [data-index="'+i+'"]')
    for(const path of ['core1','core2']){
-    const start=async()=>{await act('pick:core1');if(path==='core2')await act('pick:core2');await act('desk')}
+    const start=async()=>{await act('pick:core1');if(path==='core2')await act('pick:core2');await act('prefs');await act('archive');await act('desk')}
     const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem('driftdeck.training.'+k+'.1')),path)
     await start()
     const cases=path==='core1'?desk.slice(0,10):desk.slice(10)

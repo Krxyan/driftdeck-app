@@ -19,8 +19,10 @@ const coreExam=(()=>{
   if(!vec(x.ids,limit,id=>num(id))||new Set(x.ids).size!==limit||!num(x.pos,limit-1)||
      !vec(x.flags,limit,v=>typeof v==='boolean')||!vec(x.answers,limit,v=>v===null||num(v,3))||
      !vec(x.order,limit,row=>vec(row,4,j=>num(j,3))&&new Set(row).size===4)||
-     !num(x.until,Date.now()+duration)||typeof x.submitted!=='boolean'||
+     !num(x.until,8640000000000000)||typeof x.submitted!=='boolean'||
      counts(weights).some((n,i)=>x.ids.filter(id=>groups[i].includes(id)).length!==n))throw Error('Invalid exam')
+  // A clock that ran fast must not lock the record. No exam lasts longer than its limit.
+  if(!x.submitted)x.until=Math.min(x.until,Date.now()+duration)
  }
  const left=x=>Math.max(0,Math.min(5400,Math.ceil((x.until-Date.now())/1000)))
  const done=x=>x.submitted||!left(x)
@@ -29,56 +31,62 @@ const coreExam=(()=>{
  const answered=x=>x.answers.filter(v=>v!==null).length
  const flagged=x=>x.flags.filter(Boolean).length
  const btn=(key,text,cls='secondary',label='',attr='')=>B('course-exam'+key,text,cls,label,attr)
- function entry(x){
-  if(x&&!done(x))return ''
-  const label=!x?'Timed practice exam':done(x)?'Review exam results':'Resume exam · '+answered(x)+' of '+limit+' answered'
-  return '<div class="apExamEntry">'+btn('Open',label,'noteLink')+(x&&done(x)?' · '+pct(x.answers.filter(a=>a===0).length,limit):'')+'</div>'
- }
  function intro(code,replace){
-  show('Timed practice exam','<p>90 questions in 90 minutes, weighted by exam domain. The first two forms use different questions. Later forms repeat. The clock keeps running if you leave or close the app. Choose Resume exam on the Certifications screen or at the top of this core’s overview.</p><p>You can change answers and flag questions before submitting. Blank answers count as incorrect. Results are a practice percentage and do not change lesson scores or unlocks.</p>'+
-   (replace?'<p>Starting again saves this score in history. Review the explanations first. The two sets alternate, so later attempts repeat questions.</p>':'')+
-   '<div class="courseActions">'+B('close','Cancel','secondary')+btn('Start','Start exam','primary')+'</div>',code)
+  show('Practice exam','<p>90 questions in 90 minutes, shared across the topics like the real exam. It works best after most of the course.</p><ul class="apPoints"><li>The clock keeps running if you leave or close the app. Home shows a button to return.</li><li>You can change answers and flag questions until you finish. Blank answers count as wrong.</li><li>The result is a practice percentage. It never changes your lessons.</li></ul>'+
+   (replace?'<p>Your last score stays in your history. There are two sets of questions, and they take turns.</p>':'')+
+   '<div class="courseActions">'+btn('Start','Start exam','primary')+B('close','Not now','secondary')+'</div>',code)
  }
  function confirm(x,code){
-  show('Submit this exam?',`<p>${limit-answered(x)} unanswered · ${flagged(x)} flagged for review</p><p>Unanswered questions count as incorrect. You cannot edit your answers after submission.</p><div class="courseActions">${B('close','Keep working','secondary')}${btn('Finish','Submit exam','primary')}</div><p role="alert" id="apSubmitError"></p>`,code)
+  show('Finish this exam?',`<p>${limit-answered(x)} unanswered · ${flagged(x)} flagged for review</p><p>Unanswered questions count as wrong. You cannot change answers after you finish.</p><div class="courseActions">${B('close','Keep working',answered(x)<limit?'primary':'secondary')}${btn('Finish','Finish exam',answered(x)<limit?'secondary':'primary')}</div><p role="alert" id="apSubmitError"></p>`,code)
  }
  function list(x,code){
   const grid=x.ids.map((_,i)=>{
    const status=(x.answers[i]===null?'Unanswered':'Answered')+(x.flags[i]?', flagged':'')
    return btn('Jump:'+i,(i+1)+(x.flags[i]?' F':''),x.answers[i]===null?'examBlank':'examMarked','Question '+(i+1)+', '+status,i===x.pos?'aria-current="step"':'')
   }).join('')
-  show('Question list',`<p>${limit-answered(x)} unanswered (outline) · ${flagged(x)} flagged (F)</p><div class="examMap">${grid}</div><div class="courseActions">${B('close','Back to question','secondary')}${btn('Submit','Submit…')}</div>`,code)
+  show('Question list',`<p>${limit-answered(x)} unanswered · ${flagged(x)} flagged</p><p>Filled boxes are answered. F marks a flag.</p><div class="examMap">${grid}</div><div class="courseActions">${B('close','Back to question','primary')}${btn('Submit','Finish exam…')}</div>`,code)
  }
  function page(x,item){
   const i=x.pos,q=item(x.ids[i])
   return `<div class="examLine"><strong>Question ${i+1} of ${limit}</strong>
    <span role="timer" aria-label="Time remaining" id="apClock">${time(left(x))}</span>
-   ${btn('List','Question list','noteLink')}</div>
-   <article class="courseArticle"><h1 tabindex="-1" class="questionTitle">${escapeText(q[0])}</h1>
-   <div class="courseChoices">${x.order[i].map((a,j)=>btn('Pick:'+j,'<span class="letter">'+String.fromCharCode(65+j)+'</span><span>'+escapeText(q[a+1])+(x.answers[i]===a?' · Selected':'')+'</span>','answer','','aria-pressed="'+(x.answers[i]===a)+'"')).join('')}</div>
+   <span class="examTools">${btn('List','Question list','noteLink')}${btn('Submit','Finish exam…','noteLink')}</span></div>
+   <article><h1 tabindex="-1" class="questionTitle">${escapeText(q[0])}</h1>
+   <div class="courseChoices">${x.order[i].map((a,j)=>btn('Pick:'+j,'<span class="letter">'+String.fromCharCode(65+j)+'</span><span>'+escapeText(q[a+1])+'</span>'+(x.answers[i]===a?'<strong>'+I('Check',16)+'Selected</strong>':''),'answer','','aria-pressed="'+(x.answers[i]===a)+'"')).join('')}</div>
    <div class="courseActions">${btn('Jump:'+(i-1),'Previous','secondary','',i?'':'disabled')}
    ${i+1<limit?btn('Jump:'+(i+1),'Next question','primary'):btn('List','Review questions','primary')}
-   ${btn('Flag',x.flags[i]?'Flagged':'Flag for review','noteLink','','aria-pressed="'+x.flags[i]+'"')}
-   ${btn('Submit','Submit…','noteLink')}</div>${apTools.report(q)}</article>`
+   ${btn('Flag',x.flags[i]?'Flagged':'Flag for review','noteLink','','aria-pressed="'+x.flags[i]+'"')}</div>${apTools.report(q)}</article>`
  }
- function results(x,code,units,owner,item){
+ function results(x,code,units,owner,item,practise){
   const score=x.answers.filter(a=>a===0).length
+  const rates=units.map((u,i)=>{
+   const mine=x.ids.map((_,n)=>n).filter(n=>owner(x.ids[n])===i)
+   return mine.filter(n=>x.answers[n]===0).length/mine.length
+  })
+  // Several topics can share the lowest score. Then start with the largest one.
+  const low=Math.min(...rates),lowest=units.map((_,i)=>i).filter(i=>rates[i]===low)
+  const size=i=>x.ids.filter(id=>owner(id)===i).length
+  const weak=lowest.slice().sort((a,b)=>size(b)-size(a))[0]
+  // Wrong answers come before blanks and correct ones.
+  const wrong=n=>x.answers[n]!==null&&x.answers[n]!==0
   const groups=units.map((u,i)=>{
    const numbers=x.ids.map((_,n)=>n).filter(n=>owner(x.ids[n])===i)
    const right=numbers.filter(n=>x.answers[n]===0).length
    return `<details class="unitReview"><summary>${escapeText(u.name)} · ${right}/${numbers.length} · ${pct(right,numbers.length)}</summary>
-    ${numbers.map(n=>{
+    ${[...numbers.filter(wrong),...numbers.filter(n=>!wrong(n))].map(n=>{
      const q=item(x.ids[n]),a=x.answers[n]
      return `<section class="examAnswer"><h3>${n+1}. ${a===null?'Unanswered':a===0?'Correct':'Incorrect'}${x.flags[n]?' · Flagged':''}</h3>
        <p>${escapeText(q[0])}</p>${a!==null&&a!==0?'<p>Your answer · '+escapeText(q[a+1])+'</p>':''}
        <p><strong>Correct · ${escapeText(q[1])}</strong></p><p>${escapeText(q.at(-1))}</p>
-       ${btn('Read:'+n,'Review lesson','noteLink','Review lesson for question '+(n+1))}${apTools.report(q)}</section>`
+       ${btn('Read:'+n,'Read the lesson','noteLink','Read the lesson for question '+(n+1))}${apTools.report(q)}</section>`
     }).join('')}</details>`
   }).join('')
-  return `<article class="courseArticle"><p class="courseMeta">${code} · ${x.submitted?'Submitted':'Time expired'}</p>
+  return `<article><p class="courseMeta">${code} · ${x.submitted?'Submitted':'Time expired'}</p>
    <h1 tabindex="-1">${pct(score,limit)} · ${score} of ${limit} correct</h1>
-   <p>Practice percentage only. CompTIA uses a separate scaled score. ${limit-answered(x)} unanswered.</p>
-   <h2>Review by domain</h2>${groups}<div class="courseActions">${btn('Again','New exam')}</div></article>`
+   <p>This is a practice percentage. CompTIA uses a different scale. ${limit-answered(x)} unanswered.</p>
+   ${low<1?'<p>'+(lowest.length>1?lowest.length+' topics share the lowest score, '+Math.round(low*100)+'%. '+escapeText(units[weak].name)+' has the most questions, so start there.':'Lowest score in this exam: '+escapeText(units[weak].name)+', '+Math.round(low*100)+'%.')+'</p>':''}
+   <div class="courseActions">${low<1?practise(weak,escapeText(units[weak].name)):''}${btn('Again','New exam')}</div>
+   <h2>Review by topic</h2>${groups}</article>`
  }
- return {validate,create,entry,left,time,done,intro,confirm,list,page,results}
+ return {validate,create,left,time,done,intro,confirm,list,page,results}
 })()

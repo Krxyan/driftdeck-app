@@ -24,7 +24,12 @@ function exportTrack(track,record){
  download('Driftdeck-'+(track==='security'?'backup':track)+'.json',JSON.stringify(record))
  remindLater(track,7)
  if(!modal.open)render(false)
- toast('Download requested. Check that the JSON file was saved.')
+ inform('Download requested. Check that the JSON file was saved.')
+}
+// A toast would sit behind an open dialog. Use its message line when it has one.
+function inform(text){
+ const line=modal.open&&$('#courseMessage')
+ if(line){line.textContent=text;line.scrollIntoView({block:'nearest'})}else toast(text)
 }
 function announceStudy(text){
  const el=$('#studyStatus')

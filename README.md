@@ -15,7 +15,7 @@ Everything runs from one HTML file and stays on your device.
 | Area | What you get |
 | --- | --- |
 | **CompTIA Security+ (SY0-801)** | 60 lessons over 12 weeks, 12 weekly labs, 180 flashcards, targeted practice, a 90-item practice exam, an objective map and seven guided SOC projects |
-| **CompTIA A+ (220-1201 / 220-1202)** | 9 units, 18 help desk cases, 136 offline video summaries, 300 practice questions and two reserved exam forms per core. See the [A+ readiness report](docs/aplus-release-readiness.md) |
+| **CompTIA A+ (220-1201 / 220-1202)** | 136 short lessons in 9 units, each with a free video or an offline reading and at least six questions, plus quick practice, mistake review and two timed practice exams per core. See the [A+ readiness report](docs/aplus-release-readiness.md) |
 | **CompTIA Network+ (N10-009)** | 5 units with study guides, network troubleshooting labs, practice questions and two final forms per unit |
 | **Investigation lab** | 14 fictional incidents at "Linden Transit" with evidence, tools, consequences, four difficulty modes and scored reports |
 | **Practice labs** | 124 exercises, including Windows Event Viewer, SPL and KQL-style search, a Linux terminal, packet analysis and a timed 25-minute SOC shift |

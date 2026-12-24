@@ -1,14 +1,15 @@
 // Short worked examples are ungraded. Opening them never changes a saved attempt.
 const workedSteps=(()=>{
  const e=escapeText
- function foundations(path,domain,only){
+ // inline: one closed chapter, for the end of a lesson.
+ function foundations(path,domain,only,inline=false){
   const chapters=foundationData[path]?.[domain]
   if(!chapters)return ''
   const cards=chapters.map((c,i)=>{
    if(only!==undefined&&only!==i)return ''
    const stages=['Try it','Check your understanding','Apply it']
-   return `<details class="apWorked apBasic" data-path="${path}" data-domain="${domain}" data-chapter="${i}"${only!==undefined?' open':''}>
-    <summary>${i+1}. ${e(c.title)}</summary>
+   return `<details class="apWorked apBasic" data-path="${path}" data-domain="${domain}" data-chapter="${i}"${only!==undefined&&!inline?' open':''}>
+    <summary>${inline?'':i+1+'. '}${e(c.title)}</summary>
     <p>${e(c.intro)}</p><p>${e(c.why)}</p>
     <h4>How it works</h4><p>${e(c.how)}</p>
     <ol>${c.visual.map(label=>'<li>'+e(label)+'</li>').join('')}</ol>
@@ -18,6 +19,7 @@ const workedSteps=(()=>{
     <h4>Recap</h4><p>${e(c.recap)}</p>
    </details>`
   }).join('')
+  if(inline)return cards
   if(only!==undefined)return '<p>Ungraded practice · Try each case before reading the feedback.</p>'+cards
   return `<details class="apBasics"><summary>Start with the basics · ${chapters.length} short lessons</summary>
    <p>Allow about 3–8 minutes per lesson. Try each case before reading the feedback. These exercises are ungraded.</p>${cards}</details>`
@@ -28,9 +30,15 @@ const workedSteps=(()=>{
     <div class="courseActions">${['10.8.3.0','10.8.3.1','10.8.3.255','10.8.4.1'].map(ip=>`<button type="button" class="secondary" aria-pressed="false" data-ip="${ip}">${ip}</button>`).join('')}</div>
     <p role="status">The first three numbers identify this network.</p></fieldset>`
  }
- function question(q){
+ // Exercises from former lesson checkpoints have no card of their own to look up.
+ const loose=new Map()
+ function exercise(q){
+  loose.set(q.reviewId,q)
+  return question(q,q.reviewId)
+ }
+ function question(q,id=''){
   const options=shuffle(q.slice(1,-1))
-  return `<details class="apExercise"><summary>${e(q[0])}</summary>
+  return `<details class="apExercise"${typeof id==='string'&&id?' data-loose="'+e(id)+'"':''}><summary>${e(q[0])}</summary>
     <div class="courseChoices">${options.map(option=>`<button type="button" class="answer" aria-pressed="false">${e(option)}</button>`).join('')}</div>
     <p role="status"></p>${apTools.report(q)}</details>`
  }
@@ -88,11 +96,12 @@ const workedSteps=(()=>{
    }[btn.dataset.ip]
    return
   }
+  const reply=q=>{status.textContent=(btn.textContent===q[1]?'Correct. ':'Incorrect. ')+'You chose “'+btn.textContent+'”. '+q.at(-1)}
+  if(block.dataset.loose)return reply(loose.get(block.dataset.loose))
   const card=btn.closest('.apWorked')
   const {path,domain,chapter,topic}=card.dataset
   const group=domain?foundationData[path][domain][chapter]:workedData[path][topic]
-  const q=group.questions[Array.from(card.querySelectorAll('.apExercise')).indexOf(block)]
-  status.textContent=(btn.textContent===q[1]?'Correct. ':'Incorrect. ')+'You chose “'+btn.textContent+'”. '+q.at(-1)
+  reply(group.questions[Array.from(card.querySelectorAll('.apExercise')).indexOf(block)])
  })
- return {render,foundations}
+ return {render,foundations,exercise}
 })()

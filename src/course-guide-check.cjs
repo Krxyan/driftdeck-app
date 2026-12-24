@@ -21,17 +21,19 @@ const path=require('node:path')
    await p.setViewportSize({width:track==='core2'?1440:390,height:844})
    await tap('pick:'+ (track==='core2'?'core1':track))
    if(track==='core2')await tap('pick:core2')
+   if(track!=='net'){await tap('prefs');await tap('archive');await tap('oldLab:0')}
+   else{
    await tap('guide')
    await p.locator('dialog .objectiveRow > summary').first().click()
    assert.equal(await p.locator('[data-act^="course-readUnit:"]').count(),1)
    await tap('readUnit:0')
    assert.equal(await p.locator('dialog[open]').count(),0)
-   if(track!=='net')assert.ok(await p.locator('.tvCard').count())
    for(let i=0;i<3;i++){
     await tap('check:'+i)
     await p.locator('#unitCheck .primary').click()
    }
    await tap('skipMatch')
+   }
    await tap('ticket:0')
    await p.locator('.benchHelp summary').click()
    if(track==='net')assert.match(await p.innerText('.benchHelp'),/11000000/)
@@ -58,10 +60,11 @@ const path=require('node:path')
    assert.equal(await p.locator('#benchInput').count(),0)
    await tap('ticket:1')
    assert.equal(await p.locator('.benchHelp').count(),0)
+   if(track!=='net'){await tap('archive');await tap('nav:overview')}
    await tap('pick:choose')
   }
   assert.deepEqual(errors,[])
   assert.deepEqual(external,[])
-  console.log('Both A+ cores and Network+ passed guide navigation, guided console, repair feedback, restart confirmation and independent mode')
+  console.log('Both A+ cores and Network+ passed guided console, repair feedback, restart confirmation and independent mode')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

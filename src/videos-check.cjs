@@ -1,7 +1,7 @@
 // A+ objective videos: every official objective has a video, nothing loads before Play,
 // a narrow frame policy, in-app playback in the desktop host, link-out for copies opened
 // from disk, an offline state,
-// end detection limited to the YouTube origin, and follow-up questions with a saved best score.
+// and end detection limited to the YouTube origin, which leads to the lesson questions.
 const {chromium}=require('playwright')
 const path=require('node:path')
 const fs=require('node:fs')
@@ -18,7 +18,7 @@ const file=path.resolve(__dirname,'..','index.html')
    await page.route('**/*',r=>r.request().isNavigationRequest()&&r.request().frame()===page.mainFrame()?r.fulfill({path:file,contentType:'text/html'}):r.abort())
    await page.goto(url)
    await page.locator('[data-act="course-pick:core1"]').first().evaluate(e=>e.click())
-   await page.locator('[data-act="course-unit:0"]').first().evaluate(e=>e.click())
+   await page.locator('.apNext .primary').click()
    return {page,requests,errors}
   }
   const web=await open('https://driftdeck.example/')
@@ -27,7 +27,7 @@ const file=path.resolve(__dirname,'..','index.html')
    const missing=[]
    for(const u of courseUnits.filter(u=>u.path!=='net'))for(const g of u.guide)
     if(!Object.values(topicVideos.topics).some(v=>v.path===u.path&&v.objective===g[0]))missing.push(u.path+' '+g[0])
-   return {missing,questions:Object.values(topicVideos.topics).every(v=>v.questions.length>=3)}
+   return {missing,questions:Object.values(topicVideos.topics).every(v=>v.questions.length>=5)}
   })
   assert.deepEqual(coverage.missing,[])
   assert.ok(coverage.questions)
@@ -47,24 +47,19 @@ const file=path.resolve(__dirname,'..','index.html')
    window.dispatchEvent(new MessageEvent('message',{origin:o,source:f.contentWindow,data:JSON.stringify({event:'onStateChange',info:0})}))
   },origin)
   await ended('https://evil.example')
-  assert.equal(await web.page.locator('.tvCard iframe').count(),1,'Other origins cannot end the video')
+  assert.doesNotMatch(await web.page.innerText('.tvNote'),/ready/,'Other origins cannot end the video')
+  assert.notEqual(await web.page.evaluate(()=>document.activeElement.dataset.act),'course-ask:zODZ0i-Iark')
   await ended('https://www.youtube-nocookie.com')
-  assert.match(await web.page.locator('.tvCard .courseMeta').innerText(),/Question 1 of 3/)
-  await web.page.locator('.tvCard [data-tv="pick"]').first().click()
-  assert.equal(await web.page.locator('.tvCard [data-tv="pick"]:disabled').count(),4)
-  for(let i=0;i<2;i++){await web.page.click('[data-tv="next"]');await web.page.locator('.tvCard [data-tv="pick"]').first().click()}
-  await web.page.click('[data-tv="next"]')
-  assert.match(await web.page.locator('.tvHeading').innerText(),/of 3 correct/)
-  const saved=await web.page.evaluate(()=>JSON.parse(localStorage.getItem('driftdeck.training.core1.1')))
-  assert.ok(Number.isSafeInteger(saved.videoBest['zODZ0i-Iark']))
+  assert.match(await web.page.innerText('.tvNote'),/questions are ready/)
+  assert(await web.page.evaluate(()=>document.activeElement.dataset.act==='course-ask:zODZ0i-Iark'),'The end of the video leads to the questions')
+  await web.page.keyboard.press('Enter')
+  assert.match(await web.page.innerText('.apCount'),/Question 1 of 5/)
   assert.equal(await web.page.evaluate(()=>localStorage.getItem('driftdeck.videochecks.1')),null)
-  await web.page.click('[data-tv="close"]')
-  assert.match(await web.page.locator('.tvCard .tvMeta').innerText(),/Best \d\/3/)
   assert.deepEqual(web.errors,[])
   const offline=await open('https://driftdeck.example/')
   await offline.page.context().setOffline(true)
   await offline.page.click('[data-tv="play"]')
-  assert.match(await offline.page.locator('.tvNote').first().innerText(),/needs an internet connection/)
+  assert.match(await offline.page.locator('.tvNote').first().innerText(),/You are offline/)
   assert.equal(await offline.page.locator('.tvCard iframe').count(),0)
   // The desktop app is served at daywatch.invalid and plays videos in place, like the web build.
   const desktop=await open('https://daywatch.invalid/')
@@ -77,8 +72,8 @@ const file=path.resolve(__dirname,'..','index.html')
   const disk=await open('file://'+file)
   assert.equal(await disk.page.locator('[data-tv="play"]').count(),0)
   assert.equal(await disk.page.locator('.tvCard a[href="https://www.youtube.com/watch?v=zODZ0i-Iark"]').count(),1)
-  await disk.page.click('[data-tv="skip"]')
-  assert.match(await disk.page.locator('.tvCard .courseMeta').innerText(),/Question 1 of 3/)
+  await disk.page.click('.apFinish .primary')
+  assert.match(await disk.page.innerText('.apCount'),/Question 1 of 5/)
   assert.deepEqual(disk.requests.filter(u=>!u.startsWith('file:')),[])
   // The desktop host lets its frame load only the listed embeds and their media hosts.
   const allow=fs.readFileSync(path.resolve(__dirname,'..','desktop','allow.txt'),'utf8').split('\n')

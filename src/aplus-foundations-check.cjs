@@ -1,55 +1,54 @@
-const assert=require('node:assert/strict'),{chromium}=require('playwright')
+// The beginner readings moved from the study guide to the end of the matching lesson.
+const {open,run}=require('../scripts/aplus-fixture.cjs'),assert=require('node:assert/strict')
 const data=require('./foundations.json')
-;(async()=>{
- const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
- try{
-  for(const [path,width] of [['core1',1440],['core2',390]]){
-   const p=await b.newPage({viewport:{width,height:900},offline:true,reducedMotion:'reduce'})
-   const errors=[]
-   p.on('pageerror',err=>errors.push(err.message))
-   p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
-   await p.goto(require('url').pathToFileURL('index.html').href)
-   const act=a=>p.locator('[data-act="course-'+a+'"]:visible').first().press('Enter')
-   await act('pick:core1')
-   if(path==='core2')await act('pick:core2')
-   await act('guide')
-   const guide=p.locator('dialog[open] .apBasic')
-   const chapters=Object.values(data[path]).flat()
-   assert.equal(await guide.count(),chapters.length)
-   for(const [i,chapter] of chapters.entries()){
-    const box=guide.nth(i)
-    for(const parent of ['objectiveRow','apBasics']){
-     const group=box.locator('xpath=ancestor::details[contains(@class,"'+parent+'")]')
-     if(!await group.evaluate(el=>el.open))await group.locator('> summary').press('Enter')
-    }
-    await box.locator('> summary').press('Enter')
-    assert.equal(await box.locator('.apExercise [data-report]').count(),3)
-    await box.evaluate((el,questions)=>{
-     for(const [j,q] of questions.entries()){
-      const task=el.querySelectorAll('.apExercise')[j]
-      task.open=true
-      const status=task.querySelector('[role=status]')
-      if(status.textContent)throw Error('Premature feedback')
-      for(const k of [3,1]){
-       const button=[...task.querySelectorAll('.answer')].find(b=>b.textContent===q[k])
-       button.click()
-       if(status.textContent!==(k===1?'Correct. ':'Incorrect. ')+'You chose “'+q[k]+'”. '+q.at(-1))throw Error(q[0])
-      }
+run(async b=>{
+ for(const [core,width] of [['core1',1440],['core2',390]]){
+  const t=await open(b,{core,width,context:{offline:true}}),{p}=t
+  await t.enter()
+  let total=0,seen=new Set()
+  for(const [domain,chapters] of Object.entries(data[core]))for(const [i,chapter] of chapters.entries()){
+   const box=await t.find('.apBasic[data-domain="'+domain+'"][data-chapter="'+i+'"]')
+   seen.add(await p.locator('.apLesson').getAttribute('data-lesson'));total++
+   // Extras start closed, so the lesson itself stays short.
+   assert.equal(await box.evaluate(el=>el.open),false)
+   const saved=await p.evaluate(()=>JSON.stringify(localStorage))
+   await box.locator('> summary').press('Enter')
+   assert((await box.innerText()).includes(chapter.recap))
+   assert.equal(await box.locator('.apExercise [data-report]').count(),3)
+   await box.evaluate((el,questions)=>{
+    for(const [j,q] of questions.entries()){
+     const task=el.querySelectorAll('.apExercise')[j]
+     task.open=true
+     const status=task.querySelector('[role=status]')
+     if(status.textContent)throw Error('Premature feedback')
+     for(const k of [3,1]){
+      const button=[...task.querySelectorAll('.answer')].find(b=>b.textContent===q[k])
+      button.click()
+      if(status.textContent!==(k===1?'Correct. ':'Incorrect. ')+'You chose “'+q[k]+'”. '+q.at(-1))throw Error(q[0])
      }
-     if(el.scrollWidth>el.clientWidth+1)throw Error('Overflow')
-    },chapter.questions)
-    await box.locator('> summary').press('Enter')
-   }
-   await p.keyboard.press('Escape')
-   await act('find')
-   await p.locator('#apFind').fill(chapters[0].title)
-   await p.locator('#apHits > details > summary').first().press('Enter')
-   await p.locator('#apHits .apBasic:visible .apExercise summary').first().press('Enter')
-   await p.locator('#apHits .apBasic:visible .answer').first().press('Enter')
-   assert.match(await p.locator('#apHits .apExercise [role=status]:visible').first().innerText(),/^(Incor|Cor)rect/)
-   assert.deepEqual(errors,[])
-   console.log(path,chapters.length,'beginner readings, keyboard search, feedback and retry passed')
-   await p.close()
+    }
+    if(el.scrollWidth>el.clientWidth+1)throw Error('Overflow')
+   },chapter.questions)
+   assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),saved,'Extras never change progress')
   }
- }finally{await b.close()}
-})().catch(e=>{console.error(e);process.exitCode=1})
+  assert.equal(total,Object.values(data[core]).flat().length)
+  // Former checkpoint readings answer the same way, by keyboard.
+  let old=0
+  for(const id of await p.evaluate(core=>apCourse.lists[core].map(L=>L.id),core)){
+   await t.lesson(id)
+   for(const box of await p.locator('.apWorked:has([data-loose])').all()){
+    old++
+    await box.locator('> summary').press('Enter')
+    await box.locator('.apExercise > summary').press('Enter')
+    await box.locator('.answer').first().press('Enter')
+    assert.match(await box.locator('[role=status]').innerText(),/^(Inc|C)orrect\. You chose/)
+   }
+  }
+  assert.equal(old,core==='core1'?15:12)
+  // Search finds the lesson that holds a reading.
+  await t.act('nav:course');await p.fill('#apFind',Object.values(data[core])[0][0].title)
+  assert(await p.locator('#apList .apRow').count())
+  await t.close()
+  console.log(core,total,'beginner readings and',old,'former checkpoints inside their lessons, feedback and retry passed')
+ }
+})

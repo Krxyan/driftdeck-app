@@ -1,0 +1,187 @@
+/* CompTIA A+ screens. One readable column, hairlines instead of cards, and
+   ember only for the next action and the learner's place. */
+.apBar{gap:16px}
+.apBar .courseBack{min-height:44px}
+.apNav{display:flex;gap:4px;height:100%}
+.apNav button{height:100%;min-height:44px;padding:0 14px;font-size:.95rem;font-weight:500;color:var(--muted);border-radius:0}
+.apNav button:hover{color:var(--ink)}
+.apNav [aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--sage)}
+.apBar .ddEnd{display:flex;align-items:center;gap:12px}
+.apCores{display:flex;border:1px solid var(--line);border-radius:6px}
+.apCores button{min-height:34px;padding:0 12px;font-size:.875rem;color:var(--muted);border-radius:5px;white-space:nowrap}
+.apCores button:hover{color:var(--ink)}
+.apCores [aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:550}
+.apSettings{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.92rem;color:var(--muted)}
+.apSettings:hover{color:var(--ink)}
+
+.apPage{width:min(90%,44rem);margin-inline:auto;padding:clamp(24px,5dvh,56px) 0 72px;line-height:1.6;min-width:0;overflow-wrap:break-word}
+.apPage h1{font-size:clamp(1.75rem,2.2vw,2rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.apLesson h1,.apHome .apNext h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(1.9rem,2.5vw,2.25rem)}
+.apPage h2{font-size:1.25rem;line-height:1.35;font-weight:600;margin:32px 0 8px}
+.apPage h3{font-size:1.06rem;line-height:1.4;font-weight:600;margin:24px 0 6px}
+.apPage p,.apPage li,.apPage dd{font-size:1rem;color:#d3d6d9;text-wrap:pretty}
+.apPage p{margin:8px 0 0}
+.contrast .apPage :is(p,li,dd){color:var(--ink)}
+.apPage :is(.apSub,.apKicker,.apHint){color:var(--muted);font-size:.9rem}
+.apPage :is(.primary,.secondary){min-height:44px;padding:10px 20px;font-size:1rem;font-weight:550;white-space:normal;text-align:left;line-height:1.35}
+.apPage .noteLink{min-height:44px;font-size:.95rem;text-align:left;line-height:1.4}
+.apPage .courseActions{margin-top:20px;gap:8px 16px}
+.apPage progress,.apBlock progress{display:block;appearance:none;border:0;border-radius:3px;height:6px;width:100%;margin:12px 0;overflow:hidden;background:var(--line);color:var(--sage)}
+.apPage progress::-webkit-progress-bar{background:var(--line)}
+.apPage progress::-webkit-progress-value{background:var(--sage)}
+.apPage progress::-moz-progress-bar{background:var(--sage)}
+@media(forced-colors:active){.apPage progress{appearance:auto}}
+.apPage summary{cursor:pointer}
+.apPage :is(summary,button,input,a):focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:4px}
+
+/* Home */
+.apNext h1{margin-top:4px}
+.apNext .primary{margin-top:24px;min-width:min(12rem,100%);justify-content:center;text-align:center;min-height:50px}
+.apBlock{border-top:1px solid var(--hair);margin-top:36px;padding-top:20px}
+.apBlock h2{margin-top:0}
+.apPage .apLine{display:flex;align-items:center;justify-content:space-between;gap:0 16px;flex-wrap:wrap;margin:0}
+
+/* Course */
+.apSearch{display:block;margin:20px 0;font-size:.9rem;color:var(--muted)}
+.apSearch input{display:block;width:100%;min-height:46px;margin-top:6px;padding:10px 14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--deep);border:1px solid #6b7077}
+.apUnit{border-top:1px solid var(--line)}
+.apUnit:last-child{border-bottom:1px solid var(--line)}
+.apUnit>summary{display:flex;align-items:center;gap:12px;padding:14px 0;min-height:56px;list-style:none}
+.apUnit>summary::-webkit-details-marker{display:none}
+.apUnit>summary:before{content:"";width:7px;height:7px;flex:none;margin:0 4px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.apUnit[open]>summary:before{transform:rotate(45deg)}
+.apUnit>summary h2{margin:0;flex:1;font-size:1.1rem}
+.apUnit>summary span{color:var(--muted);font-size:.875rem;white-space:nowrap}
+.apUnit>summary:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.apLessons{list-style:none;margin:0 0 16px;padding:0}
+.apPage .apTopic{color:var(--muted);font-size:.84rem;padding:14px 10px 4px}
+.apPage .apRow{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:46px;padding:9px 10px;border-radius:6px;text-align:left;font-size:1rem;font-weight:450;line-height:1.35;color:var(--ink)}
+.apRow:hover{background:var(--pale)}
+.apRow .apNum{color:var(--muted);font-size:.875rem;display:grid;place-items:center}
+.apRow .apNum svg{color:#8db89b}
+.apState{color:var(--muted);font-size:.85rem;font-weight:400;white-space:nowrap}
+.apName small{display:block;color:var(--muted);font-size:.85rem;font-weight:400;margin-top:2px}
+.apRow.here{background:var(--pale);box-shadow:inset 3px 0 0 var(--sage)}
+.apRow.here .apState{color:var(--sage);font-weight:550}
+
+/* Lesson */
+.apOutline{border:1px solid var(--hair);border-radius:6px;margin-bottom:28px;padding:0 14px}
+.apOutline>summary{min-height:44px;display:flex;align-items:center;font-size:.9rem;color:var(--muted)}
+.apOutline>summary:after{content:"Show all lessons";margin-left:auto;padding-left:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.apOutline[open]>summary:after{content:"Hide lessons"}
+.apLesson article p,.apLesson article li,.apLesson article dd{font-size:clamp(1.03rem,1.15vw,1.125rem);line-height:1.65}
+.apPage article .apSub{font-size:.9rem}
+.apPoints{margin:8px 0 0;padding-left:1.25rem}
+.apPoints li{margin-top:8px}
+.apTerms{margin:4px 0 0}
+.apTerms div{padding:8px 0;border-top:1px solid var(--hair)}
+.apTerms div:first-child{border:0}
+.apTerms dt{font-weight:600}
+.apTerms dd{margin:2px 0 0}
+.apLesson .lessonFigure{margin:12px 0 16px;padding:14px 16px}
+.apLesson .lessonFigure ol{flex-wrap:wrap;margin:0}
+.apLesson .lessonFigure figcaption{margin-bottom:8px}
+.apLesson .lessonFigure li{font-size:.94rem;flex:0 1 auto}
+.apExtra{margin-top:36px;border-top:1px solid var(--hair)}
+.apExtra h2{font-size:1.06rem;margin-top:20px}
+.apExtra>details{border-bottom:1px solid var(--hair)}
+.apExtra>details>summary{min-height:48px;display:flex;align-items:center;font-size:1rem;color:var(--ink)}
+.apFinish{margin-top:32px;padding:22px 24px;background:var(--panel);border-radius:8px}
+.apFinish h2{margin-top:0}
+.apLesson .tvCard{margin:20px 0 0;padding:14px 16px;border:1px solid var(--hair);border-radius:8px;background:var(--deep)}
+.tvName small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.tvName small a{color:inherit}
+.apLesson .tvCard .tvNote{font-size:.875rem;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+
+/* Questions */
+.apPage .apWhere{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap;margin:0 0 20px;color:var(--muted);font-size:.9rem}
+.apWhere .courseBack{min-height:44px;font-size:.92rem}
+.apPage .apCount{font-weight:550;color:var(--ink)}
+.apAsk h1{font-size:clamp(1.25rem,1.6vw,1.45rem);line-height:1.45;letter-spacing:-.01em;margin-top:22px;text-wrap:pretty}
+.apOptions{display:grid;gap:10px;margin-top:20px;border:0;padding:0}
+.apOption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:13px 16px;min-height:50px;border:1px solid var(--line);border-radius:6px;cursor:pointer;line-height:1.5;font-size:1rem}
+.apOption input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--sage);flex:none}
+.apOption:hover:not(:has(:disabled)){border-color:var(--muted)}
+.apOption:has(:checked:not(:disabled)){border-color:var(--sage);background:var(--pale)}
+.apOption:has(:focus-visible){outline:2px solid var(--sage);outline-offset:2px}
+.apOption:has(:disabled){cursor:default;color:var(--muted)}
+.apOption strong{grid-column:2;display:flex;align-items:center;gap:6px;font-size:.875rem;font-weight:600}
+.apPage .apOption.isRight{border-color:#8db89b;color:var(--ink)}
+.apOption.isRight strong{color:#8db89b}
+.apPage .apOption.isWrong{border-color:#d9768c;color:var(--ink)}
+.apOption.isWrong strong{color:#e892a5}
+.apAsk form>.primary{margin-top:20px}
+.apPage #apNeed:not(:empty){margin-top:14px;color:#f0a9b7;font-size:.95rem}
+.apFeedback{margin-top:24px;padding:18px 20px;background:var(--panel);border-radius:8px;scroll-margin-block:calc(var(--bar) + 8px) 16px}
+.apFeedback h2{margin:0;outline-offset:4px}
+.apFeedback.isRight h2{color:#8db89b}
+.apFeedback.isWrong h2{color:#e892a5}
+.apFeedback details{margin-top:12px}
+.apFeedback summary{min-height:36px;display:flex;align-items:center;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+.apFeedback ul{margin:4px 0 0;padding-left:1.2rem}
+.apFeedback li{margin-top:8px}
+.apFeedback li strong{font-weight:600;color:var(--ink)}
+.apPage .apReport{margin-top:20px;font-size:.85rem;color:var(--muted)}
+.apMiss{border-top:1px solid var(--hair);padding:4px 0 12px}
+.apMiss h3{margin-top:14px}
+
+/* Practice, Progress, archive */
+.apChoices{list-style:none;padding:0;margin:20px 0 0;border-bottom:1px solid var(--hair)}
+.apPage .apChoice{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:14px 8px;border-top:1px solid var(--hair);text-align:left;font-size:1.1rem;font-weight:550;line-height:1.35;color:var(--ink);border-radius:0}
+.apPage button.apChoice:hover{background:var(--pale)}
+.apChoice.off{color:var(--muted)}
+.apChoice .apName small{font-size:.92rem;margin-top:3px}
+.apMore{margin-top:24px}
+.apMore summary{min-height:44px;display:flex;align-items:center;color:var(--muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.apMore h2{font-size:1.06rem;margin-top:16px}
+.apChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.apPage .apChips .secondary{font-size:.92rem;padding:8px 14px}
+.apStats{margin:8px 0 0}
+.apStats div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--hair)}
+.apStats div:first-child{border:0}
+.apStats dt{color:var(--muted)}
+.apPage .apStats dd{margin:0;text-align:right;color:var(--ink);font-weight:550}
+.apDomains{width:100%;border-collapse:collapse;margin-top:8px}
+.apDomains :is(th,td){text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--hair);font-size:.95rem;vertical-align:top;background:none}
+.apDomains thead th{color:var(--muted);font-size:.85rem;font-weight:450}
+.apDomains tbody th{font-weight:550}
+.apPage .examHistory{padding-left:1.2rem}
+.apMoreList{display:grid;justify-items:start}
+.apMoreList .noteLink{min-height:44px}
+.inside .danger{color:#f0a9b7;border-color:#d9768c}
+.examTools{display:flex;gap:4px 18px;flex-wrap:wrap}
+.examMap .examMarked{background:#c5c9cd;color:var(--deep)}
+.apExam .answer{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}
+.apExam .answer>span:nth-child(2){flex:1 1 70%}
+.apExam .answer strong{display:flex;align-items:center;gap:6px;font-size:.875rem;font-weight:600;color:var(--ink)}
+.apExam .answer[aria-pressed=true]{background:var(--soft);border-color:var(--muted)}
+.apExam .answer:hover:not([aria-pressed=true]){background:var(--pale)}
+.apRow.off{cursor:default}.apPage .apRow.off:hover{background:none}.apRow.off .apName{color:var(--muted)}
+.apExam h1.questionTitle{font-size:clamp(1.25rem,1.6vw,1.45rem);line-height:1.45;margin-top:16px}
+
+@media(max-width:860px){
+ .apBar{height:auto;min-height:var(--bar);flex-wrap:wrap;gap:0 8px;padding-top:4px}
+ .apBar .courseBack{order:1}
+ .apBar .ddEnd{order:2;margin-left:auto}
+ .apNav{order:3;flex:1 0 100%;height:auto;flex-wrap:wrap;border-top:1px solid var(--hair)}
+ .apNav button{flex:1 1 auto;height:48px;padding:0 4px;text-align:center;justify-content:center}
+ .apNav button,.apCores button,.apBar .courseBack{max-width:100%}
+}
+@media(max-width:560px){
+ .apPage{padding-top:22px}
+ .apSettings span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .apSettings{min-width:44px;justify-content:center}
+ .apBar .courseBack{font-size:.875rem;gap:4px}
+ .apBar .ddEnd{gap:4px}
+ .apNext .primary,.apFinish .primary,.apAsk .primary{width:100%;justify-content:center;text-align:center}
+ .apFinish,.apFeedback{padding:18px 16px}
+ .apPage .apRow{gap:8px;padding-inline:6px}
+ .apOutline>summary:after{content:"Show"}.apOutline[open]>summary:after{content:"Hide"}
+ .apUnit>summary{gap:0 8px;flex-wrap:wrap}.apUnit>summary h2{flex:1 1 8rem;min-width:0}
+ .apUnit>summary span{white-space:normal;text-align:right;max-width:6rem}
+ .apDomains thead th:nth-child(2),.apDomains td:nth-child(2){display:none}
+ .tvRow .tvButton,.tvRow .primary,.tvRow .secondary{width:100%;justify-content:center}
+}
+@media print{.apBar,.apFinish{display:none}}
+.apStats+button{margin-top:16px}
+.apSub+.apLine{margin-top:20px}

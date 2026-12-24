@@ -5,7 +5,10 @@
 .guideTip>svg{color:var(--sage);flex:none}
 .guideTip span{flex:1 1 20rem}
 .guideTip strong{color:var(--ink);font-weight:500}
-.guideTabs{margin:.3rem 0 1.1rem}
+.guideTabs{display:flex;flex-wrap:wrap;gap:4px;margin:.3rem 0 1.1rem;padding:5px;background:var(--deep);border-radius:8px}
+.guideTabs button{min-height:44px;padding:7px 14px;border-radius:6px;font-size:.91rem;font-weight:500;color:var(--muted)}
+.guideTabs button:hover{color:var(--ink)}
+.guideTabs [aria-pressed=true]{background:var(--soft);color:var(--ink)}
 .guideBody h3{display:flex;align-items:center;gap:8px}
 .guideBody h3 svg{color:var(--sage);flex:none}
 .guideSteps{list-style:none;padding:0;margin:.6rem 0 1rem;display:grid;gap:12px}

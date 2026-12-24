@@ -1,6 +1,6 @@
 // Offline activities keep a separate record so practice cannot change course gates.
 const Studio=(()=>{
- const groupName=x=>/^(A\+|Network\+)/.test(x)?'CompTIA '+x:x
+ const groupName=x=>/^(A\+|Network\+)/.test(x)?'CompTIA '+x+(x.startsWith('A+')?' (archived)':''):x
  const esc=escapeText,catalog=new Map(),prefix='driftdeck.workspaces.v1.'
  const pad=i=>String(i).padStart(2,'0')
  const btn=(action,text,cls='')=>`<button type="button" data-job="${esc(action)}" class="${cls}">${esc(text)}${action.startsWith('follow:')?previewLabel(catalog.get(action.slice(7))):''}</button>`

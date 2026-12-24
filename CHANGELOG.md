@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## Unreleased
 
+**CompTIA A+ redesign.** The A+ section now asks one thing of you at a time.
+
+- Four places: Home, Course, Practice and Progress. Home shows one next step.
+- 136 short lessons, one topic each, replace the 27 checkpoints. Every lesson has a video and an offline reading with an example, a common mistake and plain definitions.
+- 415 more lesson questions, 826 in all, with a reason for every wrong option. All are AI-written and marked unreviewed. See the [quality report](docs/APLUS-QUESTION-QUALITY.md).
+- Questions appear one at a time with a **Check answer** button. Four of five finishes a lesson, with unlimited tries.
+- Repair simulations, help desk tickets, matching and labs moved to Settings → Archived activities. They no longer block a unit. Saved work is kept.
+- Progress from every earlier version still counts. Completed units stay completed.
+- A backup saved by this version opens only in this version or later. Older backups still restore.
+- Fixed a double-click on Next that could skip an exam question, and made erasing progress ask clearly first.
+- The phone and browser Back button moves between A+ screens, and the app reopens on the core you last used.
+- Practice and exam answers link to the lesson that teaches them, and bring you back to where you were.
+- An unfinished set or a wrong computer clock can no longer make a whole core look empty. If a record cannot be read, you can save a copy of it.
+- The fifth answer now finishes a lesson or unit quiz even if you leave before the results page.
+- Added missing facts to about 25 lessons after a [closed-book test](docs/APLUS-CLOSED-BOOK-EVALUATION.md), and published the [release report](docs/APLUS-REDESIGN-RELEASE-REPORT.md).
+
 - Rewrite the README download steps for first-time users, correct outdated question counts and allow personal study use in the license.
 
 - Expand 16 CompTIA A+ readings with 19 searchable, ungraded cases and feedback for each choice. See the [learner trial follow-up](docs/aplus-offline-transfer.md).

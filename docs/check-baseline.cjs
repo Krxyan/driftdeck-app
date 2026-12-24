@@ -4,11 +4,45 @@ const fixtureChoice=require('../scripts/fixture-choice.cjs')
 const { chromium }=require('playwright')
 const { resolve }=require('node:path')
 const assert=require('node:assert/strict')
+const {open}=require('../scripts/aplus-fixture.cjs')
 const file=resolve(process.argv[2] || resolve(__dirname,'..','index.html'))
+// A+ has its own screens. Same two rules: a first answer is never rewritten, and
+// unit quiz questions never appear in practice.
+async function aplus(browser,core,count){
+ const t=await open(browser,{core}),{p,act,read}=t
+ await t.enter();await act('nav:practice');await act('mixed')
+ const id=(await read()).draft.ids[0]
+ await t.answer(1);assert.equal((await read()).first[id],-1)
+ await p.reload();await t.enter();await act('resume');assert.equal(await p.innerText('#apResult'),'Not quite')
+ await p.locator('.apWhere .courseBack').press('Enter');await act('missed');await t.finish(1);await act('nav:practice')
+ let r=await read()
+ console.log(core,'incorrect answer, retry correctly. Recorded first, latest:',r.first[id],r.last[id])
+ assert.equal(r.first[id],-1);assert.equal(r.last[id],1);assert.equal(r.level[0],0)
+ await act('prefs');const {data}=await t.save('backup')
+ await act('reset');await act('apply');await act('prefs');await t.upload(data);await act('apply');await p.reload();await t.enter()
+ assert.deepEqual(await read(),r)
+ // Open every unit, then compare each quiz with everything practice can offer.
+ r.level=r.level.map((_,i)=>i+1<count?5:3);r.best=r.best.map((_,i)=>i+1<count?4:0);r.draft=null;await t.seed(r)
+ let overlap=0
+ for(let i=0;i<count;i++){
+  const practice=new Set()
+  for(const kind of ['mixed','cases:'+i,'mixed']){
+   await t.click('nav:practice');await t.click(kind);(await read()).draft.ids.forEach(id=>practice.add(id));await t.finish(10)
+  }
+  await t.click('nav:course');await t.click('final:'+i)
+  const final=(await read()).draft.ids;assert.equal(final.length,5)
+  overlap+=final.filter(id=>practice.has(id)).length
+  assert(final.every(id=>id>=count*5&&id<count*15)&&[...practice].every(id=>id<count*5||id>=count*15))
+  await t.finish(5)
+ }
+ console.log(core,overlap,'of',count*5,'unit quiz IDs available in practice')
+ assert.equal(overlap,0);await t.close()
+}
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
  try {
-  for (const [key,count] of [['core1',5],['core2',4],['net',5]]) {
+  if(!process.argv[2])for(const [core,count] of [['core1',5],['core2',4]])await aplus(browser,core,count)
+  for (const [key,count] of [['net',5]]) {
    const p=await browser.newPage({reducedMotion:'reduce'})
    p.setDefaultTimeout(3000)
    await p.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({path:file,contentType:'text/html'}):r.abort())
